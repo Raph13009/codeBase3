@@ -12,6 +12,7 @@ import { BotpressScripts } from "./botpress";
 import "@/styles/studio.css";
 import "@/styles/agentic-commerce.css";
 import "@/styles/studio-pages.css";
+import "@/styles/offer.css";
 import "@/index.css";
 
 const HIDE_BOTPRESS_BRANDING = `

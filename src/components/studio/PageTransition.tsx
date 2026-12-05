@@ -30,6 +30,9 @@ export const usePageReady = () => useContext(TransitionContext).revealed;
 function labelFor(to: string) {
   const path = to.split(/[?#]/)[0];
   if (path === "/") return "Accueil";
+  if (path.startsWith("/services/ia-locale")) return "IA locale";
+  if (path.startsWith("/services")) return "Services";
+  if (path.startsWith("/secteurs")) return "Secteurs";
   if (path === "/realisations") return "Réalisations";
   const match = path.match(/^\/(project|agent)\/([^/]+)/);
   if (match) return findCase(match[1] === "agent" ? "agent" : "web", match[2])?.name ?? "Projet";

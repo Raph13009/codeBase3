@@ -2,19 +2,21 @@ import { useRef } from "react";
 import { gsap, MOTION_OK, StLink, useGSAP } from "@/components/studio/motion";
 import { BMark } from "@/components/studio/BMark";
 import { CONTACT_EMAIL, LINKEDIN_URL } from "@/components/studio/data";
+import { IA_LINKS, SECTOR_LINKS, SERVICE_LINKS, type NavLink } from "@/content/nav";
 
-const MENU = [
-  { label: "Projets", href: "/realisations" },
-  { label: "Services", href: "/services" },
-  { label: "Méthode", href: "/#methode" },
+const STUDIO: NavLink[] = [
+  { label: "Réalisations", href: "/realisations" },
   { label: "Studio", href: "/about" },
-];
-
-const PAGES = [
   { label: "Commerce IA", href: "/fr/agentic-commerce" },
-  { label: "Agents IA", href: "/realisations?filtre=agents" },
   { label: "Convertir un PDF", href: "/Convert" },
   { label: "Contact", href: "/contact" },
+];
+
+const COLUMNS: { title: string; links: NavLink[] }[] = [
+  { title: "Services", links: SERVICE_LINKS },
+  { title: "IA locale", links: IA_LINKS },
+  { title: "Secteurs", links: SECTOR_LINKS },
+  { title: "Studio", links: STUDIO },
 ];
 
 /** Columns, legal line and the giant wordmark rising from the bottom edge. */
@@ -45,39 +47,24 @@ export function StudioFooter() {
       <div className="st-foot-grid">
         <div className="st-foot-brand">
           <BMark />
-          <p>Studio tech &amp; IA pour PME et startups. Sites, MVP et agents livrés vite, pensés pour convertir.</p>
+          <p>Agence de développement logiciel et d'intelligence artificielle à Paris : logiciels, sites, agents IA et IA locale.</p>
+          <p className="st-foot-contact">
+            <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+            <StLink href={LINKEDIN_URL}>LinkedIn</StLink>
+          </p>
         </div>
-        <nav className="st-foot-col" aria-label="Menu du site">
-          <h3>Menu</h3>
-          <ul>
-            {MENU.map((link) => (
-              <li key={link.href}>
-                <StLink href={link.href}>{link.label}</StLink>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <nav className="st-foot-col" aria-label="Pages">
-          <h3>Pages</h3>
-          <ul>
-            {PAGES.map((link) => (
-              <li key={link.href}>
-                <StLink href={link.href}>{link.label}</StLink>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <div className="st-foot-col">
-          <h3>Contact</h3>
-          <ul>
-            <li>
-              <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-            </li>
-            <li>
-              <StLink href={LINKEDIN_URL}>LinkedIn</StLink>
-            </li>
-          </ul>
-        </div>
+        {COLUMNS.map((col) => (
+          <nav className="st-foot-col" aria-label={col.title} key={col.title}>
+            <h3>{col.title}</h3>
+            <ul>
+              {col.links.map((link) => (
+                <li key={link.href}>
+                  <StLink href={link.href}>{link.label}</StLink>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))}
       </div>
 
       <div className="st-foot-legal">

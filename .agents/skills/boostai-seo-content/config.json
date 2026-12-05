@@ -1,0 +1,11 @@
+{
+  "mode": "publish",
+  "_mode": "draft: écrit avec status draft, relecture humaine. publish: valide, publie et pousse (Vercel déploie). Pour un run sans mise en ligne, dire « en brouillon ».",
+  "siteUrl": "https://www.boostaiconsulting.com",
+  "gscProperty": "sc-domain:boostaiconsulting.com",
+  "language": "fr-FR",
+  "author": "Raphaël Levy",
+  "competitors": ["snowpact.com"],
+  "minImpressionsForSignal": 10,
+  "reviewAfterDays": 28
+}

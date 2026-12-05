@@ -37,6 +37,7 @@ function labelFor(to: string) {
   const match = path.match(/^\/(project|agent)\/([^/]+)/);
   if (match) return findCase(match[1] === "agent" ? "agent" : "web", match[2])?.name ?? "Projet";
   if (path === "/about") return "Studio";
+  if (path === "/blog" || path.startsWith("/blog/")) return "Blog";
   if (path === "/contact") return "Contact";
   if (path.toLowerCase() === "/convert") return "PDF → Excel";
   if (path === "/ocr-terms") return "Confidentialité";

@@ -36,6 +36,7 @@ export const MAIN_NAV: MainNavItem[] = [
   { label: "IA locale", href: IA_LOCALE_PATH },
   { label: "Secteurs", href: "/secteurs", mega: "secteurs" },
   { label: "Projets", href: "/realisations" },
+  { label: "Blog", href: "/blog" },
   { label: "Studio", href: "/about" },
 ];
 

@@ -6,6 +6,7 @@ import { IA_LINKS, SECTOR_LINKS, SERVICE_LINKS, type NavLink } from "@/content/n
 
 const STUDIO: NavLink[] = [
   { label: "Réalisations", href: "/realisations" },
+  { label: "Blog", href: "/blog" },
   { label: "Studio", href: "/about" },
   { label: "Commerce IA", href: "/fr/agentic-commerce" },
   { label: "Convertir un PDF", href: "/Convert" },

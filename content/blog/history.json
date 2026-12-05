@@ -1,0 +1,35 @@
+[
+  {
+    "slug": "serveur-ia-local-prix-rentabilite-api",
+    "url": "https://www.boostaiconsulting.com/blog/serveur-ia-local-prix-rentabilite-api",
+    "title": "Serveur IA local : prix réel et rentabilité face à une API",
+    "primaryKeyword": "serveur ia local prix",
+    "keywords": [
+      "serveur ia local prix",
+      "coût ia locale entreprise",
+      "rentabilité serveur ia",
+      "ia locale ou api",
+      "carte graphique ia entreprise",
+      "rtx pro 6000 prix"
+    ],
+    "category": "infrastructure",
+    "status": "draft",
+    "date": "2026-12-05",
+    "sources": [
+      "https://docs.mistral.ai/inference/pricing",
+      "https://docs.mistral.ai/models",
+      "https://docs.mistral.ai/inference/model-lifecycle",
+      "https://platform.claude.com/docs/en/about-claude/pricing",
+      "https://www.idealo.fr/prix/206328547/nvidia-rtx-pro-6000-blackwell.html",
+      "https://technetia.fr/fr/products/nvidia-rtx-pro-6000-blackwell-works-edition-retail-900-5g144-2500-000",
+      "https://marketplace.nvidia.com/en-us/enterprise/personal-ai-supercomputers/",
+      "https://gpuwerk.com/dgx-spark/price/",
+      "https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_205__custom_22720339/default/table",
+      "https://e-s-y.fr/chiffres-energie-entreprise/prix-electricite-selon-consommation"
+    ],
+    "score": 78,
+    "reason": "Intention commerciale forte (cout serveur IA vs API), sujet absent du site, GSC trop maigre pour trancher, autocomplete Google comme signal",
+    "loggedAt": "2026-12-05",
+    "metrics": []
+  }
+]

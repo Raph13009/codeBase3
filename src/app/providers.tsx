@@ -2,8 +2,8 @@
 
 /**
  * Everything App.tsx wrapped around the routes in the Vite version: React Query, tooltips, toasts, the page
- * transitions, the scroll reset, the translations of the older components, plus the two behaviours main.tsx
- * installed on the document (smooth in-page anchors, hidden Botpress "powered by").
+ * transitions, the scroll reset, the translations of the older components, plus the smooth in-page
+ * anchors behaviour from main.tsx.
  */
 import { useEffect, useState, type ReactNode } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -41,14 +41,8 @@ function useDocumentBehaviours() {
     document.querySelectorAll('a[href^="#"]').forEach((anchor) => anchor.addEventListener("click", onAnchorClick));
     const links = new MutationObserver(bind);
     links.observe(document.body, { childList: true, subtree: true });
-    // Hide the Botpress "powered by" line
-    const botpress = new MutationObserver(() => {
-      document.querySelectorAll(".bpComposerPoweredBy").forEach((el) => el.setAttribute("data-hidden", "true"));
-    });
-    botpress.observe(document.documentElement, { childList: true, subtree: true });
     return () => {
       links.disconnect();
-      botpress.disconnect();
     };
   }, []);
 }

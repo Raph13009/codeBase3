@@ -174,39 +174,6 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
-    
-    <!-- Botpress Chatbot Integration -->
-    <script src="https://cdn.botpress.cloud/webchat/v2.3/inject.js"></script>
-    <script src="https://files.bpcontent.cloud/2025/03/21/09/20250321092854-A091UPQL.js"></script>
-    <script>
-      function hidePoweredBy() {
-        const poweredByElement = document.querySelector('.bpComposerPoweredBy');
-        if (poweredByElement) {
-          poweredByElement.style.display = 'none';
-          poweredByElement.setAttribute('data-hidden', 'true');
-        }
-      }
-
-      // Première tentative immédiate
-      hidePoweredBy();
-
-      // Deuxième tentative après un court délai
-      setTimeout(hidePoweredBy, 1000);
-
-      // Troisième tentative avec MutationObserver pour s'assurer que ça fonctionne
-      const observer = new MutationObserver(function(mutations) {
-        mutations.forEach(function(mutation) {
-          if (mutation.addedNodes.length) {
-            hidePoweredBy();
-          }
-        });
-      });
-
-      observer.observe(document.body, {
-        childList: true,
-        subtree: true
-      });
-    </script>
   </body>
   <!-- Google Tag Manager (noscript) -->
 <noscript>

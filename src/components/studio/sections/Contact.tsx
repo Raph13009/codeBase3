@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link } from "@/lib/router-compat";
 import { StLink } from "@/components/studio/motion";
 import { BUDGETS, CONTACT_EMAIL, FORM_ENDPOINT, LINKEDIN_URL, PROJECT_TYPES } from "@/components/studio/data";
+import { notifyLead } from "@/lib/notify-lead";
 
 type Values = { name: string; email: string; type: string; budget: string; message: string };
 type Errors = Partial<Record<keyof Values, string>>;
@@ -75,6 +76,7 @@ export function Contact({ variant = "home" }: ContactProps) {
     data.append("_template", "table");
     data.append("_captcha", "false");
     if (honeyRef.current?.value) data.append("_honey", honeyRef.current.value);
+    notifyLead(data);
     try {
       const res = await fetch(FORM_ENDPOINT, { method: "POST", body: data });
       setStatus(res.ok ? "done" : "error");

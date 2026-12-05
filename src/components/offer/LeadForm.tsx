@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link } from "@/lib/router-compat";
 import { Icon } from "@/components/studio/motion";
 import { CONTACT_EMAIL, FORM_ENDPOINT } from "@/components/studio/data";
+import { notifyLead } from "@/lib/notify-lead";
 import type { LeadIntent } from "@/content/types";
 
 /** Payload of the "boost:lead" event: lets an offer card or the quiz prefill the form. */
@@ -112,6 +113,7 @@ export function LeadForm({ id, intent: initial, title, text, source }: LeadFormP
     out.append("_replyto", value("email"));
     if (value("_honey")) out.append("_honey", value("_honey"));
 
+    notifyLead(out);
     try {
       const res = await fetch(FORM_ENDPOINT, { method: "POST", body: out, headers: { Accept: "application/json" } });
       if (!res.ok) throw new Error(String(res.status));

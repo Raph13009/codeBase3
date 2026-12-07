@@ -1,5 +1,33 @@
 [
   {
+    "slug": "agent-ia-entreprise-assistant-ou-automatisation",
+    "url": "https://www.boostaiconsulting.com/blog/agent-ia-entreprise-assistant-ou-automatisation",
+    "title": "Agent IA entreprise : assistant, workflow ou vrai agent ?",
+    "primaryKeyword": "agent ia entreprise",
+    "keywords": [
+      "agent ia entreprise",
+      "agent ia c'est quoi",
+      "automatisation ia entreprise",
+      "assistant ia vs agent",
+      "workflow ia entreprise",
+      "mcp agent ia"
+    ],
+    "category": "intelligence-artificielle",
+    "status": "published",
+    "date": "2026-12-07",
+    "sources": [
+      "https://www.anthropic.com/engineering/building-effective-agents",
+      "https://modelcontextprotocol.io/introduction",
+      "https://digital-strategy.ec.europa.eu/fr/faqs/transparency-obligations-under-article-50-ai-act",
+      "https://ai-act-service-desk.ec.europa.eu/fr/ai-act/article-50",
+      "https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32016R0679"
+    ],
+    "score": 76,
+    "reason": "Autocomplete fort sur agent ia entreprise, intention commerciale agents/automatisation, sujet absent du blog, score candidats 76/100",
+    "loggedAt": "2026-12-07",
+    "metrics": []
+  },
+  {
     "slug": "serveur-ia-local-prix-rentabilite-api",
     "url": "https://www.boostaiconsulting.com/blog/serveur-ia-local-prix-rentabilite-api",
     "title": "Serveur IA local : prix réel et rentabilité face à une API",

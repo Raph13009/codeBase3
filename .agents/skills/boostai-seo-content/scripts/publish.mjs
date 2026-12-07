@@ -28,5 +28,9 @@ fs.writeFileSync(file, fs.readFileSync(file, "utf8").replace(/^status:\s*draft\s
 execSync(`node ${new URL("./history.mjs", import.meta.url).pathname} log ${slug}`, { stdio: "inherit" });
 console.log(`${slug} : published`);
 if (a.push) {
-  execSync(`git add content/blog public/blog && git commit -m ${JSON.stringify(`blog: ${post.title}`)} && git push`, { cwd: REPO, stdio: "inherit" });
+  // Worktree may track origin/main under another local branch name (e.g. refonte/agence-ia).
+  execSync(
+    `git add content/blog public/blog && git commit -m ${JSON.stringify(`blog: ${post.title}`)} && git push origin HEAD:main`,
+    { cwd: REPO, stdio: "inherit" },
+  );
 }

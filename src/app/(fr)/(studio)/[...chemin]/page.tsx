@@ -2,8 +2,11 @@ import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 
 import { SeoArticle } from "@/components/seo-article"
-import { findPage, PAGES } from "@/content/pages"
+import { getPage, getPages } from "@/content/get-page"
 import type { PageDef } from "@/content/types"
+import { localeAlternatesFor } from "@/i18n/alternates"
+import { getLocale } from "@/i18n/get-locale"
+import { getHomeChrome } from "@/i18n/studio-copy"
 import { seoMetadata, seoPage, seoPages } from "@/lib/seo-playbook"
 import ContentPage from "@/views/ContentPage"
 
@@ -18,7 +21,7 @@ const toPath = (chemin: string[]) => "/" + chemin.map((s) => decodeURIComponent(
 
 export function generateStaticParams() {
   return [
-    ...PAGES.map((page) => ({ chemin: page.path.split("/").filter(Boolean) })),
+    ...getPages("fr").map((page) => ({ chemin: page.path.split("/").filter(Boolean) })),
     ...seoPages().map((page) => ({ chemin: page.segments })),
   ]
 }
@@ -26,27 +29,39 @@ export function generateStaticParams() {
 type Props = { params: Promise<{ chemin: string[] }> }
 
 /** The services hub also lists the pages written with the SEO playbook (one click from the hub). */
-function withPlaybookPages(page: PageDef): PageDef {
+function withPlaybookPages(page: PageDef, relatedTitle: string): PageDef {
   if (page.path !== "/services") return page
   const links = seoPages()
     .filter((p) => p.slug.startsWith("/services/"))
     .map((p) => ({ label: p.label, href: p.slug }))
   if (!links.length) return page
-  return { ...page, blocks: [...page.blocks, { kind: "related", title: "Nos prestations en détail", links }] }
+  return { ...page, blocks: [...page.blocks, { kind: "related", title: relatedTitle, links }] }
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { chemin } = await params
-  // The commercial pages declare their tags themselves (PageSeo)
-  if (findPage(toPath(chemin))) return {}
+  const locale = await getLocale()
+  const path = toPath(chemin)
+  const content = getPage(path, locale)
+  if (content) {
+    return {
+      title: content.title,
+      description: content.description,
+      alternates: localeAlternatesFor(path, locale),
+    }
+  }
   const page = seoPage(chemin)
   return page ? seoMetadata(page) : {}
 }
 
 export default async function CatchAllPage({ params }: Props) {
   const { chemin } = await params
-  const content = findPage(toPath(chemin))
-  if (content) return <ContentPage page={withPlaybookPages(content)} />
+  const locale = await getLocale()
+  const content = getPage(toPath(chemin), locale)
+  if (content) {
+    const chrome = getHomeChrome(locale)
+    return <ContentPage page={withPlaybookPages(content, chrome.playbookRelated)} />
+  }
   const page = seoPage(chemin)
   if (!page) notFound()
   return <SeoArticle page={page} />

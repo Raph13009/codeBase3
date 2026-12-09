@@ -3,6 +3,8 @@ import { Link } from "@/lib/router-compat";
 import { StLink } from "@/components/studio/motion";
 import { BUDGETS, CONTACT_EMAIL, FORM_ENDPOINT, LINKEDIN_URL, PROJECT_TYPES } from "@/components/studio/data";
 import { notifyLead } from "@/lib/notify-lead";
+import { useLocale } from "@/i18n/locale-context";
+import { BUDGETS_EN, PROJECT_TYPES_EN, formCopy } from "@/i18n/studio-copy";
 
 type Values = { name: string; email: string; type: string; budget: string; message: string };
 type Errors = Partial<Record<keyof Values, string>>;
@@ -10,15 +12,15 @@ type Errors = Partial<Record<keyof Values, string>>;
 const EMPTY: Values = { name: "", email: "", type: "", budget: "", message: "" };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const TITLES = ["Qui êtes-vous\u00a0?", "Votre projet", "En quelques mots"];
-const LAST = TITLES.length - 1;
+const LAST = 2;
 
 function validate(step: number, v: Values): Errors {
   const e: Errors = {};
   if (step === 0) {
-    if (v.name.trim().length < 2) e.name = "Indiquez votre nom.";
-    if (!EMAIL_RE.test(v.email.trim())) e.email = "Cette adresse email ne semble pas valide.";
+    if (v.name.trim().length < 2) e.name = "NAME_ERR";
+    if (!EMAIL_RE.test(v.email.trim())) e.email = "EMAIL_ERR";
   }
-  if (step === 1 && !v.type) e.type = "Choisissez le type de projet.";
+  if (step === 1 && !v.type) e.type = "TYPE_ERR";
   return e;
 }
 
@@ -35,6 +37,12 @@ type ContactProps = {
 
 /** Big email + a three-step brief form (one FormSubmit inbox for the whole site). */
 export function Contact({ variant = "home" }: ContactProps) {
+  const { locale } = useLocale();
+  const copy = formCopy[locale];
+  const titles = copy.titles;
+  const projectTypes = locale === "en" ? PROJECT_TYPES_EN : PROJECT_TYPES;
+  const budgets = locale === "en" ? BUDGETS_EN : BUDGETS;
+  const nextSteps = copy.nextSteps;
   const formRef = useRef<HTMLFormElement>(null);
   const honeyRef = useRef<HTMLInputElement>(null);
   const [step, setStep] = useState(0);
@@ -67,7 +75,7 @@ export function Contact({ variant = "home" }: ContactProps) {
     data.append("name", values.name.trim());
     data.append("email", values.email.trim());
     data.append("projet", values.type);
-    data.append("budget", values.budget || "Non précisé");
+    data.append("budget", values.budget || copy.budgetUnset);
     data.append("message", values.message.trim() || "(Aucun message)");
     data.append(
       "_subject",
@@ -89,7 +97,11 @@ export function Contact({ variant = "home" }: ContactProps) {
     event.preventDefault();
     if (status === "sending") return;
     const e = validate(step, values);
-    setErrors(e);
+    const mapped: Errors = {};
+    for (const [k, v] of Object.entries(e) as [keyof Values, string][]) {
+      mapped[k] = v === "NAME_ERR" ? copy.nameErr : v === "EMAIL_ERR" ? copy.emailErr : v === "TYPE_ERR" ? copy.typeErr : v;
+    }
+    setErrors(mapped);
     if (Object.keys(e).length) {
       focusFirstError(e);
       return;
@@ -110,7 +122,7 @@ export function Contact({ variant = "home" }: ContactProps) {
     setStep(0);
   };
 
-  const progress = status === "done" ? 1 : (step + 1) / TITLES.length;
+  const progress = status === "done" ? 1 : (step + 1) / titles.length;
 
   return (
     <section
@@ -122,19 +134,19 @@ export function Contact({ variant = "home" }: ContactProps) {
       {variant === "page" ? (
         <div className="st-contact-copy">
           <h2 className="sr-only" id="st-contact-title">
-            Décrire votre projet
+            {locale === "en" ? "Describe your project" : "Décrire votre projet"}
           </h2>
-          <p className="st-paren">(Écrivez-nous)</p>
+          <p className="st-paren">{locale === "en" ? "(Write to us)" : "(Écrivez-nous)"}</p>
           <a className="st-mail" href={`mailto:${CONTACT_EMAIL}`} data-cursor="Écrire">
             {CONTACT_EMAIL}
           </a>
           <p className="st-contact-alt">
-            Ou sur <StLink href={LINKEDIN_URL}>LinkedIn</StLink>, ou via le formulaire.
+            {locale === "en" ? "Or on" : "Ou sur"} <StLink href={LINKEDIN_URL}>LinkedIn</StLink>, {locale === "en" ? "or via the form." : "ou via le formulaire."}
           </p>
           <div className="st-next-steps">
-            <p className="st-paren">(Et ensuite&nbsp;?)</p>
+            <p className="st-paren">{locale === "en" ? "(What next?)" : "(Et ensuite\u00a0?)"}</p>
             <ol>
-              {NEXT_STEPS.map((step, i) => (
+              {nextSteps.map((step, i) => (
                 <li key={step.title}>
                   <span className="n">0{i + 1}</span>
                   <p>
@@ -147,22 +159,22 @@ export function Contact({ variant = "home" }: ContactProps) {
         </div>
       ) : (
         <div className="st-contact-copy">
-          <span className="st-badge">Réponse sous 24 h</span>
-          <h2 id="st-contact-title">Un projet à lancer ?</h2>
+          <span className="st-badge">{locale === "en" ? "Reply within 24 hours" : "Réponse sous 24 h"}</span>
+          <h2 id="st-contact-title">{locale === "en" ? "A project to launch?" : "Un projet à lancer ?"}</h2>
           <a className="st-mail" href={`mailto:${CONTACT_EMAIL}`} data-cursor="Écrire">
             {CONTACT_EMAIL}
           </a>
-          <p>Quelques lignes suffisent. On vous répond sous 24 h avec des premières pistes concrètes.</p>
+          <p>{locale === "en" ? "A few lines are enough. We reply within 24 hours with concrete first options." : "Quelques lignes suffisent. On vous répond sous 24 h avec des premières pistes concrètes."}</p>
         </div>
       )}
 
-      <form className="st-form" ref={formRef} onSubmit={onSubmit} noValidate aria-label="Décrire votre projet">
+      <form className="st-form" ref={formRef} onSubmit={onSubmit} noValidate aria-label={locale === "en" ? "Describe your project" : "Décrire votre projet"}>
         <div className="st-form-head">
           <span className="step" aria-hidden="true">
             {String(Math.min(step, LAST) + 1).padStart(2, "0")}
             <em>/ 03</em>
           </span>
-          <span className="title">{status === "done" ? "Bien reçu" : TITLES[step]}</span>
+          <span className="title">{status === "done" ? (locale === "en" ? "Got it" : "Bien reçu") : titles[step]}</span>
         </div>
 
         {/* FormSubmit honeypot: stays empty for humans */}
@@ -178,10 +190,10 @@ export function Contact({ variant = "home" }: ContactProps) {
 
         {status === "done" ? (
           <div className="st-done" role="status">
-            <b>Merci, c'est bien reçu.</b>
-            <p>On revient vers vous sous 24 h, à l'adresse indiquée.</p>
+            <b>{locale === "en" ? "Thanks, we got it." : "Merci, c\'est bien reçu."}</b>
+            <p>{locale === "en" ? "We will get back to you within 24 hours at the address you gave." : "On revient vers vous sous 24 h, à l\'adresse indiquée."}</p>
             <button type="button" className="st-pill st-pill--light" onClick={reset}>
-              Envoyer un autre message
+              {locale === "en" ? "Send another message" : "Envoyer un autre message"}
             </button>
           </div>
         ) : (
@@ -189,7 +201,7 @@ export function Contact({ variant = "home" }: ContactProps) {
             {step === 0 ? (
               <>
                 <label className="st-field">
-                  <span>Prénom &amp; nom</span>
+                  <span>{locale === "en" ? "First & last name" : "Prénom &amp; nom"}</span>
                   <input
                     name="name"
                     autoComplete="name"
@@ -225,9 +237,9 @@ export function Contact({ variant = "home" }: ContactProps) {
             {step === 1 ? (
               <>
                 <fieldset className="st-fieldset" aria-describedby="st-err-type">
-                  <legend>Type de projet</legend>
+                  <legend>{copy.type}</legend>
                   <div className="st-chips">
-                    {PROJECT_TYPES.map((type) => (
+                    {projectTypes.map((type) => (
                       <label className="st-chip" key={type}>
                         <input
                           type="radio"
@@ -246,10 +258,10 @@ export function Contact({ variant = "home" }: ContactProps) {
                 </fieldset>
                 <fieldset className="st-fieldset">
                   <legend>
-                    Budget <span className="opt">(facultatif)</span>
+                    {copy.budget} <span className="opt">({locale === "en" ? "optional" : "facultatif"})</span>
                   </legend>
                   <div className="st-chips">
-                    {BUDGETS.map((budget) => (
+                    {budgets.map((budget) => (
                       <label className="st-chip" key={budget}>
                         <input
                           type="radio"
@@ -268,7 +280,7 @@ export function Contact({ variant = "home" }: ContactProps) {
 
             {step === 2 ? (
               <label className="st-field">
-                <span>Votre idée, vos délais, vos contraintes</span>
+                <span>{locale === "en" ? "Your idea, timeline, constraints" : "Votre idée, vos délais, vos contraintes"}</span>
                 <textarea
                   name="message"
                   placeholder="On veut lancer une plateforme de réservation pour…"
@@ -280,7 +292,7 @@ export function Contact({ variant = "home" }: ContactProps) {
 
             {status === "error" ? (
               <p className="st-err" role="alert">
-                L'envoi n'a pas abouti. Réessayez, ou écrivez-nous directement à {CONTACT_EMAIL}.
+                {copy.error} {CONTACT_EMAIL}.
               </p>
             ) : null}
 
@@ -296,7 +308,7 @@ export function Contact({ variant = "home" }: ContactProps) {
                 <span />
               )}
               <button type="submit" className="st-pill st-pill--light" disabled={status === "sending"}>
-                {step < LAST ? "Continuer" : status === "sending" ? "Envoi…" : "Envoyer"}
+                {step < LAST ? copy.next : status === "sending" ? copy.sending : copy.send}
               </button>
             </div>
           </div>
@@ -306,7 +318,7 @@ export function Contact({ variant = "home" }: ContactProps) {
           <span style={{ transform: `scaleX(${progress})` }} />
         </div>
         <p className="st-form-note">
-          Vos informations servent uniquement à vous répondre. <Link to="/ocr-terms">Confidentialité</Link>
+          {locale === "en" ? "Your information is only used to reply to you." : "Vos informations servent uniquement à vous répondre."} <Link to="/ocr-terms">{locale === "en" ? "Privacy" : "Confidentialité"}</Link>
         </p>
       </form>
     </section>

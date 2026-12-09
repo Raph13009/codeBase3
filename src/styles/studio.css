@@ -298,14 +298,65 @@ html.lenis body {
   transform-origin: left;
 }
 
-.studio .st-header .st-pill {
+.studio .st-header-end {
   justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.studio .st-header .st-pill {
   height: 44px;
 }
 
 .studio .st-header .st-pill:hover {
   background: #f8f9fb;
   color: #0b1028;
+}
+
+.studio .st-lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  border-radius: 999px;
+}
+
+.studio .st-lang-btn {
+  min-width: 36px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  color: inherit;
+  background: transparent;
+  opacity: 0.65;
+}
+
+.studio .st-lang-btn[aria-pressed="true"] {
+  background: currentColor;
+  color: #0b1028;
+  opacity: 1;
+  mix-blend-mode: difference;
+}
+
+.studio .st-menu-lang {
+  margin-bottom: 18px;
+}
+
+.studio .st-menu-lang .st-lang {
+  border-color: rgba(11, 16, 40, 0.2);
+  color: #0b1028;
+}
+
+.studio .st-menu-lang .st-lang-btn[aria-pressed="true"] {
+  background: #0b1028;
+  color: #f8f9fb;
+  mix-blend-mode: normal;
 }
 
 .studio .st-burger {
@@ -403,6 +454,10 @@ html.lenis body {
 
   .studio .st-nav,
   .studio .st-header .st-pill {
+    display: none;
+  }
+
+  .studio .st-header-end {
     display: none;
   }
 

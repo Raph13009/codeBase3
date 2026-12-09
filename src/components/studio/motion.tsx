@@ -10,6 +10,7 @@ import {
   type ReactNode,
   type SetStateAction,
 } from "react";
+import { useLocale } from "@/i18n/locale-context";
 import { Link, useLocation } from "@/lib/router-compat";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -96,9 +97,13 @@ function splitHref(href: string) {
 export function StLink({ href, className, children, cursor, onNavigate, ...rest }: StLinkProps) {
   const scrollTo = useScrollTo();
   const { pathname } = useLocation();
+  const { localePath, strip } = useLocale();
   const extra = cursor ? { "data-cursor": cursor } : {};
-  const { path, hash } = splitHref(href);
-  const inPage = href.startsWith("#") || (href.startsWith("/") && path === pathname);
+  const resolved = href.startsWith("/") ? localePath(href) : href;
+  const { path, hash } = splitHref(resolved);
+  const here = strip(pathname);
+  const target = strip(path || "/");
+  const inPage = href.startsWith("#") || (href.startsWith("/") && target === here);
 
   if (inPage) {
     const onClick = (e: MouseEvent<HTMLAnchorElement>) => {
@@ -106,7 +111,7 @@ export function StLink({ href, className, children, cursor, onNavigate, ...rest 
       onNavigate?.();
     };
     return (
-      <a href={href} className={className} onClick={onClick} data-smooth-scroll="true" {...extra} {...rest}>
+      <a href={href.startsWith("#") ? href : resolved} className={className} onClick={onClick} data-smooth-scroll="true" {...extra} {...rest}>
         {children}
       </a>
     );
@@ -114,7 +119,7 @@ export function StLink({ href, className, children, cursor, onNavigate, ...rest 
 
   if (href.startsWith("/")) {
     return (
-      <Link to={href} className={className} onClick={onNavigate} {...extra} {...rest}>
+      <Link to={resolved} className={className} onClick={onNavigate} {...extra} {...rest}>
         {children}
       </Link>
     );

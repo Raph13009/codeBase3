@@ -1,28 +1,33 @@
+"use client";
+
 import { useRef } from "react";
 import { gsap, MOTION_OK, StLink, useGSAP } from "@/components/studio/motion";
 import { BMark } from "@/components/studio/BMark";
 import { CONTACT_EMAIL, LINKEDIN_URL } from "@/components/studio/data";
-import { IA_LINKS, SECTOR_LINKS, SERVICE_LINKS, type NavLink } from "@/content/nav";
-
-const STUDIO: NavLink[] = [
-  { label: "Réalisations", href: "/realisations" },
-  { label: "Blog", href: "/blog" },
-  { label: "Studio", href: "/about" },
-  { label: "Commerce IA", href: "/fr/agentic-commerce" },
-  { label: "Convertir un PDF", href: "/Convert" },
-  { label: "Contact", href: "/contact" },
-];
-
-const COLUMNS: { title: string; links: NavLink[] }[] = [
-  { title: "Services", links: SERVICE_LINKS },
-  { title: "IA locale", links: IA_LINKS },
-  { title: "Secteurs", links: SECTOR_LINKS },
-  { title: "Studio", links: STUDIO },
-];
+import { useLocale } from "@/i18n/locale-context";
+import { getUi } from "@/i18n/ui";
+import { getIaLinks, getMenuPages, getSectorLinks, getServiceLinks } from "@/i18n/nav";
+import type { NavLink } from "@/content/nav";
 
 /** Columns, legal line and the giant wordmark rising from the bottom edge. */
 export function StudioFooter() {
   const rootRef = useRef<HTMLElement>(null);
+  const { locale } = useLocale();
+  const ui = getUi(locale);
+
+  const studio: NavLink[] = [
+    { label: ui.nav.projects, href: "/realisations" },
+    { label: ui.nav.blog, href: "/blog" },
+    { label: ui.nav.studio, href: "/about" },
+    ...getMenuPages(locale),
+  ];
+
+  const columns: { title: string; links: NavLink[] }[] = [
+    { title: ui.footer.services, links: getServiceLinks(locale) },
+    { title: ui.footer.iaLocale, links: getIaLinks(locale) },
+    { title: ui.footer.sectors, links: getSectorLinks(locale) },
+    { title: ui.footer.studio, links: studio },
+  ];
 
   useGSAP(
     () => {
@@ -48,13 +53,13 @@ export function StudioFooter() {
       <div className="st-foot-grid">
         <div className="st-foot-brand">
           <BMark />
-          <p>Agence de développement logiciel et d'intelligence artificielle à Paris : logiciels, sites, agents IA et IA locale.</p>
+          <p>{ui.footer.blurb}</p>
           <p className="st-foot-contact">
             <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
             <StLink href={LINKEDIN_URL}>LinkedIn</StLink>
           </p>
         </div>
-        {COLUMNS.map((col) => (
+        {columns.map((col) => (
           <nav className="st-foot-col" aria-label={col.title} key={col.title}>
             <h3>{col.title}</h3>
             <ul>
@@ -70,11 +75,11 @@ export function StudioFooter() {
 
       <div className="st-foot-legal">
         <span>© 2026 BoostAI Consulting</span>
-        <nav aria-label="Informations légales">
-          <StLink href="/ocr-terms">Confidentialité</StLink>
-          <span>Mentions légales</span>
+        <nav aria-label={locale === "en" ? "Legal" : "Informations légales"}>
+          <StLink href="/ocr-terms">{ui.footer.privacy}</StLink>
+          <span>{ui.footer.legal}</span>
         </nav>
-        <span>Tous droits réservés</span>
+        <span>{ui.footer.rights}</span>
       </div>
 
       <div className="st-wordmark" aria-hidden="true">

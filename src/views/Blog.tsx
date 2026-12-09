@@ -8,6 +8,8 @@ import { Icon, StLink } from "@/components/studio/motion";
 import { ALL_CATEGORIES } from "@/content/blog";
 import { BLOG_DESCRIPTION, BLOG_PATH, BLOG_TITLE, blogIndexSchemas, type Post } from "@/content/blog-seo";
 import { DIAGNOSTIC_HREF } from "@/content/site";
+import { useLocale } from "@/i18n/locale-context";
+import { getUi } from "@/i18n/ui";
 import "@/styles/blog.css";
 
 const PAGE_SIZE = 9;
@@ -25,6 +27,8 @@ type Props = { posts: Post[] };
 
 /** /blog: featured post, category filters, search and paginated grid. */
 export default function Blog({ posts }: Props) {
+  const { locale } = useLocale();
+  const ui = getUi(locale).blog;
   const [params, setParams] = useSearchParams();
   const category = params.get("categorie") ?? "";
   const query = params.get("q") ?? "";
@@ -61,30 +65,27 @@ export default function Blog({ posts }: Props) {
       <main id="contenu" tabIndex={-1} className="of-page bl-page">
         <header className="of-hero of-hero--page bl-hero">
           <div className="of-wrap">
-            <nav aria-label="Fil d'Ariane" className="of-crumbs">
+            <nav aria-label={locale === "en" ? "Breadcrumb" : "Fil d'Ariane"} className="of-crumbs">
               <ol>
                 <li>
-                  <StLink href="/">Accueil</StLink>
+                  <StLink href="/">{locale === "en" ? "Home" : "Accueil"}</StLink>
                 </li>
                 <li>
                   <span aria-current="page">Blog</span>
                 </li>
               </ol>
             </nav>
-            <p className="of-eyebrow">Le blog</p>
+            <p className="of-eyebrow">{ui.eyebrow}</p>
             <h1 className="of-h1">
-              L'IA et le logiciel, <span className="serif">vus du terrain</span>
+              {ui.title} <span className="serif">{ui.titleSerif}</span>
             </h1>
-            <p className="of-hero-lede">
-              Des analyses sourcées sur l'IA locale et souveraine, les serveurs IA, le développement logiciel et
-              l'automatisation. Écrites pour celles et ceux qui décident.
-            </p>
+            <p className="of-hero-lede">{ui.lede}</p>
 
             <div className="bl-tools">
-              <ul className="bl-filters" aria-label="Filtrer par catégorie">
+              <ul className="bl-filters" aria-label={locale === "en" ? "Filter by category" : "Filtrer par catégorie"}>
                 <li>
                   <button type="button" aria-pressed={!category} onClick={() => update({ categorie: "" })}>
-                    Tous <span>{posts.length}</span>
+                    {ui.all} <span>{posts.length}</span>
                   </button>
                 </li>
                 {ALL_CATEGORIES.map((c) => (
@@ -101,13 +102,13 @@ export default function Blog({ posts }: Props) {
               </ul>
               <form className="bl-search" role="search" onSubmit={(e) => e.preventDefault()}>
                 <label htmlFor="bl-q" className="sr-only">
-                  Rechercher un article
+                  {ui.search}
                 </label>
                 <input
                   id="bl-q"
                   type="search"
                   value={query}
-                  placeholder="Rechercher un article"
+                  placeholder={ui.search}
                   onChange={(e) => update({ q: e.target.value })}
                   autoComplete="off"
                 />
@@ -117,7 +118,7 @@ export default function Blog({ posts }: Props) {
             {!filtering && featured ? (
               <div className="bl-featured">
                 <p className="of-kicker">
-                  <span>À la une</span>
+                  <span>{ui.featured}</span>
                 </p>
                 <PostCard post={featured} variant="featured" />
               </div>
@@ -130,10 +131,10 @@ export default function Blog({ posts }: Props) {
             <div className="of-wrap">
               <div className="of-head">
                 <p className="of-kicker">
-                  <span>{filtering ? "Résultats" : "Derniers articles"}</span>
+                  <span>{filtering ? ui.results : ui.latest}</span>
                 </p>
                 <h2 className="of-h2" id="bl-list-title">
-                  {filtering ? `${matches.length} article${matches.length > 1 ? "s" : ""}` : "Tous les articles"}
+                  {filtering ? `${matches.length}` : ui.all}
                 </h2>
               </div>
 
@@ -149,15 +150,15 @@ export default function Blog({ posts }: Props) {
                 <div className="bl-empty">
                   {posts.length === 0 ? (
                     <>
-                      <h3>Les premiers articles arrivent.</h3>
-                      <p>En attendant, parlez-nous de votre projet : nous répondons sous 24 h.</p>
+                      <h3>{ui.emptyNone}</h3>
+                      <p>{ui.emptyNoneText}</p>
                     </>
                   ) : (
                     <>
-                      <h3>Aucun article ne correspond.</h3>
-                      <p>Essayez un autre mot ou retirez le filtre.</p>
+                      <h3>{ui.emptyFilter}</h3>
+                      <p>{ui.emptyFilterText}</p>
                       <button type="button" className="of-btn" onClick={() => update({ categorie: "", q: "" })}>
-                        Voir tous les articles
+                        {ui.clearFilters}
                       </button>
                     </>
                   )}
@@ -167,7 +168,7 @@ export default function Blog({ posts }: Props) {
               {pages > 1 ? (
                 <nav className="bl-pager" aria-label="Pagination">
                   <button type="button" disabled={current === 1} onClick={() => update({ page: String(current - 1) })}>
-                    <Icon name="arrow-left" /> Précédent
+                    <Icon name="arrow-left" /> {ui.prev}
                   </button>
                   <ol>
                     {Array.from({ length: pages }, (_, i) => i + 1).map((n) => (
@@ -183,7 +184,7 @@ export default function Blog({ posts }: Props) {
                     ))}
                   </ol>
                   <button type="button" disabled={current === pages} onClick={() => update({ page: String(current + 1) })}>
-                    Suivant <Icon name="arrow" />
+                    {ui.next} <Icon name="arrow" />
                   </button>
                 </nav>
               ) : null}
@@ -195,24 +196,22 @@ export default function Blog({ posts }: Props) {
           <div className="of-wrap bl-cta-grid">
             <div>
               <p className="of-kicker">
-                <span>Passer à l'action</span>
+                <span>{ui.ctaKicker}</span>
               </p>
               <h2 className="of-h2" id="bl-cta-title">
-                Un projet d'IA ou de <span className="serif">logiciel&nbsp;?</span>
+                {ui.ctaTitle} <span className="serif">{ui.ctaTitleSerif}</span>
               </h2>
-              <p className="of-intro bl-cta-text">
-                Un diagnostic gratuit pour savoir ce qui est réaliste, par où commencer et ce que cela coûte.
-              </p>
+              <p className="of-intro bl-cta-text">{ui.ctaText}</p>
             </div>
             <div className="of-actions">
               <StLink href={DIAGNOSTIC_HREF} className="of-btn">
-                Réserver un diagnostic gratuit <Icon name="arrow" />
+                {ui.diagnostic} <Icon name="arrow" />
               </StLink>
               <StLink href="/contact" className="of-btn of-btn--ghost">
-                Parler de mon projet
+                {ui.talkProject}
               </StLink>
               <StLink href="/services" className="of-btn of-btn--ghost">
-                Voir nos services
+                {ui.seeServices}
               </StLink>
             </div>
           </div>

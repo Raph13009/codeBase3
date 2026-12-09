@@ -2,54 +2,67 @@
 
 import { useContext, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { useLocation } from "@/lib/router-compat";
+import { useLocale } from "@/i18n/locale-context";
+import { getUi } from "@/i18n/ui";
+import { getIaLinks, getMainNav, getMenuPages, getSectorLinks, getServiceLinks } from "@/i18n/nav";
 import { LenisContext, StLink } from "@/components/studio/motion";
 import { BMark } from "@/components/studio/BMark";
-import { IA_LINKS, MAIN_NAV, MENU_PAGES, SECTOR_LINKS, SERVICE_LINKS, type NavLink } from "@/content/nav";
+import { LanguageToggle } from "@/components/studio/LanguageToggle";
+import type { NavLink } from "@/content/nav";
+import { stripLocale } from "@/i18n/path";
 
 type Mega = "services" | "secteurs";
 
-/** Main-nav entry the current path belongs to (case studies count as "Projets"). */
-function currentHref(pathname: string) {
-  if (/^\/(project|agent)\//.test(pathname)) return "/realisations";
-  return MAIN_NAV.map((i) => i.href)
-    .filter((h) => pathname === h || pathname.startsWith(`${h}/`))
+function currentHref(pathname: string, mainHrefs: string[]) {
+  const path = stripLocale(pathname);
+  if (/^\/(project|agent)\//.test(path)) return "/realisations";
+  return mainHrefs
+    .filter((h) => path === h || path.startsWith(`${h}/`))
     .sort((a, b) => b.length - a.length)[0];
 }
 
-/** Where the header button leads: the form of the page when there is one. */
-function cta(pathname: string): { href: string; label: string } {
-  if (pathname === "/") return { href: "#contact", label: "Démarrer un projet" };
-  if (pathname === "/contact") return { href: "#formulaire", label: "Démarrer un projet" };
-  if (pathname.startsWith("/services") || pathname.startsWith("/secteurs")) {
-    const ia = pathname.startsWith("/services/ia-locale") || pathname.startsWith("/secteurs");
-    return { href: "#diagnostic", label: ia ? "Diagnostic gratuit" : "Démarrer un projet" };
+function cta(pathname: string, labels: { start: string; diagnostic: string }) {
+  const path = stripLocale(pathname);
+  if (path === "/") return { href: "#contact", label: labels.start };
+  if (path === "/contact") return { href: "#formulaire", label: labels.start };
+  if (path.startsWith("/services") || path.startsWith("/secteurs")) {
+    const ia = path.startsWith("/services/ia-locale") || path.startsWith("/secteurs");
+    return { href: "#diagnostic", label: ia ? labels.diagnostic : labels.start };
   }
-  return { href: "/contact", label: "Démarrer un projet" };
+  return { href: "/contact", label: labels.start };
 }
-
-const MEGA: Record<Mega, { title: string; main: NavLink[]; sideTitle: string; side: NavLink[] }> = {
-  services: {
-    title: "Nos expertises",
-    main: SERVICE_LINKS,
-    sideTitle: "IA locale, privée et souveraine",
-    side: IA_LINKS,
-  },
-  secteurs: {
-    title: "Par métier",
-    main: SECTOR_LINKS,
-    sideTitle: "Pour aller plus loin",
-    side: [
-      { label: "Installation d'IA locale", href: "/services/ia-locale" },
-      { label: "Alternative privée à ChatGPT", href: "/services/ia-locale/alternative-privee-chatgpt" },
-      { label: "Serveur IA NVIDIA", href: "/services/ia-locale/serveur-ia-nvidia-entreprise" },
-      { label: "IA on-premise en France", href: "/services/ia-locale/ia-on-premise-france" },
-    ],
-  },
-};
 
 /** Fixed header in difference blend, with a paper mega menu for Services and Secteurs. */
 export function StudioHeader() {
   const { pathname } = useLocation();
+  const { locale } = useLocale();
+  const ui = getUi(locale);
+  const mainNav = getMainNav(locale);
+  const serviceLinks = getServiceLinks(locale);
+  const sectorLinks = getSectorLinks(locale);
+  const iaLinks = getIaLinks(locale);
+  const menuPages = getMenuPages(locale);
+
+  const megaCopy: Record<Mega, { title: string; main: NavLink[]; sideTitle: string; side: NavLink[] }> = {
+    services: {
+      title: ui.mega.servicesTitle,
+      main: serviceLinks,
+      sideTitle: ui.mega.iaSideTitle,
+      side: iaLinks,
+    },
+    secteurs: {
+      title: ui.mega.sectorsTitle,
+      main: sectorLinks,
+      sideTitle: ui.mega.sectorsSideTitle,
+      side: [
+        { label: ui.mega.installIa, href: "/services/ia-locale" },
+        { label: ui.mega.privateChatgpt, href: "/services/ia-locale/alternative-privee-chatgpt" },
+        { label: ui.mega.nvidiaServer, href: "/services/ia-locale/serveur-ia-nvidia-entreprise" },
+        { label: ui.mega.onPremise, href: "/services/ia-locale/ia-on-premise-france" },
+      ],
+    },
+  };
+
   const [open, setOpen] = useState(false);
   const [mega, setMega] = useState<Mega | null>(null);
   const lastMega = useRef<Mega>("services");
@@ -75,7 +88,6 @@ export function StudioHeader() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open, lenis]);
 
-  // The header outlives pages: close the menus whenever the page changes
   useEffect(() => {
     setOpen(false);
     setMega(null);
@@ -103,22 +115,29 @@ export function StudioHeader() {
     if (e.key === "Escape") setMega(null);
   };
 
-  const here = currentHref(pathname);
-  const action = cta(pathname);
-  const panel = MEGA[mega ?? lastMega.current];
+  const here = currentHref(
+    pathname,
+    mainNav.map((i) => i.href),
+  );
+  const action = cta(pathname, { start: ui.cta.startProject, diagnostic: ui.cta.freeDiagnostic });
+  const panel = megaCopy[mega ?? lastMega.current];
+  const megaCta =
+    locale === "en"
+      ? "Can your documents stay on your premises? A free diagnostic to find out."
+      : "Vos documents peuvent-ils rester chez vous&nbsp;? Un diagnostic gratuit pour le savoir.";
 
   return (
     <>
       <header className="st-header" onMouseLeave={scheduleClose} onKeyDown={onEscape}>
-        <StLink href="/" className="st-logo" aria-label="BoostAI Consulting, accueil" onNavigate={close}>
+        <StLink href="/" className="st-logo" aria-label="BoostAI Consulting" onNavigate={close}>
           <BMark />
           <span>
             Boost<em>AI</em>
           </span>
         </StLink>
 
-        <nav className="st-nav" aria-label="Navigation principale">
-          {MAIN_NAV.map((item) =>
+        <nav className="st-nav" aria-label={locale === "en" ? "Main navigation" : "Navigation principale"}>
+          {mainNav.map((item) =>
             item.mega ? (
               <button
                 key={item.href}
@@ -144,16 +163,19 @@ export function StudioHeader() {
           )}
         </nav>
 
-        <StLink href={action.href} className="st-pill">
-          {action.label}
-        </StLink>
+        <div className="st-header-end">
+          <LanguageToggle />
+          <StLink href={action.href} className="st-pill">
+            {action.label}
+          </StLink>
+        </div>
 
         <button
           type="button"
           className="st-burger"
           aria-expanded={open}
           aria-controls="st-menu"
-          aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
+          aria-label={open ? ui.cta.closeMenu : ui.cta.openMenu}
           onClick={() => setOpen((v) => !v)}
         >
           <span />
@@ -198,16 +220,16 @@ export function StudioHeader() {
           </div>
         </div>
         <div className="of-mega-cta">
-          <p>Vos documents peuvent-ils rester chez vous&nbsp;? Un diagnostic gratuit pour le savoir.</p>
+          <p dangerouslySetInnerHTML={{ __html: megaCta }} />
           <StLink href="/services/ia-locale#diagnostic" className="of-btn" onNavigate={() => setMega(null)}>
-            Diagnostic gratuit
+            {ui.cta.freeDiagnostic}
           </StLink>
         </div>
       </div>
 
       <div className="st-menu" id="st-menu" data-open={open} aria-hidden={!open} data-lenis-prevent>
         <nav className="st-menu-main" aria-label="Menu">
-          {MAIN_NAV.map((item) => (
+          {mainNav.map((item) => (
             <StLink
               key={item.href}
               href={item.href}
@@ -219,14 +241,17 @@ export function StudioHeader() {
           ))}
         </nav>
         <div>
+          <div className="st-menu-lang">
+            <LanguageToggle />
+          </div>
           <StLink href={action.href} className="st-pill st-pill--light" onNavigate={close}>
             {action.label}
           </StLink>
           <div className="of-menu-groups">
             <section>
-              <h3>Services</h3>
+              <h3>{ui.nav.services}</h3>
               <div>
-                {SERVICE_LINKS.map((link) => (
+                {serviceLinks.map((link) => (
                   <StLink key={link.href} href={link.href} onNavigate={close}>
                     {link.label}
                   </StLink>
@@ -234,9 +259,9 @@ export function StudioHeader() {
               </div>
             </section>
             <section>
-              <h3>Secteurs</h3>
+              <h3>{ui.nav.sectors}</h3>
               <div>
-                {SECTOR_LINKS.map((link) => (
+                {sectorLinks.map((link) => (
                   <StLink key={link.href} href={link.href} onNavigate={close}>
                     {link.label}
                   </StLink>
@@ -244,9 +269,9 @@ export function StudioHeader() {
               </div>
             </section>
             <section>
-              <h3>Autres pages</h3>
+              <h3>{locale === "en" ? "Other pages" : "Autres pages"}</h3>
               <div>
-                {MENU_PAGES.map((link) => (
+                {menuPages.map((link) => (
                   <StLink key={link.href} href={link.href} onNavigate={close}>
                     {link.label}
                   </StLink>

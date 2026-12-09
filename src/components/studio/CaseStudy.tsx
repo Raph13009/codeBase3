@@ -3,7 +3,8 @@ import { gsap, Icon, MaskChars, MOTION_OK, prefersReducedMotion, StLink, useGSAP
 import { usePageReady } from "@/components/studio/PageTransition";
 import { BMark } from "@/components/studio/BMark";
 import { Lightbox } from "@/components/studio/Lightbox";
-import { CASES, nextCase, stackLabel, typeLabel, type Case, type Shot } from "@/components/studio/work";
+import { CASES, localizeCase, nextCase, stackLabel, typeLabel, type Case, type Shot } from "@/components/studio/work";
+import { useLocale } from "@/i18n/locale-context";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const isPortrait = (s: Shot) => s.h > s.w;
@@ -37,15 +38,17 @@ function galleryRows(shots: Shot[]): Row[] {
 }
 
 /** Case study page shared by projects and agents. */
-export function CaseStudy({ item }: { item: Case }) {
+export function CaseStudy({ item: raw }: { item: Case }) {
+  const { locale } = useLocale();
+  const item = localizeCase(raw, locale);
   const rootRef = useRef<HTMLDivElement>(null);
   const ready = usePageReady();
   const [intro, setIntro] = useBrowserValue<"pending" | "done">("pending", () => (prefersReducedMotion() ? "done" : "pending"));
   const [viewer, setViewer] = useState<number | null>(null);
 
-  const index = CASES.indexOf(item);
-  const next = nextCase(item);
-  const nextIndex = CASES.indexOf(next);
+  const index = CASES.findIndex((c) => c.type === raw.type && c.id === raw.id);
+  const next = localizeCase(nextCase(raw), locale);
+  const nextIndex = CASES.findIndex((c) => c.type === next.type && c.id === next.id);
   const shots = item.cover ? [item.cover, ...item.gallery] : item.gallery;
   const galleryOffset = item.cover ? 1 : 0;
   const rows = galleryRows(item.gallery);
@@ -163,7 +166,7 @@ export function CaseStudy({ item }: { item: Case }) {
             <Icon name="arrow-left" /> Réalisations
           </StLink>
           <span>
-            {typeLabel(item.type)} · {pad(index + 1)} / {pad(CASES.length)}
+            {typeLabel(item.type, locale)} · {pad(index + 1)} / {pad(CASES.length)}
           </span>
         </div>
 
@@ -183,7 +186,7 @@ export function CaseStudy({ item }: { item: Case }) {
           <div>
             <dt>(Livrable)</dt>
             <dd>
-              {typeLabel(item.type)}
+              {typeLabel(item.type, locale)}
               {item.status ? (
                 <>
                   <br />

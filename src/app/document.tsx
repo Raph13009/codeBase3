@@ -6,6 +6,8 @@
 import type { ReactNode } from "react";
 import Script from "next/script";
 import { Providers } from "./providers";
+import { LocaleProvider } from "@/i18n/locale-context";
+import type { Locale } from "@/i18n/config";
 // Same stylesheets, in the same order, as the single CSS file of the Vite build: loaded on every page (the page
 // transition curtain, styled in studio-pages.css, is on every page too).
 import "@/styles/studio.css";
@@ -15,6 +17,7 @@ import "@/styles/offer.css";
 import "@/index.css";
 
 export function SiteDocument({ lang, children }: { lang: string; children: ReactNode }) {
+  const locale = (lang === "en" ? "en" : "fr") as Locale;
   return (
     <html lang={lang} suppressHydrationWarning>
       <head>
@@ -30,16 +33,17 @@ export function SiteDocument({ lang, children }: { lang: string; children: React
         <meta name="msapplication-TileColor" content="#0B1028" />
       </head>
       <body suppressHydrationWarning>
-        <Providers>{children}</Providers>
-
-        {/* Google tag (gtag.js) */}
-        <Script src="https://www.googletagmanager.com/gtag/js?id=G-8WY18DVJ39" strategy="afterInteractive" />
-        <Script id="gtag-init" strategy="afterInteractive">
-          {`window.dataLayer = window.dataLayer || [];
+        <LocaleProvider locale={locale}>
+          <Providers>{children}</Providers>
+          {/* Google tag (gtag.js) */}
+          <Script src="https://www.googletagmanager.com/gtag/js?id=G-8WY18DVJ39" strategy="afterInteractive" />
+          <Script id="gtag-init" strategy="afterInteractive">
+            {`window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-8WY18DVJ39');`}
-        </Script>
+          </Script>
+        </LocaleProvider>
       </body>
     </html>
   );

@@ -29,11 +29,12 @@ function scrollToHash(hash: string, lenis: Lenis | null) {
  * Shell shared by every studio page: smooth scroll, header, footer and cursor
  * stay mounted between pages, only the routed content changes.
  */
-export default function StudioLayout({ children }: { children?: ReactNode }) {
+export default function StudioLayout({ children, locale = "fr" }: { children?: ReactNode; locale?: "fr" | "en" }) {
   const { pathname, hash } = useLocation();
   const lenisRef = useRef<Lenis | null>(null);
   const lockedRef = useRef(false);
   const firstRoute = useRef(true);
+  const skip = locale === "en" ? "Skip to content" : "Aller au contenu";
 
   const setScrollLock = useCallback((locked: boolean) => {
     lockedRef.current = locked;
@@ -112,12 +113,12 @@ export default function StudioLayout({ children }: { children?: ReactNode }) {
       <ScrollLockContext.Provider value={setScrollLock}>
         <StudioFonts />
         <Helmet>
-          <html lang="fr" />
+          <html lang={locale} />
           <meta name="theme-color" content="#0B1028" />
         </Helmet>
         <div className="studio">
           <a className="st-skip" href="#contenu" data-smooth-scroll="true">
-            Aller au contenu
+            {skip}
           </a>
           <StudioHeader />
           <Fragment key={pathname}>{children}</Fragment>

@@ -9,6 +9,8 @@ import { findCategory, formatDate, relatedPosts } from "@/content/blog";
 import { CTA_COPY } from "@/content/blog-cta";
 import { postImageUrl, postPath, postSchemas, type Post } from "@/content/blog-seo";
 import "@/styles/blog.css";
+import { useLocale } from "@/i18n/locale-context";
+import { getUi } from "@/i18n/ui";
 
 function useActiveSection(ids: string[]) {
   const [active, setActive] = useState(ids[0] ?? "");
@@ -28,10 +30,24 @@ function useActiveSection(ids: string[]) {
   return active;
 }
 
-function Toc({ post, active, className }: { post: Post; active: string; className?: string }) {
+function Toc({
+  post,
+  active,
+  className,
+  tocLabel,
+  faqLabel,
+  sourcesLabel,
+}: {
+  post: Post;
+  active: string;
+  className?: string;
+  tocLabel: string;
+  faqLabel: string;
+  sourcesLabel: string;
+}) {
   return (
-    <nav className={className} aria-label="Sommaire">
-      <p className="bl-toc-title">Sommaire</p>
+    <nav className={className} aria-label={tocLabel}>
+      <p className="bl-toc-title">{tocLabel}</p>
       <ol>
         {post.toc.map((t) => (
           <li key={t.id} data-depth={t.depth}>
@@ -43,14 +59,14 @@ function Toc({ post, active, className }: { post: Post; active: string; classNam
         {post.faq.length ? (
           <li data-depth={2}>
             <StLink href="#faq" aria-current={active === "faq" ? "location" : undefined}>
-              Questions fréquentes
+              {faqLabel}
             </StLink>
           </li>
         ) : null}
         {post.sources.length ? (
           <li data-depth={2}>
             <StLink href="#sources" aria-current={active === "sources" ? "location" : undefined}>
-              Sources
+              {sourcesLabel}
             </StLink>
           </li>
         ) : null}
@@ -62,6 +78,8 @@ function Toc({ post, active, className }: { post: Post; active: string; classNam
 type Props = { post: Post; allPosts: Post[] };
 
 export default function BlogPost({ post, allPosts }: Props) {
+  const { locale } = useLocale();
+  const ui = getUi(locale).blog;
   const category = findCategory(post.category);
   const copy = CTA_COPY[post.category] ?? CTA_COPY.default;
   const related = relatedPosts(allPosts, post);
@@ -82,12 +100,17 @@ export default function BlogPost({ post, allPosts }: Props) {
         noindex={draft}
       />
       <main id="contenu" tabIndex={-1} className="of-page bl-page">
+        {locale === "en" ? (
+          <div className="of-wrap" style={{ paddingTop: 24 }}>
+            <p className="of-reassure" role="status">{ui.frOnlyBanner}</p>
+          </div>
+        ) : null}
         <header className="of-hero of-hero--page bl-post-hero">
           <div className="of-wrap">
-            <nav aria-label="Fil d'Ariane" className="of-crumbs">
+            <nav aria-label={locale === "en" ? "Breadcrumb" : "Fil d'Ariane"} className="of-crumbs">
               <ol>
                 <li>
-                  <StLink href="/">Accueil</StLink>
+                  <StLink href="/">{locale === "en" ? "Home" : "Accueil"}</StLink>
                 </li>
                 <li>
                   <StLink href="/blog">Blog</StLink>
@@ -99,7 +122,7 @@ export default function BlogPost({ post, allPosts }: Props) {
             </nav>
             <p className="of-eyebrow">
               {category?.label}
-              {draft ? " · Brouillon" : ""}
+              {draft ? ` · ${ui.draft}` : ""}
             </p>
             <h1 className="of-h1 bl-title">{post.title}</h1>
             <p className="of-hero-lede">{post.description}</p>
@@ -108,12 +131,12 @@ export default function BlogPost({ post, allPosts }: Props) {
               <span aria-hidden="true">·</span>
               <time dateTime={post.date}>{formatDate(post.date)}</time>
               <span aria-hidden="true">·</span>
-              <span>{post.readingMinutes} min de lecture</span>
+              <span>{post.readingMinutes} {ui.minRead}</span>
               {post.updated && post.updated !== post.date ? (
                 <>
                   <span aria-hidden="true">·</span>
                   <span>
-                    Mis à jour le <time dateTime={post.updated}>{formatDate(post.updated)}</time>
+                    {ui.updated} <time dateTime={post.updated}>{formatDate(post.updated)}</time>
                   </span>
                 </>
               ) : null}
@@ -144,20 +167,20 @@ export default function BlogPost({ post, allPosts }: Props) {
 
             <div className="bl-layout">
               <aside className="bl-aside">
-                <Toc post={post} active={active} className="bl-toc" />
+                <Toc post={post} active={active} className="bl-toc" tocLabel={ui.toc} faqLabel={ui.faq} sourcesLabel={ui.sources} />
               </aside>
 
               <div className="bl-main">
                 <details className="bl-toc-mobile">
                   <summary>Sommaire</summary>
-                  <Toc post={post} active={active} />
+                  <Toc post={post} active={active} tocLabel={ui.toc} faqLabel={ui.faq} sourcesLabel={ui.sources} />
                 </details>
 
                 <div className="bl-prose" dangerouslySetInnerHTML={{ __html: post.html }} />
 
                 {post.faq.length ? (
                   <section className="bl-prose bl-faq" aria-labelledby="faq">
-                    <h2 id="faq">Questions fréquentes</h2>
+                    <h2 id="faq">{ui.faq}</h2>
                     {post.faq.map((f) => (
                       <div key={f.q}>
                         <h3>{f.q}</h3>

@@ -1,3 +1,4 @@
+import type { Locale } from "@/i18n/config";
 /**
  * Every project and agent shown on the site: the /realisations index,
  * the case study pages (/project/:id, /agent/:id) and the homepage reel.
@@ -519,4 +520,58 @@ export function nextCase(current: Case) {
 /** "Supabase (Auth + DB)" → "Supabase": short labels for big type. */
 export const stackLabel = (s: string) => s.replace(/\s*\(.*?\)\s*/g, "").trim();
 
-export const typeLabel = (type: CaseType) => (type === "agent" ? "Agent IA" : "Produit web");
+export const typeLabel = (type: CaseType, locale: Locale = "fr") =>
+  type === "agent"
+    ? locale === "en" ? "AI agent" : "Agent IA"
+    : locale === "en" ? "Web product" : "Produit web";
+
+/** Localized display fields for case studies (EN overlays; FR is the source). */
+const EN_CASE: Record<string, Partial<Pick<Case, "category" | "metaTitle" | "intro" | "summary">>> = {
+  "web:10": {
+    category: "E-learning app",
+    metaTitle: "OENOBOOST – Educational app about the world of wine",
+    intro: "Educational wine web app: interactive map of French vineyards (Mapbox), learning modules, guided tasting tool and gamified quizzes with premium subscription.",
+    summary: "OenoBoost is a full e-learning platform dedicated to wine, built in TypeScript with Supabase. It includes an interactive map of French appellations via Mapbox, learning modules, a visual tasting tool, gamified quizzes and a Stripe premium subscription. An ambitious, bilingual, mobile-first product monetised from launch.",
+  },
+  "web:9": {
+    category: "Booking platform",
+    metaTitle: "MYTABLE – Full-stack booking and mission management platform",
+    intro: "Full platform where clients book a chef at home, manage requests and communicate in realtime.",
+    summary: "MYTABLE is a large B2C/B2B platform built fully in TypeScript with Supabase/PostgreSQL. It covers the full business cycle: client acquisition, chef booking, realtime coordination, mission management and automated communication.",
+  },
+  "web:8": {
+    category: "Loyalty-test marketplace",
+    intro: "Marketplace connecting brands and testers for loyalty tests.",
+  },
+  "web:7": {
+    category: "Mobile-first marketplace",
+  },
+  "web:6": {
+    category: "Orientation MVP",
+  },
+  "web:5": {
+    category: "B2B commercial site",
+  },
+  "web:4": {
+    category: "Education platform",
+  },
+  "web:3": {
+    category: "Brochure site",
+  },
+  "web:2": {
+    category: "Landing page",
+  },
+  "agent:1": { category: "PDF to Excel" },
+  "agent:2": { category: "Reporting agent" },
+  "agent:3": { category: "Email" },
+  "agent:4": { category: "Invoicing" },
+  "agent:5": { category: "Admin automation" },
+  "agent:6": { category: "Personalised summary" },
+};
+
+export function localizeCase(item: Case, locale: Locale): Case {
+  if (locale !== "en") return item;
+  const patch = EN_CASE[`${item.type}:${item.id}`];
+  return patch ? { ...item, ...patch } : item;
+}
+

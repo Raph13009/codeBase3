@@ -6,29 +6,25 @@ import MetaTags from "@/components/seo/MetaTags";
 import { gsap, Icon, MOTION_OK, ScrollTrigger, StLink, useGSAP } from "@/components/studio/motion";
 import { PageHero } from "@/components/studio/PageHero";
 import { CtaBlock } from "@/components/studio/CtaBlock";
-import { AGENT_CASES, CASES, WEB_CASES, typeLabel, type Case } from "@/components/studio/work";
+import { CASES, localizeCase, typeLabel, type Case } from "@/components/studio/work";
+import { useLocale } from "@/i18n/locale-context";
+import { realisationsCopy } from "@/i18n/studio-copy";
 
 type Filter = "tout" | "web" | "agents";
 type View = "grille" | "liste";
-
-const FILTERS: { id: Filter; label: string; items: Case[] }[] = [
-  { id: "tout", label: "Tout", items: CASES },
-  { id: "web", label: "Produits web", items: WEB_CASES },
-  { id: "agents", label: "Agents IA", items: AGENT_CASES },
-];
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const caseColors = (c: Case) => ({ "--bg": c.bg, "--fg": c.fg }) as CSSProperties;
 
 /** Screenshot (or name poster) inside a project-coloured panel. */
-function CasePanel({ item, eager = false }: { item: Case; eager?: boolean }) {
+function CasePanel({ item, eager = false, previewOf = "Aperçu de" }: { item: Case; eager?: boolean; previewOf?: string }) {
   return (
     <div className="st-wpanel" data-layout={item.layout}>
       {item.card ? (
         <div className="st-wpanel-shot">
           <img
             src={item.card}
-            alt={`Aperçu de ${item.name}`}
+            alt={`${previewOf} ${item.name}`}
             loading={eager ? "eager" : "lazy"}
             decoding="async"
             style={item.cardPos ? { objectPosition: item.cardPos } : undefined}
@@ -51,6 +47,7 @@ function CasePanel({ item, eager = false }: { item: Case; eager?: boolean }) {
 
 /** Two staggered columns of large cards; the right column floats with the scroll. */
 function WorkGrid({ items }: { items: Case[] }) {
+  const { locale } = useLocale();
   const rootRef = useRef<HTMLUListElement>(null);
 
   useGSAP(
@@ -95,7 +92,7 @@ function WorkGrid({ items }: { items: Case[] }) {
             <div className="st-wcard-meta">
               <span className="n">{pad(i + 1)}</span>
               <h3>{item.name}</h3>
-              <span className="k">{typeLabel(item.type)}</span>
+              <span className="k">{typeLabel(item.type, locale)}</span>
               <p>
                 {item.category} · {item.stackShort}
               </p>
@@ -162,8 +159,8 @@ function WorkList({ items }: { items: Case[] }) {
     <div className="st-wlist" ref={rootRef} onPointerMove={onMove} onPointerLeave={() => setActive(null)}>
       <div className="st-wlist-head" aria-hidden="true">
         <span>N°</span>
-        <span>Projet</span>
-        <span>Catégorie</span>
+        <span>Project</span>
+        <span>Category</span>
         <span>Stack</span>
       </div>
       <ul data-hovering={active !== null}>
@@ -200,6 +197,16 @@ function WorkList({ items }: { items: Case[] }) {
 const Realisations = () => {
   const [params, setParams] = useSearchParams();
   const { hash } = useLocation();
+  const { locale } = useLocale();
+  const copy = realisationsCopy[locale];
+  const localized = CASES.map((c) => localizeCase(c, locale));
+  const web = localized.filter((c) => c.type === "web");
+  const agents = localized.filter((c) => c.type === "agent");
+  const FILTERS: { id: Filter; label: string; items: Case[] }[] = [
+    { id: "tout", label: copy.filters.tout, items: localized },
+    { id: "web", label: copy.filters.web, items: web },
+    { id: "agents", label: copy.filters.agents, items: agents },
+  ];
   const filter: Filter = params.get("filtre") === "agents" ? "agents" : params.get("filtre") === "web" ? "web" : "tout";
   const view: View = params.get("vue") === "liste" ? "liste" : "grille";
   const current = FILTERS.find((f) => f.id === filter) ?? FILTERS[0];
@@ -240,28 +247,33 @@ const Realisations = () => {
   return (
     <>
       <MetaTags
-        title="Nos Réalisations | BoostAI Consulting - Projets Web & IA"
-        description="Découvrez nos réalisations en développement web et intelligence artificielle&nbsp;: plateformes, MVP, sites vitrines, agents IA et automatisations."
-        keywords="réalisations, projets web, intelligence artificielle, développement, automatisation, BoostAI"
+        title={copy.metaTitle}
+        description={copy.metaDesc}
+        keywords="work, web projects, artificial intelligence, development, automation, BoostAI"
         image="/android-chrome-512x512.png"
       />
       <main id="contenu" tabIndex={-1}>
         <PageHero
-          label="(Index)"
-          line1="Projets"
-          line2="& agents IA"
-          title="Réalisations BoostAI&nbsp;: projets web et agents IA"
-          foot={<span>{pad(CASES.length)} réalisations</span>}
+          label={copy.label}
+          line1={copy.line1}
+          line2={copy.line2}
+          title={copy.title}
+          foot={
+            <span>
+              {pad(CASES.length)} {locale === "en" ? "projects" : "réalisations"}
+            </span>
+          }
         >
           <p>
-            Plateformes, MVP, sites vitrines et agents IA&nbsp;: une sélection de {CASES.length} projets conçus et
-            développés par le studio.
+            {locale === "en"
+              ? `Platforms, MVPs, brochure sites and AI agents: a selection of ${CASES.length} projects designed and built by the studio.`
+              : `Plateformes, MVP, sites vitrines et agents IA : une sélection de ${CASES.length} projets conçus et développés par le studio.`}
           </p>
         </PageHero>
 
-        <section className="st-work-index" aria-label="Liste des réalisations">
+        <section className="st-work-index" aria-label={locale === "en" ? "Work list" : "Liste des réalisations"}>
           <div className="st-wtools">
-            <div className="st-wfilters" role="group" aria-label="Filtrer les réalisations">
+            <div className="st-wfilters" role="group" aria-label={locale === "en" ? "Filter work" : "Filtrer les réalisations"}>
               {FILTERS.map((f) => (
                 <button
                   key={f.id}
@@ -274,12 +286,12 @@ const Realisations = () => {
                 </button>
               ))}
             </div>
-            <div className="st-wviews" role="group" aria-label="Affichage">
+            <div className="st-wviews" role="group" aria-label={locale === "en" ? "Display" : "Affichage"}>
               <button type="button" aria-pressed={view === "grille"} onClick={() => update({ vue: "grille" })}>
-                Grille
+                {locale === "en" ? "Grid" : "Grille"}
               </button>
               <button type="button" aria-pressed={view === "liste"} onClick={() => update({ vue: "liste" })}>
-                Liste
+                {locale === "en" ? "List" : "Liste"}
               </button>
             </div>
           </div>
@@ -289,7 +301,10 @@ const Realisations = () => {
           </div>
         </section>
 
-        <CtaBlock line1="Votre projet" line2="sera le prochain&nbsp;?" />
+        <CtaBlock
+          line1={locale === "en" ? "Your project" : "Votre projet"}
+          line2={locale === "en" ? "will be next?" : "sera le prochain\u00a0?"}
+        />
       </main>
     </>
   );

@@ -6,6 +6,7 @@ import { Icon } from "@/components/studio/motion";
 import { CONTACT_EMAIL, FORM_ENDPOINT } from "@/components/studio/data";
 import { notifyLead } from "@/lib/notify-lead";
 import type { LeadIntent } from "@/content/types";
+import { useLocale } from "@/i18n/locale-context";
 
 /** Payload of the "boost:lead" event: lets an offer card or the quiz prefill the form. */
 export type LeadPrefill = { intent?: LeadIntent; offer?: string; quiz?: string };
@@ -56,13 +57,43 @@ const STEPS = [
 
 /** Qualification form: the same FormSubmit inbox as /contact, with the fields a quote needs. */
 export function LeadForm({ id, intent: initial, title, text, source }: LeadFormProps) {
+  const { locale } = useLocale();
+  const en = locale === "en";
+  const intents = en
+    ? [
+        { id: "diagnostic" as const, label: "Free on-prem AI diagnostic", ia: true },
+        { id: "devis" as const, label: "On-prem AI quote", ia: true },
+        { id: "projet" as const, label: "Software or website", ia: false },
+        { id: "agents" as const, label: "Agents and automation", ia: false },
+      ]
+    : INTENTS;
+  const sectors = en
+    ? ["Law firm", "Notarial office", "Accounting firm", "Industry", "Other SME", "Startup", "Other"]
+    : SECTORS;
+  const sizes = en ? ["1 to 10 people", "11 to 50", "51 to 250", "More than 250"] : SIZES;
+  const users = en ? ["Fewer than 5", "5 to 10", "10 to 50", "More than 50", "Not sure yet"] : USERS;
+  const uses = en
+    ? ["Search in our documents", "Writing", "Summaries", "Data extraction", "Industry assistant", "Other"]
+    : USES;
+  const dataLevels = en
+    ? ["Highly sensitive (professional secrecy…)", "Sensitive", "Low sensitivity"]
+    : DATA_LEVELS;
+  const hardware = en ? ["None", "An existing server", "Not sure"] : HARDWARE;
+  const timing = en ? ["Less than 3 months", "3 to 6 months", "More than 6 months", "Not defined"] : TIMING;
+  const steps = en
+    ? [
+        { title: "Reply within 24 hours", text: "with a first analysis of your need." },
+        { title: "A free conversation", text: "to scope the context, with no commitment." },
+        { title: "A clear proposal", text: "with perimeter, steps and pricing." },
+      ]
+    : STEPS;
   const formRef = useRef<HTMLFormElement>(null);
   const [intent, setIntent] = useState<LeadIntent>(initial);
   const [offer, setOffer] = useState("");
   const [quiz, setQuiz] = useState("");
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
-  const isIa = INTENTS.find((i) => i.id === intent)?.ia ?? false;
+  const isIa = intents.find((i) => i.id === intent)?.ia ?? false;
 
   useEffect(() => {
     const onPrefill = (e: Event) => {
@@ -83,10 +114,10 @@ export function LeadForm({ id, intent: initial, title, text, source }: LeadFormP
     const value = (k: string) => String(fd.get(k) ?? "").trim();
 
     const next: Errors = {};
-    if (value("name").length < 2) next.name = "Indiquez votre nom.";
-    if (!EMAIL_RE.test(value("email"))) next.email = "Cette adresse email ne semble pas valide.";
-    if (value("company").length < 2) next.company = "Indiquez votre structure.";
-    if (!fd.get("consent")) next.consent = "Merci de valider pour que nous puissions vous répondre.";
+    if (value("name").length < 2) next.name = en ? "Enter your name." : "Indiquez votre nom.";
+    if (!EMAIL_RE.test(value("email"))) next.email = en ? "This email address does not look valid." : "Cette adresse email ne semble pas valide.";
+    if (value("company").length < 2) next.company = en ? "Enter your organisation." : "Indiquez votre structure.";
+    if (!fd.get("consent")) next.consent = en ? "Please confirm so we can reply." : "Merci de valider pour que nous puissions vous répondre.";
     setErrors(next);
     const first = Object.keys(next)[0];
     if (first) {
@@ -95,7 +126,7 @@ export function LeadForm({ id, intent: initial, title, text, source }: LeadFormP
     }
 
     setStatus("sending");
-    const label = INTENTS.find((i) => i.id === intent)!.label;
+    const label = intents.find((i) => i.id === intent)!.label;
     const out = new FormData();
     out.append("demande", label);
     if (offer) out.append("offre_choisie", offer);
@@ -137,7 +168,7 @@ export function LeadForm({ id, intent: initial, title, text, source }: LeadFormP
           <h2 id={`${id}-title`}>{title}</h2>
           <p>{text}</p>
           <ol>
-            {STEPS.map((s, i) => (
+            {steps.map((s, i) => (
               <li key={s.title}>
                 <span>0{i + 1}</span>
                 <p>
@@ -147,24 +178,26 @@ export function LeadForm({ id, intent: initial, title, text, source }: LeadFormP
             ))}
           </ol>
           <a className="of-lead-mail" href={`mailto:${CONTACT_EMAIL}`}>
-            Ou écrivez à {CONTACT_EMAIL}
+            {en ? "Or email" : "Ou écrivez à"} {CONTACT_EMAIL}
           </a>
         </div>
 
         {status === "done" ? (
           <div className="of-form-done" role="status" data-reveal>
-            <h3>Merci, votre demande est partie.</h3>
+            <h3>{en ? "Thanks, your request was sent." : "Merci, votre demande est partie."}</h3>
             <p>
-              Nous revenons vers vous sous 24 h avec une première analyse. Si votre demande est urgente, écrivez-nous à{" "}
+              {en
+                ? "We will get back within 24 hours with a first analysis. If urgent, email"
+                : "Nous revenons vers vous sous 24 h avec une première analyse. Si votre demande est urgente, écrivez-nous à"}{" "}
               <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
             </p>
           </div>
         ) : (
           <form className="of-form" ref={formRef} onSubmit={submit} noValidate data-reveal style={{ ["--d" as string]: "0.1s" }}>
             <fieldset>
-              <legend>Votre demande</legend>
-              <div className="of-chips" role="radiogroup" aria-label="Type de demande">
-                {INTENTS.map((i) => (
+              <legend>{en ? "Your request" : "Votre demande"}</legend>
+              <div className="of-chips" role="radiogroup" aria-label={en ? "Request type" : "Type de demande"}>
+                {intents.map((i) => (
                   <label className="of-chip" key={i.id}>
                     <input type="radio" name="intent" value={i.id} checked={intent === i.id} onChange={() => setIntent(i.id)} />
                     <span>{i.label}</span>
@@ -173,9 +206,9 @@ export function LeadForm({ id, intent: initial, title, text, source }: LeadFormP
               </div>
               {offer ? (
                 <p className="of-note" style={{ margin: 0 }}>
-                  Offre sélectionnée : <b>{offer}</b>.{" "}
+                  {en ? "Selected offer:" : "Offre sélectionnée :"} <b>{offer}</b>.{" "}
                   <button type="button" className="of-quiz-back" onClick={() => setOffer("")}>
-                    Retirer
+                    {en ? "Remove" : "Retirer"}
                   </button>
                 </p>
               ) : null}
@@ -183,7 +216,7 @@ export function LeadForm({ id, intent: initial, title, text, source }: LeadFormP
 
             <div className="of-form-grid">
               <div className="of-field">
-                <label htmlFor={`${id}-name`}>Nom *</label>
+                <label htmlFor={`${id}-name`}>{en ? "Name *" : "Nom *"}</label>
                 <input
                   className="of-input"
                   id={`${id}-name`}
@@ -199,7 +232,7 @@ export function LeadForm({ id, intent: initial, title, text, source }: LeadFormP
                 ) : null}
               </div>
               <div className="of-field">
-                <label htmlFor={`${id}-email`}>Email professionnel *</label>
+                <label htmlFor={`${id}-email`}>{en ? "Work email *" : "Email professionnel *"}</label>
                 <input
                   className="of-input"
                   id={`${id}-email`}
@@ -216,7 +249,7 @@ export function LeadForm({ id, intent: initial, title, text, source }: LeadFormP
                 ) : null}
               </div>
               <div className="of-field">
-                <label htmlFor={`${id}-company`}>Structure *</label>
+                <label htmlFor={`${id}-company`}>{en ? "Organisation *" : "Structure *"}</label>
                 <input
                   className="of-input"
                   id={`${id}-company`}
@@ -232,23 +265,23 @@ export function LeadForm({ id, intent: initial, title, text, source }: LeadFormP
                 ) : null}
               </div>
               <div className="of-field">
-                <label htmlFor={`${id}-phone`}>Téléphone (facultatif)</label>
+                <label htmlFor={`${id}-phone`}>{en ? "Phone (optional)" : "Téléphone (facultatif)"}</label>
                 <input className="of-input" id={`${id}-phone`} name="phone" type="tel" autoComplete="tel" />
               </div>
               <div className="of-field">
-                <label htmlFor={`${id}-sector`}>Secteur</label>
+                <label htmlFor={`${id}-sector`}>{en ? "Industry" : "Secteur"}</label>
                 <select className="of-select" id={`${id}-sector`} name="sector" defaultValue="">
-                  <option value="">Choisir</option>
-                  {SECTORS.map((s) => (
+                  <option value="">{en ? "Choose" : "Choisir"}</option>
+                  {sectors.map((s) => (
                     <option key={s}>{s}</option>
                   ))}
                 </select>
               </div>
               <div className="of-field">
-                <label htmlFor={`${id}-size`}>Taille de la structure</label>
+                <label htmlFor={`${id}-size`}>{en ? "Organisation size" : "Taille de la structure"}</label>
                 <select className="of-select" id={`${id}-size`} name="size" defaultValue="">
-                  <option value="">Choisir</option>
-                  {SIZES.map((s) => (
+                  <option value="">{en ? "Choose" : "Choisir"}</option>
+                  {sizes.map((s) => (
                     <option key={s}>{s}</option>
                   ))}
                 </select>
@@ -257,45 +290,45 @@ export function LeadForm({ id, intent: initial, title, text, source }: LeadFormP
               {isIa ? (
                 <>
                   <div className="of-field">
-                    <label htmlFor={`${id}-users`}>Utilisateurs de l'IA</label>
+                    <label htmlFor={`${id}-users`}>{en ? "AI users" : "Utilisateurs de l'IA"}</label>
                     <select className="of-select" id={`${id}-users`} name="users" defaultValue="">
-                      <option value="">Choisir</option>
-                      {USERS.map((s) => (
+                      <option value="">{en ? "Choose" : "Choisir"}</option>
+                      {users.map((s) => (
                         <option key={s}>{s}</option>
                       ))}
                     </select>
                   </div>
                   <div className="of-field">
-                    <label htmlFor={`${id}-timing`}>Échéance</label>
+                    <label htmlFor={`${id}-timing`}>{en ? "Timeline" : "Échéance"}</label>
                     <select className="of-select" id={`${id}-timing`} name="timing" defaultValue="">
-                      <option value="">Choisir</option>
-                      {TIMING.map((s) => (
+                      <option value="">{en ? "Choose" : "Choisir"}</option>
+                      {timing.map((s) => (
                         <option key={s}>{s}</option>
                       ))}
                     </select>
                   </div>
                   <div className="of-field of-field--wide">
-                    <label htmlFor={`${id}-data`}>Sensibilité des documents</label>
+                    <label htmlFor={`${id}-data`}>{en ? "Document sensitivity" : "Sensibilité des documents"}</label>
                     <select className="of-select" id={`${id}-data`} name="data" defaultValue="">
-                      <option value="">Choisir</option>
-                      {DATA_LEVELS.map((s) => (
+                      <option value="">{en ? "Choose" : "Choisir"}</option>
+                      {dataLevels.map((s) => (
                         <option key={s}>{s}</option>
                       ))}
                     </select>
                   </div>
                   <div className="of-field of-field--wide">
-                    <label htmlFor={`${id}-hardware`}>Matériel déjà disponible</label>
+                    <label htmlFor={`${id}-hardware`}>{en ? "Hardware already available" : "Matériel déjà disponible"}</label>
                     <select className="of-select" id={`${id}-hardware`} name="hardware" defaultValue="">
-                      <option value="">Choisir</option>
-                      {HARDWARE.map((s) => (
+                      <option value="">{en ? "Choose" : "Choisir"}</option>
+                      {hardware.map((s) => (
                         <option key={s}>{s}</option>
                       ))}
                     </select>
                   </div>
                   <fieldset className="of-field of-field--wide">
-                    <legend>Usages envisagés</legend>
+                    <legend>{en ? "Planned uses" : "Usages envisagés"}</legend>
                     <div className="of-chips">
-                      {USES.map((u) => (
+                      {uses.map((u) => (
                         <label className="of-chip" key={u}>
                           <input type="checkbox" name="uses" value={u} />
                           <span>{u}</span>
@@ -307,12 +340,12 @@ export function LeadForm({ id, intent: initial, title, text, source }: LeadFormP
               ) : null}
 
               <div className="of-field of-field--wide">
-                <label htmlFor={`${id}-message`}>Votre contexte (facultatif)</label>
+                <label htmlFor={`${id}-message`}>{en ? "Your context (optional)" : "Votre contexte (facultatif)"}</label>
                 <textarea
                   className="of-textarea"
                   id={`${id}-message`}
                   name="message"
-                  placeholder={isIa ? "Documents concernés, outils actuels, contraintes de sécurité…" : "Votre besoin en quelques lignes…"}
+                  placeholder={isIa ? (en ? "Documents involved, current tools, security constraints…" : "Documents concernés, outils actuels, contraintes de sécurité…") : (en ? "Your need in a few lines…" : "Votre besoin en quelques lignes…")}
                 />
               </div>
             </div>
@@ -327,8 +360,10 @@ export function LeadForm({ id, intent: initial, title, text, source }: LeadFormP
               <label className="of-consent">
                 <input type="checkbox" name="consent" aria-invalid={!!errors.consent} />
                 <span>
-                  J'accepte que ces informations soient utilisées pour répondre à ma demande. Elles ne sont ni revendues ni
-                  utilisées à d'autres fins. <Link to="/ocr-terms">Confidentialité</Link>
+                  {en
+                    ? "I agree that this information may be used to reply to my request. It is not sold or used for other purposes."
+                    : "J'accepte que ces informations soient utilisées pour répondre à ma demande. Elles ne sont ni revendues ni utilisées à d'autres fins."}{" "}
+                  <Link to="/ocr-terms">{en ? "Privacy" : "Confidentialité"}</Link>
                 </span>
               </label>
               {errors.consent ? <span className="of-error">{errors.consent}</span> : null}
@@ -336,16 +371,17 @@ export function LeadForm({ id, intent: initial, title, text, source }: LeadFormP
 
             {status === "error" ? (
               <p className="of-form-msg" role="alert">
-                L'envoi n'a pas abouti. Réessayez, ou écrivez-nous à <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+                {en ? "Sending failed. Try again, or email" : "L'envoi n'a pas abouti. Réessayez, ou écrivez-nous à"}{" "}
+                <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
               </p>
             ) : null}
 
             <div className="of-form-foot">
               <button type="submit" className="of-btn" disabled={status === "sending"}>
-                {status === "sending" ? "Envoi…" : intent === "devis" ? "Demander un devis" : "Envoyer ma demande"}
+                {status === "sending" ? (en ? "Sending…" : "Envoi…") : intent === "devis" ? (en ? "Request a quote" : "Demander un devis") : (en ? "Send my request" : "Envoyer ma demande")}
                 <Icon name="arrow" />
               </button>
-              <small>Réponse sous 24 h. Sans engagement.</small>
+              <small>{en ? "Reply within 24 hours. No commitment." : "Réponse sous 24 h. Sans engagement."}</small>
             </div>
           </form>
         )}

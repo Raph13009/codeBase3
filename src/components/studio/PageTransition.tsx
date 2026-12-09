@@ -5,6 +5,10 @@ import { useLocation, useNavigate } from "@/lib/router-compat";
 import { gsap, prefersReducedMotion } from "@/components/studio/motion";
 import { BMark } from "@/components/studio/BMark";
 import { findCase } from "@/components/studio/work";
+import { stripLocale } from "@/i18n/path";
+import { useLocale } from "@/i18n/locale-context";
+import { getUi } from "@/i18n/ui";
+import type { Locale } from "@/i18n/config";
 
 type TransitionApi = {
   /** Navigates behind the curtain (plain navigation when motion is reduced). */
@@ -27,21 +31,22 @@ export const usePageTransition = () => useContext(TransitionContext);
 export const usePageReady = () => useContext(TransitionContext).revealed;
 
 /** Name shown on the curtain while the destination loads. */
-function labelFor(to: string) {
-  const path = to.split(/[?#]/)[0];
-  if (path === "/") return "Accueil";
-  if (path.startsWith("/services/ia-locale")) return "IA locale";
-  if (path.startsWith("/services")) return "Services";
-  if (path.startsWith("/secteurs")) return "Secteurs";
-  if (path === "/realisations") return "Réalisations";
+function labelFor(to: string, locale: Locale) {
+  const path = stripLocale(to.split(/[?#]/)[0]);
+  const c = getUi(locale).curtain;
+  if (path === "/") return c.home;
+  if (path.startsWith("/services/ia-locale")) return c.iaLocale;
+  if (path.startsWith("/services")) return c.services;
+  if (path.startsWith("/secteurs")) return c.sectors;
+  if (path === "/realisations") return c.projects;
   const match = path.match(/^\/(project|agent)\/([^/]+)/);
-  if (match) return findCase(match[1] === "agent" ? "agent" : "web", match[2])?.name ?? "Projet";
-  if (path === "/about") return "Studio";
-  if (path === "/blog" || path.startsWith("/blog/")) return "Blog";
-  if (path === "/contact") return "Contact";
-  if (path.toLowerCase() === "/convert") return "PDF → Excel";
-  if (path === "/ocr-terms") return "Confidentialité";
-  if (path.endsWith("/agentic-commerce")) return "Commerce IA";
+  if (match) return findCase(match[1] === "agent" ? "agent" : "web", match[2])?.name ?? (locale === "en" ? "Project" : "Projet");
+  if (path === "/about") return c.studio;
+  if (path === "/blog" || path.startsWith("/blog/")) return c.blog;
+  if (path === "/contact") return c.contact;
+  if (path.toLowerCase() === "/convert") return c.convert;
+  if (path === "/ocr-terms") return c.privacy;
+  if (path.includes("agentic-commerce")) return c.commerce;
   return "BoostAI";
 }
 
@@ -53,6 +58,7 @@ function labelFor(to: string) {
 export function PageTransitionProvider({ children }: { children: ReactNode }) {
   const navigate = useNavigate();
   const location = useLocation();
+  const { locale } = useLocale();
   const curtainRef = useRef<HTMLDivElement>(null);
   const labelRef = useRef<HTMLSpanElement>(null);
   const phase = useRef<"idle" | "covering" | "covered" | "revealing">("idle");
@@ -85,7 +91,7 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
         navigate(to);
         return;
       }
-      setLabel(labelFor(to));
+      setLabel(labelFor(to, locale));
       phase.current = "covering";
       gsap
         .timeline()
@@ -99,7 +105,7 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
           navigate(to);
         }, 0.66);
     },
-    [navigate],
+    [navigate, locale],
   );
 
   // The new route has rendered behind the curtain: let it paint, then lift

@@ -42,7 +42,7 @@ export const MAIN_NAV: MainNavItem[] = [
 
 /** Secondary pages (mobile menu, footer). */
 export const MENU_PAGES: NavLink[] = [
-  { label: "Commerce IA", href: "/fr/agentic-commerce" },
+  { label: "Commerce IA", href: "/agentic-commerce" },
   { label: "Convertir un PDF", href: "/Convert" },
   { label: "Contact", href: "/contact" },
 ];

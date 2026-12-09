@@ -1,5 +1,31 @@
 [
   {
+    "slug": "facturation-electronique-pme",
+    "url": "https://www.boostaiconsulting.com/blog/facturation-electronique-pme",
+    "title": "Facturation électronique PME : que faire",
+    "primaryKeyword": "facturation électronique pme",
+    "keywords": [
+      "facturation électronique pme",
+      "facture électronique obligatoire",
+      "plateforme agréée",
+      "Factur-X",
+      "réception facture électronique 2026"
+    ],
+    "category": "developpement-logiciel",
+    "status": "published",
+    "date": "2026-12-09",
+    "sources": [
+      "https://www.impots.gouv.fr/professionnel/questions/partir-de-quand-suis-je-concerne-par-la-reforme-de-la-facturation",
+      "https://www.impots.gouv.fr/sites/default/files/media/1_metier/2_professionnel/EV/2_gestion/290_facturation_electronique/faq---fe_je-decouvre-la-facturation-electronique.pdf",
+      "https://www.impots.gouv.fr/sites/default/files/media/1_metier/2_professionnel/EV/2_gestion/290_facturation_electronique/fiches_reforme/fiche-3.pdf",
+      "https://www.impots.gouv.fr/sites/default/files/media/1_metier/2_professionnel/EV/2_gestion/290_facturation_electronique/guide_pratique_facturation_electronique.pdf"
+    ],
+    "score": 80,
+    "reason": "Calendrier DGFiP déjà en vigueur pour la réception, aucune page du site, intention logiciel métier.",
+    "loggedAt": "2026-12-09",
+    "metrics": []
+  },
+  {
     "slug": "agent-ia-entreprise-assistant-ou-automatisation",
     "url": "https://www.boostaiconsulting.com/blog/agent-ia-entreprise-assistant-ou-automatisation",
     "title": "Agent IA entreprise : assistant, workflow ou vrai agent ?",

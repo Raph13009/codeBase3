@@ -59,6 +59,10 @@ export const postPath = (slug: string) => `${BLOG_PATH}/${slug}`;
 
 export const postImageUrl = (post: Post) => (post.image ? absoluteUrl(post.image.src) : SITE.ogImage);
 
+/** Schema.org rejects a date with no time or timezone. Paris is UTC+1 in December. */
+export const schemaDate = (value: string) =>
+  /^\d{4}-\d{2}-\d{2}$/.test(value) ? `${value}T00:00:00+01:00` : value;
+
 /** Article, breadcrumb and FAQ structured data of one post. */
 export function postSchemas(post: Post, category?: Category): object[] {
   const url = absoluteUrl(postPath(post.slug));
@@ -72,8 +76,8 @@ export function postSchemas(post: Post, category?: Category): object[] {
       headline: post.title,
       description: post.description,
       inLanguage: "fr-FR",
-      datePublished: post.date,
-      dateModified: post.updated || post.date,
+      datePublished: schemaDate(post.date),
+      dateModified: schemaDate(post.updated || post.date),
       wordCount: post.words,
       articleSection: category?.label,
       keywords: post.keywords.join(", "),
@@ -114,7 +118,7 @@ export function blogIndexSchemas(posts: Post[]): object[] {
         "@type": "BlogPosting",
         headline: p.title,
         url: absoluteUrl(postPath(p.slug)),
-        datePublished: p.date,
+        datePublished: schemaDate(p.date),
       })),
     },
   ];

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import BlogPost from "@/views/BlogPost";
-import { postPath } from "@/content/blog-seo";
+import { postPath, schemaDate } from "@/content/blog-seo";
 import { getBlogPosts, getPostBySlug, getPublishedPosts } from "@/lib/blog-server";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -25,8 +25,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       type: "article",
       title: post.title,
       description: post.description,
-      publishedTime: post.date,
-      modifiedTime: post.updated || post.date,
+      publishedTime: schemaDate(post.date),
+      modifiedTime: schemaDate(post.updated || post.date),
       images: post.image ? [{ url: post.image.src }] : undefined,
     },
   };

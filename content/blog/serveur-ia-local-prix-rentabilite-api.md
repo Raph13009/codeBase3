@@ -1,5 +1,5 @@
 ---
-title: "Serveur IA local : prix réel et rentabilité face à une API"
+title: "Serveur IA local : prix face à l'API"
 description: "Une carte NVIDIA de 96 Go coûte environ 16 300 € HT, une API quelques dollars le million de tokens. Nos calculs de rentabilité, prix de décembre 2026."
 category: infrastructure
 primaryKeyword: "serveur ia local prix"
@@ -11,6 +11,7 @@ keywords:
   - "carte graphique ia entreprise"
   - "rtx pro 6000 prix"
 date: 2026-12-05
+updated: 2026-12-09
 status: published
 author: "Raphaël Levy"
 featured: false
@@ -150,6 +151,10 @@ Le prix n'est pas le seul critère, et ce n'est souvent pas le premier.
 **Un site isolé ou sans connexion fiable.** Un atelier, un chantier ou un site industriel ne peut pas dépendre d'un service distant pour fonctionner.
 
 Entre les deux, certains fournisseurs proposent un traitement régional : Mistral indique des points d'accès européens pour une partie de ses modèles. Cela règle la question du lieu de traitement, pas celle du contrat ni de l'accès aux données, que votre juriste ou votre délégué à la protection des données doit valider.
+
+## IA locale ou cloud
+
+Le cloud, dans ce calcul, c'est l'API : le modèle tourne chez le fournisseur. L'IA locale tourne sur un serveur que vous hébergez. Le prix se compare dans les sections ci-dessus. Le lieu d'installation se choisit ensuite : [IA on-premise en France](/services/ia-locale/ia-on-premise-france) pour le serveur dans vos locaux, en colocation ou chez un hébergeur français, et [IA souveraine en entreprise](/services/ia-locale/ia-souveraine-entreprise) pour ce que « souveraine » recouvre vraiment.
 
 ## Comment décider sans se tromper
 

@@ -64,10 +64,10 @@ export const landingIaLocale: PageDef = {
   path: IA_LOCALE_PATH,
   kind: "landing",
   name: "IA locale",
-  title: "Installation d'IA locale en entreprise | BoostAI Consulting",
+  title: "IA locale en entreprise : installation | BoostAI Consulting",
   description:
-    "Installation d'IA locale, privée et souveraine pour entreprises : audit, serveur GPU NVIDIA, intégration documentaire, formation, maintenance. Diagnostic gratuit.",
-  h1: "Installation d'IA locale en entreprise",
+    "Installation d'IA locale et souveraine pour entreprises : audit, serveur GPU NVIDIA, intégration documentaire, formation, maintenance. Diagnostic gratuit.",
+  h1: "IA locale en entreprise : installation",
   eyebrow: "IA locale, privée et souveraine",
   intro:
     "Un assistant IA qui travaille sur vos documents sans qu'ils quittent votre entreprise. Nous auditons, dimensionnons le serveur GPU, installons, connectons vos sources, formons vos équipes et assurons la maintenance.",
@@ -93,10 +93,19 @@ export const landingIaLocale: PageDef = {
     {
       kind: "lede",
       id: "en-bref",
-      title: "En bref",
+      title: "Qu'est-ce qu'une IA locale ?",
       paragraphs: [
         "Une IA locale est un assistant d'intelligence artificielle (modèle de langage, chat, recherche dans vos documents) qui tourne sur un serveur que vous maîtrisez plutôt que sur le cloud d'un fournisseur. Vos questions et vos documents ne quittent pas votre périmètre.",
         "BoostAI Consulting, agence de développement logiciel et d'IA basée à Paris, prend en charge l'ensemble du projet : audit, dimensionnement du serveur GPU, installation, intégration documentaire, formation et maintenance. Elle convient surtout aux structures qui traitent des données confidentielles : cabinets d'avocats, notaires, experts-comptables, industriels.",
+      ],
+    },
+    {
+      kind: "callout",
+      id: "meilleure-ia-locale",
+      title: "Quelle est la meilleure IA locale ?",
+      paragraphs: [
+        "Il n'y en a pas une, valable pour tout le monde. Le bon modèle est celui qui tient sur votre serveur, dont la licence autorise votre usage, et qui répond correctement sur vos documents. Nous comparons des modèles ouverts, dont Mistral, Llama, Qwen et Gemma, sur vos propres questions avant d'en retenir un.",
+        "Un poste suffit pour un essai. Une équipe passe ensuite à un serveur GPU dimensionné, avec des comptes et une recherche dans vos documents.",
       ],
     },
     { kind: "steps", id: "methode", title: "De l'audit à la maintenance, en six étapes", intro: "Un accompagnement de bout en bout, avec un livrable à chaque étape.", items: IA_STEPS.map((s) => ({ title: s.title, text: s.text, deliverable: s.deliverable })) },
@@ -382,6 +391,22 @@ export const intentPages: PageDef[] = [
         ],
       },
       {
+        kind: "callout",
+        id: "installer-modele",
+        title: "Comment installer un modèle d'IA local sur un ordinateur ?",
+        paragraphs: [
+          "Sur un poste, l'installation la plus simple passe par un moteur comme Ollama ou llama.cpp. On choisit un modèle ouvert dont la taille tient dans la mémoire de la carte, on le télécharge, puis on l'interroge sur la machine. Pour une équipe, ce poste sert de prototype : la mise en production se fait sur le serveur dimensionné, avec des comptes, une journalisation et la recherche dans vos documents.",
+        ],
+      },
+      {
+        kind: "callout",
+        id: "sans-internet",
+        title: "Quelles solutions d'IA locale fonctionnent sans connexion Internet ?",
+        paragraphs: [
+          "Une fois le modèle installé, l'assistant peut répondre sans connexion : les questions et les documents restent dans le réseau de l'entreprise. Les mises à jour du modèle se font alors par un transfert contrôlé, pas par un appel à un service en ligne.",
+        ],
+      },
+      {
         kind: "table",
         title: "Quel moteur d'inférence pour quel contexte ?",
         head: ["Moteur", "Points forts", "Plutôt pour"],
@@ -401,7 +426,7 @@ export const intentPages: PageDef[] = [
       },
       {
         kind: "steps",
-        title: "Déroulé type",
+        title: "Comment avoir une IA locale ?",
         items: [
           { title: "Cadrage et corpus", text: "Sélection des sources, état des droits d'accès, jeu de questions de test." },
           { title: "Prototype", text: "Mise en place rapide sur un poste ou un serveur de test pour comparer modèles et réglages." },
@@ -463,7 +488,7 @@ export const intentPages: PageDef[] = [
     blocks: [
       {
         kind: "lede",
-        title: "En bref",
+        title: "IA locale ou ChatGPT",
         paragraphs: [
           "Une alternative privée à ChatGPT est un assistant avec une interface de conversation similaire, mais dont les modèles tournent sur votre infrastructure : les questions et les documents ne partent pas chez un fournisseur. Elle permet en plus d'interroger vos propres documents, avec sources citées.",
         ],
@@ -530,10 +555,10 @@ export const intentPages: PageDef[] = [
     path: `${IA_LOCALE_PATH}/ia-on-premise-france`,
     kind: "intent",
     name: "IA on-premise en France",
-    title: "IA on-premise en France : installation en entreprise",
+    title: "Installer une IA on-premise en France pour une PME",
     description:
-      "IA on-premise en France : serveur dans vos locaux, en colocation ou chez un hébergeur français. Pré-requis, options d'hébergement, cadre réglementaire et accompagnement.",
-    h1: "IA on-premise en France : installer l'IA dans vos murs",
+      "Installer une IA on-premise pour une PME française : serveur dans vos locaux, en colocation ou chez un hébergeur français. Pré-requis et accompagnement.",
+    h1: "Installer une IA on-premise en France pour une PME",
     eyebrow: "IA locale · On-premise",
     intro:
       "On-premise signifie que l'IA tourne sur un serveur que vous hébergez. Voici les options, les pré-requis et le cadre à vérifier.",

@@ -7,7 +7,7 @@ import { PageSeo } from "@/components/offer/PageSeo";
 import { StLink } from "@/components/studio/motion";
 import { findCategory, formatDate, relatedPosts } from "@/content/blog";
 import { CTA_COPY } from "@/content/blog-cta";
-import { postImageUrl, postPath, postSchemas, type Post } from "@/content/blog-seo";
+import { postImageUrl, postPath, postSchemas, schemaDate, type Post } from "@/content/blog-seo";
 import "@/styles/blog.css";
 import { useLocale } from "@/i18n/locale-context";
 import { getUi } from "@/i18n/ui";
@@ -96,7 +96,7 @@ export default function BlogPost({ post, allPosts }: Props) {
         path={path}
         schemas={postSchemas(post, category)}
         keywords={post.keywords}
-        article={{ image: postImageUrl(post), published: post.date, modified: post.updated || post.date }}
+        article={{ image: postImageUrl(post), published: schemaDate(post.date), modified: schemaDate(post.updated || post.date) }}
         noindex={draft}
       />
       <main id="contenu" tabIndex={-1} className="of-page bl-page">
@@ -129,14 +129,14 @@ export default function BlogPost({ post, allPosts }: Props) {
             <p className="bl-byline">
               <span>{post.author}</span>
               <span aria-hidden="true">·</span>
-              <time dateTime={post.date}>{formatDate(post.date)}</time>
+              <time dateTime={schemaDate(post.date)}>{formatDate(post.date)}</time>
               <span aria-hidden="true">·</span>
               <span>{post.readingMinutes} {ui.minRead}</span>
               {post.updated && post.updated !== post.date ? (
                 <>
                   <span aria-hidden="true">·</span>
                   <span>
-                    {ui.updated} <time dateTime={post.updated}>{formatDate(post.updated)}</time>
+                    {ui.updated} <time dateTime={schemaDate(post.updated)}>{formatDate(post.updated)}</time>
                   </span>
                 </>
               ) : null}

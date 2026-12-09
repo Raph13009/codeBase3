@@ -1,8 +1,8 @@
 import { Fragment, useEffect, useRef, type CSSProperties } from "react";
-import { Link } from "@/lib/router-compat";
 import type { Locale } from "@/lib/agentic-commerce/i18n/config";
 import type { Dictionary } from "@/lib/agentic-commerce/i18n/dictionaries/en";
 import { trackAgenticEvent } from "@/lib/agentic-commerce/analytics";
+import { languageSwitchCopy, useLanguageSwitch } from "@/components/studio/LanguageSwitch";
 import { Icon, prefersReducedMotion } from "@/components/agentic-commerce/shared";
 import { AgentConsole } from "@/components/agentic-commerce/sections/AgentConsole";
 
@@ -16,6 +16,8 @@ const SWAP_MS = 420;
 
 export function Hero({ locale, dict }: Props) {
   const { hero } = dict;
+  const { switchLanguage } = useLanguageSwitch();
+  const language = languageSwitchCopy(locale);
   const rotRef = useRef<HTMLSpanElement>(null);
   const wordRef = useRef<HTMLSpanElement>(null);
   const measureRef = useRef<HTMLSpanElement>(null);
@@ -81,14 +83,17 @@ export function Hero({ locale, dict }: Props) {
             <span className="live" />
             {hero.badge}
           </span>
-          <Link
+          <button
+            type="button"
             className="badge"
-            to={dict.nav.switchHref}
-            hrefLang={locale === "en" ? "fr" : "en"}
-            onClick={() => trackAgenticEvent("nav_lang", { locale })}
+            lang={locale === "en" ? "fr" : "en"}
+            onClick={() => {
+              trackAgenticEvent("nav_lang", { locale });
+              switchLanguage(locale === "en" ? "fr" : "en");
+            }}
           >
-            {dict.nav.switchLabel}
-          </Link>
+            {language.label}
+          </button>
         </div>
 
         <h1 className="hero-title">

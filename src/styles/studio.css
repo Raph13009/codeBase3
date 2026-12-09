@@ -314,49 +314,35 @@ html.lenis body {
   color: #0b1028;
 }
 
-.studio .st-lang {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  padding: 3px;
+.studio .st-lang-switch {
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 999px;
   border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
-  border-radius: 999px;
-}
-
-.studio .st-lang-btn {
-  min-width: 36px;
-  height: 28px;
-  padding: 0 10px;
-  border-radius: 999px;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  line-height: 1;
-  color: inherit;
   background: transparent;
-  opacity: 0.65;
+  color: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  cursor: pointer;
 }
 
-.studio .st-lang-btn[aria-pressed="true"] {
-  background: currentColor;
-  color: #0b1028;
-  opacity: 1;
-  mix-blend-mode: difference;
+.studio .st-lang-switch:hover {
+  background: color-mix(in srgb, currentColor 10%, transparent);
 }
 
 .studio .st-menu-lang {
   margin-bottom: 18px;
 }
 
-.studio .st-menu-lang .st-lang {
+.studio .st-menu-lang .st-lang-switch {
   border-color: rgba(11, 16, 40, 0.2);
   color: #0b1028;
 }
 
-.studio .st-menu-lang .st-lang-btn[aria-pressed="true"] {
-  background: #0b1028;
-  color: #f8f9fb;
-  mix-blend-mode: normal;
+.studio .st-menu-lang .st-lang-switch:hover {
+  background: rgba(11, 16, 40, 0.06);
 }
 
 .studio .st-burger {

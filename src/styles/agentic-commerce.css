@@ -50,6 +50,7 @@
 .agentic-commerce .hero-meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:clamp(24px,3vw,40px)}
 .agentic-commerce .tag{display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .agentic-commerce .badge{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:999px;background:var(--white);box-shadow:var(--sh-sm);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.agentic-commerce button.badge{border:0;cursor:pointer;font:inherit;text-transform:none;letter-spacing:.01em;font-size:13px}
 .agentic-commerce .live{width:8px;height:8px;border-radius:50%;background:var(--live);flex:none;animation:ping 2.2s infinite}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(34,197,94,.55)}80%,100%{box-shadow:0 0 0 8px rgba(34,197,94,0)}}
 .agentic-commerce .hero-title{position:relative;font-size:clamp(44px,7.4vw,120px);line-height:.93;letter-spacing:-.06em;font-weight:700;margin:0;text-wrap:balance}

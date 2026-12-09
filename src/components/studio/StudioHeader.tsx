@@ -7,7 +7,7 @@ import { getUi } from "@/i18n/ui";
 import { getIaLinks, getMainNav, getMenuPages, getSectorLinks, getServiceLinks } from "@/i18n/nav";
 import { LenisContext, StLink } from "@/components/studio/motion";
 import { BMark } from "@/components/studio/BMark";
-import { LanguageToggle } from "@/components/studio/LanguageToggle";
+import { LanguageSwitch } from "@/components/studio/LanguageSwitch";
 import type { NavLink } from "@/content/nav";
 import { stripLocale } from "@/i18n/path";
 
@@ -164,7 +164,7 @@ export function StudioHeader() {
         </nav>
 
         <div className="st-header-end">
-          <LanguageToggle />
+          <LanguageSwitch />
           <StLink href={action.href} className="st-pill">
             {action.label}
           </StLink>
@@ -242,7 +242,7 @@ export function StudioHeader() {
         </nav>
         <div>
           <div className="st-menu-lang">
-            <LanguageToggle />
+            <LanguageSwitch />
           </div>
           <StLink href={action.href} className="st-pill st-pill--light" onNavigate={close}>
             {action.label}

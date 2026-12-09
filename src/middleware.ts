@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { LOCALE_COOKIE, LOCALE_HEADER } from "@/i18n/config";
-import { pathHasEnSuffix, stripLocale } from "@/i18n/path";
+import { pathHasEnSuffix } from "@/i18n/path";
 
 const PASSTHROUGH =
   /^\/(api|_next|admin|sitemap|llms\.txt|favicon|.*\.[a-z0-9]+$)/i;
@@ -29,12 +29,11 @@ export function middleware(request: NextRequest) {
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set(LOCALE_HEADER, locale);
 
-  const response = (() => {
-    if (!isEn) return NextResponse.next({ request: { headers: requestHeaders } });
-    const url = request.nextUrl.clone();
-    url.pathname = stripLocale(pathname);
-    return NextResponse.rewrite(url, { request: { headers: requestHeaders } });
-  })();
+  // Do not rewrite /page/en back to /page. A rewrite makes Next.js treat both
+  // languages as the same route, so a client-side switch updates the address
+  // bar and then snaps it back, and the page stays in the previous language
+  // until a full reload. /page/en is a real route (see the en/page.tsx files).
+  const response = NextResponse.next({ request: { headers: requestHeaders } });
 
   response.cookies.set(LOCALE_COOKIE, locale, {
     path: "/",

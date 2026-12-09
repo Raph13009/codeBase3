@@ -9,6 +9,7 @@ import { StudioFonts } from "@/components/studio/StudioFonts";
 import { StudioHeader } from "@/components/studio/StudioHeader";
 import { StudioFooter } from "@/components/studio/StudioFooter";
 import { Cursor } from "@/components/studio/Cursor";
+import { useLocale } from "@/i18n/locale-context";
 import "@/styles/studio.css";
 import "@/styles/studio-pages.css";
 
@@ -29,8 +30,9 @@ function scrollToHash(hash: string, lenis: Lenis | null) {
  * Shell shared by every studio page: smooth scroll, header, footer and cursor
  * stay mounted between pages, only the routed content changes.
  */
-export default function StudioLayout({ children, locale = "fr" }: { children?: ReactNode; locale?: "fr" | "en" }) {
+export default function StudioLayout({ children }: { children?: ReactNode; locale?: "fr" | "en" }) {
   const { pathname, hash } = useLocation();
+  const { locale } = useLocale();
   const lenisRef = useRef<Lenis | null>(null);
   const lockedRef = useRef(false);
   const firstRoute = useRef(true);

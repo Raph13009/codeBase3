@@ -1,31 +1,19 @@
 "use client";
 
 import { useEffect } from "react";
-import { useParams, Navigate } from "@/lib/router-compat";
-import {
-  isLocale,
-  type Locale,
-} from "@/lib/agentic-commerce/i18n/config";
 import { getDictionary } from "@/lib/agentic-commerce/i18n/get-dictionary";
 import { AgenticLandingPage } from "@/components/agentic-commerce/LandingPage";
 import { AgenticCommerceMeta } from "@/components/agentic-commerce/AgenticCommerceMeta";
+import { useLocale } from "@/i18n/locale-context";
 import "@/styles/agentic-commerce.css";
 
-const AgenticCommerce = ({ locale: localeProp }: { locale?: Locale } = {}) => {
-  const { locale: localeRoute } = useParams<{ locale: string }>();
-  const localeParam = localeProp ?? localeRoute;
-  const localeValid = Boolean(localeParam && isLocale(localeParam));
-  const locale: Locale = localeValid ? (localeParam as Locale) : "en";
+const AgenticCommerce = () => {
+  const { locale } = useLocale();
   const dict = getDictionary(locale);
 
   useEffect(() => {
-    if (!localeValid) return;
     document.documentElement.lang = locale;
-    window.scrollTo(0, 0);
-    return () => {
-      document.documentElement.lang = "en";
-    };
-  }, [locale, localeValid]);
+  }, [locale]);
 
   useEffect(() => {
     // Global `overflow-x: hidden` on html/body breaks `position: sticky`
@@ -41,14 +29,10 @@ const AgenticCommerce = ({ locale: localeProp }: { locale?: Locale } = {}) => {
     };
   }, []);
 
-  if (!localeValid) {
-    return <Navigate to="/en/agentic-commerce" replace />;
-  }
-
   return (
     <div className="agentic-commerce js min-h-screen">
       <AgenticCommerceMeta locale={locale} dict={dict} />
-      <AgenticLandingPage locale={locale} dict={dict} />
+      <AgenticLandingPage key={locale} locale={locale} dict={dict} />
     </div>
   );
 };

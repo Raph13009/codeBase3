@@ -17,13 +17,23 @@ import ContentPage from "@/views/ContentPage"
 // Any other address reaches this route too: it answers with the studio's 404 page (not-found.tsx).
 export const dynamicParams = true
 
-const toPath = (chemin: string[]) => "/" + chemin.map((s) => decodeURIComponent(s)).join("/")
+/** Drop a trailing /en so /services/ia-locale/en resolves the same page as /services/ia-locale. */
+const toParts = (chemin: string[]) => {
+  const parts = chemin.map((s) => decodeURIComponent(s))
+  if (parts[parts.length - 1] === "en") parts.pop()
+  return parts
+}
+
+const toPath = (chemin: string[]) => {
+  const parts = toParts(chemin)
+  return parts.length ? "/" + parts.join("/") : "/"
+}
 
 export function generateStaticParams() {
-  return [
-    ...getPages("fr").map((page) => ({ chemin: page.path.split("/").filter(Boolean) })),
-    ...seoPages().map((page) => ({ chemin: page.segments })),
-  ]
+  const content = getPages("fr").map((page) => ({ chemin: page.path.split("/").filter(Boolean) }))
+  const seo = seoPages().map((page) => ({ chemin: page.segments }))
+  const withEn = (items: { chemin: string[] }[]) => items.map((item) => ({ chemin: [...item.chemin, "en"] }))
+  return [...content, ...withEn(content), ...seo, ...withEn(seo)]
 }
 
 type Props = { params: Promise<{ chemin: string[] }> }
@@ -50,19 +60,28 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       alternates: localeAlternatesFor(path, locale),
     }
   }
-  const page = seoPage(chemin)
+  const page = seoPage(toParts(chemin))
   return page ? seoMetadata(page) : {}
 }
 
 export default async function CatchAllPage({ params }: Props) {
   const { chemin } = await params
-  const locale = await getLocale()
-  const content = getPage(toPath(chemin), locale)
-  if (content) {
-    const chrome = getHomeChrome(locale)
-    return <ContentPage page={withPlaybookPages(content, chrome.playbookRelated)} />
+  const path = toPath(chemin)
+  const fr = getPage(path, "fr")
+  const en = getPage(path, "en")
+  if (fr || en) {
+    const chromeFr = getHomeChrome("fr")
+    const chromeEn = getHomeChrome("en")
+    return (
+      <ContentPage
+        pages={{
+          fr: fr ? withPlaybookPages(fr, chromeFr.playbookRelated) : undefined,
+          en: en ? withPlaybookPages(en, chromeEn.playbookRelated) : undefined,
+        }}
+      />
+    )
   }
-  const page = seoPage(chemin)
+  const page = seoPage(toParts(chemin))
   if (!page) notFound()
   return <SeoArticle page={page} />
 }

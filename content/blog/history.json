@@ -1,5 +1,32 @@
 [
   {
+    "slug": "accessibilite-site-web-obligation",
+    "url": "https://www.boostaiconsulting.com/blog/accessibilite-site-web-obligation",
+    "title": "Accessibilité site web : qui est obligé",
+    "primaryKeyword": "accessibilité site web obligation",
+    "keywords": [
+      "accessibilité site web obligation",
+      "accessibilité commerce électronique",
+      "RGAA",
+      "directive accessibilité 2025",
+      "site vitrine accessibilité"
+    ],
+    "category": "developpement-logiciel",
+    "status": "published",
+    "date": "2026-12-12",
+    "sources": [
+      "https://www.legifrance.gouv.fr/codes/id/LEGISCTA000047284903",
+      "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000048180184",
+      "https://eur-lex.europa.eu/eli/dir/2019/882/oj?locale=fr",
+      "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000038811937",
+      "https://design.numerique.gouv.fr/articles/2025-07-31-european-accessibility-act/"
+    ],
+    "score": 73,
+    "reason": "Autocomplete sur l'obligation, calendrier du 28 juin 2025 déjà en vigueur, aucune page du site ne distingue vitrine et commerce électronique.",
+    "loggedAt": "2026-12-12",
+    "metrics": []
+  },
+  {
     "slug": "facturation-electronique-pme",
     "url": "https://www.boostaiconsulting.com/blog/facturation-electronique-pme",
     "title": "Facturation électronique PME : que faire",

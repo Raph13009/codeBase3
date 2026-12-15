@@ -3,10 +3,32 @@ import { LOCALE_COOKIE, LOCALE_HEADER } from "@/i18n/config";
 import { pathHasEnSuffix } from "@/i18n/path";
 
 const PASSTHROUGH =
-  /^\/(api|_next|admin|sitemap|llms\.txt|favicon|.*\.[a-z0-9]+$)/i;
+  /^\/(api|_next|admin|taxhacker|sitemap|llms\.txt|favicon|.*\.[a-z0-9]+$)/i;
+
+function isTaxhackerHost(host: string) {
+  const name = host.split(":")[0].toLowerCase();
+  return name === "taxhacker.boostaiconsulting.com" || name.startsWith("taxhacker.");
+}
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  const host = request.headers.get("host") || "";
+
+  if (isTaxhackerHost(host)) {
+    if (
+      pathname.startsWith("/api/") ||
+      pathname.startsWith("/_next") ||
+      pathname.includes(".")
+    ) {
+      return NextResponse.next();
+    }
+    if (!pathname.startsWith("/taxhacker")) {
+      const url = request.nextUrl.clone();
+      url.pathname = `/taxhacker${pathname === "/" ? "" : pathname}`;
+      return NextResponse.rewrite(url);
+    }
+    return NextResponse.next();
+  }
 
   // Legacy agentic-commerce URLs → suffix model
   if (pathname === "/en/agentic-commerce" || pathname === "/en/agentic-commerce/") {

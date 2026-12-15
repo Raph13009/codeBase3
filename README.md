@@ -12,6 +12,10 @@ BoostAI Consulting specializes in providing AI solutions to help companies strea
 - Machine Learning Implementation
 - Data Analysis and Insights
 
+## TaxHacker POC
+
+The hackathon tax copilot lives at `/taxhacker` and does not change the marketing homepage. Demo data is in-repo (no database). See [TAXHACKER.md](./TAXHACKER.md).
+
 ## Getting Started
 
 ### Prerequisites

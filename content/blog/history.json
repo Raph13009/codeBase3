@@ -1,5 +1,27 @@
 [
   {
+    "slug": "integration-llm-logiciel-sur-mesure",
+    "url": "https://www.boostaiconsulting.com/blog/integration-llm-logiciel-sur-mesure",
+    "title": "Intégrer un LLM dans un logiciel sur mesure",
+    "primaryKeyword": "intégration llm logiciel sur mesure",
+    "keywords": [
+      "intégration llm logiciel sur mesure",
+      "LLM logiciel métier",
+      "API modèle de langage"
+    ],
+    "category": "developpement-logiciel",
+    "status": "published",
+    "date": "2026-12-17",
+    "sources": [
+      "https://developers.openai.com/api/docs/pricing",
+      "https://cnil.fr/fr/les-questions-reponses-de-la-cnil-sur-lutilisation-dun-systeme-dia-generative"
+    ],
+    "score": 79,
+    "reason": "Requête Search Console sans article, intention devis logiciel, API et CNIL sourcées",
+    "loggedAt": "2026-12-17",
+    "metrics": []
+  },
+  {
     "slug": "cahier-des-charges-logiciel",
     "url": "https://www.boostaiconsulting.com/blog/cahier-des-charges-logiciel",
     "title": "Cahier des charges logiciel : avant le devis",

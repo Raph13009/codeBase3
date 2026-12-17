@@ -1,0 +1,32 @@
+{
+  "graphql": "https://crm.boostaiconsulting.com/graphql",
+  "googlePlaces": false,
+  "batchSize": 50,
+  "targets": { "COA": 250, "CIF": 150, "EC": 100 },
+  "orias": {
+    "COA": "https://www.orias.fr/api/document/content?id=2c9419eea232b71801a279230be25927",
+    "CIF": "https://www.orias.fr/api/document/content?id=2c9419eea232b71801a2752f33884f89"
+  },
+  "sirene": "https://recherche-entreprises.api.gouv.fr/search",
+  "oecSearch": "https://annuaire.experts-comptables.org/recherche",
+  "professions": {
+    "COA": "b83dbd0e-251f-4b73-bc3a-d273b554b8e5",
+    "CIF": "2e13ede3-a9f2-43eb-ac01-d60171a1cce7",
+    "EC": "0ec157a1-d6f8-45a2-a3cd-b4d1bfac308d"
+  },
+  "zones": {
+    "IDF": "6442d9d7-cf03-4b61-8d3a-15daf974beb1",
+    "ARA": "4757f7da-d6b2-409d-8063-dffbc0fc73ea",
+    "PACA": "1b7591c6-d909-44d4-a274-9473f5459b39"
+  },
+  "regionDepartments": {
+    "IDF": ["75", "77", "78", "91", "92", "93", "94", "95"],
+    "ARA": ["01", "03", "07", "15", "26", "38", "42", "43", "63", "69", "73", "74"],
+    "PACA": ["04", "05", "06", "13", "83", "84"]
+  },
+  "rcsPriority": {
+    "IDF": ["PARIS", "NANTERRE", "VERSAILLES", "CRETEIL", "BOBIGNY", "PONTOISE", "MELUN", "MEAUX", "EVRY", "FONTAINEBLEAU"],
+    "ARA": ["LYON", "SAINT-ETIENNE", "GRENOBLE", "BOURG-EN-BRESSE", "ANNECY", "CHAMBERY", "CLERMONT-FERRAND", "VALENCE", "VIENNE", "VILLEFRANCHE"],
+    "PACA": ["MARSEILLE", "AIX-EN-PROVENCE", "NICE", "TOULON", "AVIGNON", "GRASSE", "DRAGUIGNAN", "TARASCON"]
+  }
+}

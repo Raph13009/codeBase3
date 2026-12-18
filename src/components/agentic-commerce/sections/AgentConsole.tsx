@@ -23,7 +23,7 @@ type Controller = {
 };
 
 /**
- * Live simulation: an AI assistant buys through the BoostAI gateway while the
+ * Live simulation: an AI assistant buys through the Siveva gateway while the
  * merchant's systems light up. Runs imperatively (DOM appends), like the mockup.
  */
 export function AgentConsole({ dict }: { dict: Dictionary }) {

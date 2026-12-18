@@ -36,7 +36,7 @@ export const servicesHub: PageDef = {
   path: "/services",
   kind: "hub",
   name: "Services",
-  title: "Services : logiciel, web, IA et IA locale | BoostAI",
+  title: "Services : logiciel, web, IA et IA locale | Siveva",
   description:
     "Our four expertise areas: business software, SaaS and apps; websites and platforms; AI, agents and automation; private on-prem AI installation.",
   h1: "Four expertise areas, one team",
@@ -109,7 +109,7 @@ export const servicePages: PageDef[] = [
         kind: "lede",
         title: "In short",
         paragraphs: [
-          "BoostAI Consulting designs and builds custom software: business software, SaaS products, web and mobile apps, platforms and marketplaces. Every project starts with scoping that sets perimeter and measurable goals, then moves through visible deliveries on a staging link.",
+          "Siveva designs and builds custom software: business software, SaaS products, web and mobile apps, platforms and marketplaces. Every project starts with scoping that sets perimeter and measurable goals, then moves through visible deliveries on a staging link.",
         ],
       },
       {
@@ -171,7 +171,7 @@ export const servicePages: PageDef[] = [
     path: "/services/sites-web",
     kind: "service",
     name: "Sites web",
-    title: "Website and digital platform creation | BoostAI",
+    title: "Website and digital platform creation | Siveva",
     description:
       "Custom websites in Paris: fast brochure and commercial sites, SEO and readability for AI assistants. Performance and conversion.",
     h1: "Website and digital platform creation",
@@ -193,7 +193,7 @@ export const servicePages: PageDef[] = [
         kind: "lede",
         title: "In short",
         paragraphs: [
-          "BoostAI Consulting builds custom websites: brochure sites, commercial sites, landing pages and platforms. Each site is designed for speed, SEO and conversion, with content structure readable by search engines and AI assistants.",
+          "Siveva builds custom websites: brochure sites, commercial sites, landing pages and platforms. Each site is designed for speed, SEO and conversion, with content structure readable by search engines and AI assistants.",
         ],
       },
       {
@@ -253,7 +253,7 @@ export const servicePages: PageDef[] = [
     path: "/services/intelligence-artificielle",
     kind: "service",
     name: "IA, agents et automatisations",
-    title: "Agents IA et automatisations pour entreprises | BoostAI",
+    title: "Agents IA et automatisations pour entreprises | Siveva",
     description:
       "AI agents, assistants and process automation for businesses: document extraction, reporting, email, invoicing. Cloud or on-prem AI depending on your data.",
     h1: "Intelligence artificielle, agents et automatisations",
@@ -275,7 +275,7 @@ export const servicePages: PageDef[] = [
         kind: "lede",
         title: "In short",
         paragraphs: [
-          "BoostAI Consulting designs AI agents and automation: one precise process is identified, automated with language models and tools wired to your systems, then measured. When data is sensitive, we steer toward on-prem AI installed at your site rather than a cloud service.",
+          "Siveva designs AI agents and automation: one precise process is identified, automated with language models and tools wired to your systems, then measured. When data is sensitive, we steer toward on-prem AI installed at your site rather than a cloud service.",
         ],
       },
       {

@@ -64,7 +64,7 @@ export const landingIaLocale: PageDef = {
   path: IA_LOCALE_PATH,
   kind: "landing",
   name: "IA locale",
-  title: "On-Premise AI Implementation for Businesses | BoostAI Consulting",
+  title: "On-Premise AI Implementation for Businesses | Siveva",
   description:
     "Local, private and sovereign AI installation for businesses: audit, NVIDIA GPU server, document integration, training, maintenance. Free diagnostic.",
   h1: "On-premises AI installation in companies",
@@ -96,7 +96,7 @@ export const landingIaLocale: PageDef = {
       title: "In short",
       paragraphs: [
         "A local AI is an artificial intelligence assistant (language model, chatbot, search in your documents) that runs on a server you control rather than on a provider's cloud. Your questions and documents do not leave your environment.",
-        "BoostAI Consulting, a software and AI development agency based in Paris, handles the entire project: audit, GPU server sizing, installation, document integration, training and maintenance. It is particularly suitable for organizations that handle confidential data: law firms, notaries, chartered accountants, and industrial companies.",
+        "Siveva, a software and AI development agency based in Paris, handles the entire project: audit, GPU server sizing, installation, document integration, training and maintenance. It is particularly suitable for organizations that handle confidential data: law firms, notaries, chartered accountants, and industrial companies.",
       ],
     },
     { kind: "steps", id: "methode", title: "From audit to maintenance, in six steps", intro: "End-to-end support, with a deliverable at each stage.", items: IA_STEPS.map((s) => ({ title: s.title, text: s.text, deliverable: s.deliverable })) },

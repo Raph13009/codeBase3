@@ -56,7 +56,7 @@ const StepperSection: React.FC = () => {
             nextButtonText={isSubmitting ? "Enregistrement..." : "Suivant"}
           >
             <Step>
-              <h2 className="text-2xl font-bold text-white mb-4">Bienvenue chez BoostAI !</h2>
+              <h2 className="text-2xl font-bold text-white mb-4">Bienvenue chez Siveva !</h2>
               <p className="text-slate-300">Plus qu'un projet, c'est votre idée unique que nous voulons comprendre.</p>
             </Step>
             <Step>

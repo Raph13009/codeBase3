@@ -47,7 +47,6 @@ export function AgenticCommerceMeta({ locale, dict }: Props) {
       <meta name="twitter:title" content={dict.meta.title} />
       <meta name="twitter:description" content={dict.meta.description} />
       <meta name="twitter:image" content={image} />
-      <meta name="twitter:site" content="@BoostAIConsult" />
 
       <script
         type="application/ld+json"

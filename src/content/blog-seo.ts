@@ -51,9 +51,9 @@ export type Category = {
 };
 
 export const BLOG_PATH = "/blog";
-export const BLOG_TITLE = "Blog IA, logiciel et automatisation | BoostAI Consulting";
+export const BLOG_TITLE = "Blog IA, logiciel et automatisation | Siveva";
 export const BLOG_DESCRIPTION =
-  "Analyses de terrain sur l'IA locale et souveraine, les serveurs IA, le développement logiciel et l'automatisation, par l'équipe de BoostAI Consulting.";
+  "Analyses de terrain sur l'IA locale et souveraine, les serveurs IA, le développement logiciel et l'automatisation, par l'équipe de Siveva.";
 
 export const postPath = (slug: string) => `${BLOG_PATH}/${slug}`;
 
@@ -110,7 +110,7 @@ export function blogIndexSchemas(posts: Post[]): object[] {
       "@type": "Blog",
       "@id": `${url}#blog`,
       url,
-      name: "Blog BoostAI Consulting",
+      name: "Blog Siveva",
       description: BLOG_DESCRIPTION,
       inLanguage: "fr-FR",
       publisher: { "@id": `${SITE.url}/#organization` },

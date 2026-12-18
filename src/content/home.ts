@@ -3,7 +3,7 @@ import type { Faq } from "./types";
 /** Homepage content. */
 
 export const HOME_META = {
-  title: "BoostAI Consulting | Développement logiciel, IA et IA locale",
+  title: "Siveva | Développement logiciel, IA et IA locale",
   description:
     "Agence de développement logiciel et d'intelligence artificielle à Paris : logiciels sur mesure, sites web, agents IA et installation d'IA locale, privée et souveraine.",
 };
@@ -55,8 +55,8 @@ export const HOME_CLIENTS = ["Codig", "Avenirea", "Blue Garden", "Autoreach", "K
 
 export const HOME_FAQ: Faq[] = [
   {
-    q: "Que fait BoostAI Consulting ?",
-    a: "BoostAI Consulting est une agence parisienne de développement logiciel et d'intelligence artificielle. Elle conçoit des logiciels métier, des SaaS et des applications, des sites web et plateformes, des agents et automatisations IA, et installe des IA locales, privées et souveraines en entreprise.",
+    q: "Que fait Siveva ?",
+    a: "Siveva est une agence parisienne de développement logiciel et d'intelligence artificielle. Elle conçoit des logiciels métier, des SaaS et des applications, des sites web et plateformes, des agents et automatisations IA, et installe des IA locales, privées et souveraines en entreprise.",
   },
   {
     q: "Installez-vous des IA locales en entreprise ?",

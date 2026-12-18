@@ -4,7 +4,7 @@
  * LEAD_NOTIFY_TO overrides the recipient. Answers 500 when Resend is not configured, so the missing key is visible.
  */
 const TO = process.env.LEAD_NOTIFY_TO || "raphaellevy027@gmail.com";
-const FROM = process.env.LEAD_NOTIFY_FROM || "BoostAI Consulting <leads@boostaiconsulting.com>";
+const FROM = process.env.LEAD_NOTIFY_FROM || "Siveva <raphael@siveva.com>";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MAX_FIELDS = 30;
 
@@ -60,7 +60,7 @@ export async function POST(request: Request) {
         `<tr><td style="padding:8px 12px;border-bottom:1px solid #e5e7eb;color:#64748b;white-space:nowrap;vertical-align:top">${esc(label(k))}</td><td style="padding:8px 12px;border-bottom:1px solid #e5e7eb;color:#0b1028;white-space:pre-wrap">${esc(v)}</td></tr>`,
     )
     .join("");
-  const html = `<div style="font-family:system-ui,sans-serif;max-width:640px"><h2 style="color:#0b1028;margin:0 0 12px">${esc(subject)}</h2><table style="border-collapse:collapse;width:100%;font-size:14px">${rows}</table><p style="color:#94a3b8;font-size:12px;margin-top:16px">Envoyé depuis boostaiconsulting.com. Répondre à cet email écrit directement au prospect.</p></div>`;
+  const html = `<div style="font-family:system-ui,sans-serif;max-width:640px"><h2 style="color:#0b1028;margin:0 0 12px">${esc(subject)}</h2><table style="border-collapse:collapse;width:100%;font-size:14px">${rows}</table><p style="color:#94a3b8;font-size:12px;margin-top:16px">Envoyé depuis siveva.com. Répondre à cet email écrit directement au prospect.</p></div>`;
   const text = entries.map(([k, v]) => `${label(k)} : ${v}`).join("\n");
 
   const res = await fetch("https://api.resend.com/emails", {

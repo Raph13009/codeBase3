@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from "@/lib/router-compat";
 import { Menu, X } from 'lucide-react';
 import LumioStyles from '@/components/layout/LumioStyles';
-import BoostAIMark from '@/components/brand/BoostAIMark';
+import SivevaMark from '@/components/brand/SivevaMark';
 
 const links = [
   { to: '/', label: 'Accueil' },
@@ -65,7 +65,7 @@ const Header: React.FC<HeaderProps> = ({ showProgress = false }) => {
       <header className="fixed top-6 left-0 right-0 z-50 flex items-center justify-center px-4 w-full pointer-events-none">
         <div className={`pointer-events-auto w-full md:w-auto max-w-[calc(100vw-2rem)] flex items-center justify-between md:justify-start md:gap-5 bg-black backdrop-blur-xl rounded-full px-2 py-2 shadow-xl border border-white/10 h-14${showProgress ? ' relative overflow-hidden' : ''}`}>
           <div className="flex items-center gap-5 pl-1 md:pl-0">
-            <BoostAIMark size={34} variant="onDark" to="/" />
+            <SivevaMark size={34} variant="onDark" to="/" />
             <nav className="hidden md:flex items-center gap-5">
               {links.map((l) => (
                 <Link

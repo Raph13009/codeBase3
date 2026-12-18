@@ -64,7 +64,7 @@ export const landingIaLocale: PageDef = {
   path: IA_LOCALE_PATH,
   kind: "landing",
   name: "IA locale",
-  title: "IA locale en entreprise : installation | BoostAI Consulting",
+  title: "IA locale en entreprise : installation | Siveva",
   description:
     "Installation d'IA locale et souveraine pour entreprises : audit, serveur GPU NVIDIA, intégration documentaire, formation, maintenance. Diagnostic gratuit.",
   h1: "IA locale en entreprise : installation",
@@ -96,7 +96,7 @@ export const landingIaLocale: PageDef = {
       title: "Qu'est-ce qu'une IA locale ?",
       paragraphs: [
         "Une IA locale est un assistant d'intelligence artificielle (modèle de langage, chat, recherche dans vos documents) qui tourne sur un serveur que vous maîtrisez plutôt que sur le cloud d'un fournisseur. Vos questions et vos documents ne quittent pas votre périmètre.",
-        "BoostAI Consulting, agence de développement logiciel et d'IA basée à Paris, prend en charge l'ensemble du projet : audit, dimensionnement du serveur GPU, installation, intégration documentaire, formation et maintenance. Elle convient surtout aux structures qui traitent des données confidentielles : cabinets d'avocats, notaires, experts-comptables, industriels.",
+        "Siveva, agence de développement logiciel et d'IA basée à Paris, prend en charge l'ensemble du projet : audit, dimensionnement du serveur GPU, installation, intégration documentaire, formation et maintenance. Elle convient surtout aux structures qui traitent des données confidentielles : cabinets d'avocats, notaires, experts-comptables, industriels.",
       ],
     },
     {

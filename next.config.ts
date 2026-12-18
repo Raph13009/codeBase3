@@ -14,6 +14,19 @@ const BROWSER_ENV = [
 ];
 
 const nextConfig: NextConfig = {
+  // posts.mjs reads the repo from process.cwd(), so the blog function was
+  // tracing videos and case-study media it never executes (332MB > 250MB).
+  outputFileTracingExcludes: {
+    "*": [
+      "./.git/**",
+      "./public/realisation/**",
+      "./public/lp/**",
+      "./public/assets/**",
+      "./public/ads.MP4",
+      "./public/teaser-mockupLaptop.mp4",
+      "./public/mobile-video.mov",
+    ],
+  },
   env: {
     ...Object.fromEntries(BROWSER_ENV.map((name) => [name, process.env[name] ?? ""])),
     // Time of the build, for cache-busting URLs that must be identical on the server and in the browser

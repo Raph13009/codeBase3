@@ -248,10 +248,10 @@ export type Dictionary = {
 export const en: Dictionary = {
   meta: {
     title:
-      "Agentic Commerce by BoostAI Consulting | Readiness Assessment & Pilot",
+      "Agentic Commerce by Siveva | Readiness Assessment & Pilot",
     description:
-      "Prepare your commerce platform for AI shopping agents. BoostAI Consulting helps retailers and marketplaces assess readiness and run founding pilots across UCP, ACP and emerging commerce protocols.",
-    ogAlt: "Agentic Commerce by BoostAI Consulting",
+      "Prepare your commerce platform for AI shopping agents. Siveva helps retailers and marketplaces assess readiness and run founding pilots across UCP, ACP and emerging commerce protocols.",
+    ogAlt: "Agentic Commerce by Siveva",
   },
   nav: {
     problems: "Capabilities",
@@ -261,10 +261,10 @@ export const en: Dictionary = {
     assess: "Request assessment",
     switchLabel: "FR",
     switchHref: "/fr/agentic-commerce",
-    homeLabel: "BoostAI Consulting",
+    homeLabel: "Siveva",
   },
   hero: {
-    brand: "Agentic Commerce by BoostAI Consulting",
+    brand: "Agentic Commerce by Siveva",
     eyebrow: "Agentic commerce for European retailers & marketplaces",
     h1: "Make your commerce shoppable by AI agents.",
     subtitle:
@@ -281,14 +281,14 @@ export const en: Dictionary = {
   },
   console: {
     label: "Simulation",
-    title: "A shopping agent places an order with a merchant equipped by BoostAI",
+    title: "A shopping agent places an order with a merchant equipped by Siveva",
     region: "Demo: a shopping agent places an order",
     pause: "Pause the demo",
     resume: "Resume the demo",
     replay: "Replay the demo",
     chatTitle: "AI assistant",
     chatSub: "Customer side",
-    gatewayTitle: "BoostAI gateway",
+    gatewayTitle: "Siveva gateway",
     gatewaySub: "Live agent requests",
     gatewayChecks: ["Authentication", "Consent", "Monitoring"],
     systemsTitle: "Your systems",
@@ -404,7 +404,7 @@ export const en: Dictionary = {
     europe: {
       generic: "Generic agent journey",
       genericResult: "Blocked at strong authentication",
-      boost: "BoostAI journey",
+      boost: "Siveva journey",
       boostResult: "Payment authorized, order created",
       checkpoints: ["GDPR", "SCA", "Consumer", "Marketplace"],
       legend: ["GDPR", "SCA", "Consumer protection", "Marketplace"],
@@ -416,7 +416,7 @@ export const en: Dictionary = {
     lead: "Drag the slider across the page. An agent doesn't look at your layout, it queries fields. When a field is missing, it can't close the sale.",
     group: "Product page state",
     today: "Today",
-    withBoost: "With BoostAI",
+    withBoost: "With Siveva",
     note: "Compare the same page before and after our work.",
     meter: "fields an agent can use",
     fix: "Fix the 4 fields",
@@ -497,7 +497,7 @@ export const en: Dictionary = {
     channels: ["Conversational assistant", "Shopping agent", "AI answer engine"],
     systemsTitle: "Your systems",
     systems: ["Catalogue · PIM", "Checkout", "PSP", "Orders · OMS"],
-    gatewayTitle: "BoostAI gateway",
+    gatewayTitle: "Siveva gateway",
     gatewaySub: "One entry point per protocol",
     gatewayChecks: ["Authentication", "Payment consent", "Tests and monitoring"],
     claims: [
@@ -573,7 +573,7 @@ export const en: Dictionary = {
       volumeOptional: "optional",
       message: "Message",
       consent:
-        "I agree to be contacted by BoostAI Consulting about this readiness assessment.",
+        "I agree to be contacted by Siveva about this readiness assessment.",
     },
     placeholders: {
       website: "https://",
@@ -659,10 +659,10 @@ export const en: Dictionary = {
   },
   footer: {
     tagline:
-      "Agentic Commerce by BoostAI Consulting — readiness assessments and founding pilot programs for European retailers and marketplaces.",
+      "Agentic Commerce by Siveva — readiness assessments and founding pilot programs for European retailers and marketplaces.",
     contact: "Contact",
     privacy: "OCR terms & privacy",
-    home: "BoostAI Consulting",
+    home: "Siveva",
     rights: "All rights reserved.",
   },
 };

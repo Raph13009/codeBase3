@@ -21,16 +21,17 @@ export function SiteDocument({ lang, children }: { lang: string; children: React
   return (
     <html lang={lang} suppressHydrationWarning>
       <head>
-        <meta name="author" content="BoostAI Consulting" />
-        {/* Favicons: BoostAI geometric monogram */}
+        <meta name="author" content="Siveva" />
+        {/* Favicons: Siveva geometric monogram */}
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
         <link rel="manifest" href="/site.webmanifest" />
-        <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#0B1028" />
+        <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#274DE9" />
         <link rel="shortcut icon" href="/favicon.ico" />
-        <meta name="msapplication-TileColor" content="#0B1028" />
+        <meta name="msapplication-TileColor" content="#274DE9" />
+        <meta name="theme-color" content="#274DE9" />
       </head>
       <body suppressHydrationWarning>
         <LocaleProvider locale={locale}>

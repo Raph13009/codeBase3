@@ -1,83 +1,31 @@
-# BoostAI Consulting
+# Siveva
 
-Welcome to the BoostAI Consulting website repository. This is a modern web application built with React, TypeScript, and Vite, showcasing our AI solutions for businesses.
+Site public de [Siveva](https://siveva.com), studio logiciel et IA. Application Next.js, en production sur la branche `main`.
 
-## About BoostAI Consulting
+Les anciens domaines `boostaiconsulting.com` et `www.boostaiconsulting.com` redirigent vers `https://siveva.com`. `recruit.siveva.com`, `crm.boostaiconsulting.com` et le DNS e-mail ne font pas partie de ce site.
 
-BoostAI Consulting specializes in providing AI solutions to help companies streamline their operations and enhance productivity. Our services include:
+## Démarrage
 
-- Custom AI Solution Development
-- Business Process Automation
-- AI Integration Consulting
-- Machine Learning Implementation
-- Data Analysis and Insights
+Node.js 20.9 ou plus récent.
 
-## Getting Started
-
-### Prerequisites
-- Node.js (v16 or higher)
-- npm or yarn
-
-### Installation
-1. Clone the repository
 ```bash
-git clone [your-repo-url]
-```
-
-2. Install dependencies
-```bash
+git clone https://github.com/Raph13009/siveva.git
+cd siveva
 npm install
-# or
-yarn install
-```
-
-3. Start the development server
-```bash
 npm run dev
-# or
-yarn dev
 ```
 
-## Development
+Copier `.env.example` vers `.env` pour le développement local. Ne jamais committer `.env`.
 
-### Project Structure
-```
-src/
-  ├── components/     # React components
-  ├── pages/         # Page components
-  ├── lib/           # Utility functions and configurations
-  ├── styles/        # Global styles and CSS modules
-  └── types/         # TypeScript type definitions
-```
+## Scripts
 
-### Available Scripts
-- `npm run dev` - Start development server
-- `npm run build` - Build for production
-- `npm run preview` - Preview production build
-- `npm run lint` - Run ESLint
-- `npm run type-check` - Run TypeScript type checking
+- `npm run dev` — serveur de développement
+- `npm run build` — build de production
+- `npm run lint` — ESLint
+- `npm start` — sert le build
 
-## Deployment
+Le build Next ignore les erreurs TypeScript déjà présentes (`typescript.ignoreBuildErrors`). Elles ne bloquent pas le déploiement.
 
-### Production Build
-To create a production build:
-```bash
-npm run build
-```
+## Déploiement
 
-### Custom Domain Setup
-To set up a custom domain for your project:
-
-1. Configure your DNS settings to point to your hosting provider
-2. Set up SSL certificates
-3. Configure your hosting provider to serve the built files
-
-## Contributing
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add some amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
-## License
-This project is licensed under the MIT License - see the LICENSE file for details.
+Un push sur `main` déploie la production du projet Vercel `code-base3` (équipe `raphs-projects-c7cb3888`). Les autres branches ouvrent un Preview Deployment.

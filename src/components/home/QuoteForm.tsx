@@ -34,7 +34,7 @@ const QuoteForm: React.FC = () => {
         from_name: `${formData.firstName} ${formData.lastName}`,
         from_email: formData.email,
         message: formData.message,
-        to_name: 'BoostAI Team',
+        to_name: 'Siveva Team',
         reply_to: formData.email
       };
 

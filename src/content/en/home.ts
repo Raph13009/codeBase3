@@ -4,7 +4,7 @@ import { HOME_CLIENTS, HOME_WORK } from "../home";
 export { HOME_CLIENTS, HOME_WORK };
 
 export const HOME_META = {
-  title: "BoostAI Consulting | Software development, AI and on-prem AI",
+  title: "Siveva | Software development, AI and on-prem AI",
   description:
     "Paris software and AI agency: custom software, websites, AI agents, and private on-prem AI installation for businesses.",
 };
@@ -43,8 +43,8 @@ export const HOME_PILLARS = [
 
 export const HOME_FAQ: Faq[] = [
   {
-    q: "What does BoostAI Consulting do?",
-    a: "BoostAI Consulting is a Paris agency for software development and artificial intelligence. It builds business software, SaaS and apps, websites and platforms, AI agents and automation, and installs private on-prem AI in companies.",
+    q: "What does Siveva do?",
+    a: "Siveva is a Paris agency for software development and artificial intelligence. It builds business software, SaaS and apps, websites and platforms, AI agents and automation, and installs private on-prem AI in companies.",
   },
   {
     q: "Do you install on-prem AI for businesses?",

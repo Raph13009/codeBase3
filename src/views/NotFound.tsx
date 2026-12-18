@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { Helmet } from "@/lib/helmet-compat";
 import { gsap, Icon, prefersReducedMotion, StLink, useGSAP, useBrowserValue } from "@/components/studio/motion";
 import { usePageReady } from "@/components/studio/PageTransition";
-import { BMark } from "@/components/studio/BMark";
+import { SivevaWordmark } from "@/components/brand/SivevaWordmark";
 
 /** 404: the mark stands in for the zero. */
 const NotFound = () => {
@@ -28,7 +28,7 @@ const NotFound = () => {
   return (
     <>
       <Helmet>
-        <title>Page introuvable | BoostAI Consulting</title>
+        <title>Page introuvable | Siveva</title>
         <meta name="robots" content="noindex" />
       </Helmet>
       <main id="contenu" tabIndex={-1}>
@@ -39,7 +39,7 @@ const NotFound = () => {
             <span className="mask" aria-hidden="true">
               <span>4</span>
             </span>
-            <BMark />
+            <SivevaWordmark />
             <span className="mask" aria-hidden="true">
               <span>4</span>
             </span>

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   BoostAI — inner pages of the studio site (index, case studies, studio,
+   Siveva — inner pages of the studio site (index, case studies, studio,
    contact, tool, legal, 404). Same tokens as studio.css, scoped under .studio.
    ========================================================================== */
 
@@ -35,8 +35,8 @@
 }
 
 .bt-curtain-top svg {
-  width: 30px;
-  height: 30px;
+  width: auto;
+  height: 26px;
 }
 
 .bt-curtain-top em {
@@ -916,7 +916,7 @@
   position: absolute;
   top: clamp(28px, 4vw, 64px);
   right: clamp(28px, 4vw, 64px);
-  width: clamp(56px, 7vw, 112px);
+  width: clamp(140px, 18vw, 240px);
   height: auto;
 }
 
@@ -1093,8 +1093,8 @@
 
 .studio .st-stack-track svg {
   flex: none;
-  width: 0.46em;
-  height: 0.46em;
+  width: auto;
+  height: 0.28em;
 }
 
 .studio .st-case-gallery {
@@ -1708,9 +1708,9 @@
 
 .studio .st-404-code svg {
   flex: none;
-  width: 0.72em;
-  height: 0.72em;
-  margin: 0 0.04em 0 0.02em;
+  width: auto;
+  height: 0.38em;
+  margin: 0 0.06em;
 }
 
 .studio .st-404-body {

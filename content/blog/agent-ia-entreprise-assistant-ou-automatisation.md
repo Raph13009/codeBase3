@@ -94,7 +94,7 @@ Pourquoi c'est souvent préférable :
 - une erreur se corrige dans une étape, pas dans une boucle qui improvise ;
 - le coût en tokens reste borné.
 
-Chez BoostAI, plusieurs [agents et automatisations](/services/intelligence-artificielle) commencent ainsi. Notre [agent OCR](/agent/1) convertit des PDF en Excel avec un parcours cadré ; le [reporting Notion](/agent/2) enchaîne des étapes de collecte. Ce sont des automatisations avec de l'IA, pas des agents qui inventent leur plan à chaque demande.
+Chez Siveva, plusieurs [agents et automatisations](/services/intelligence-artificielle) commencent ainsi. Notre [agent OCR](/agent/1) convertit des PDF en Excel avec un parcours cadré ; le [reporting Notion](/agent/2) enchaîne des étapes de collecte. Ce sont des automatisations avec de l'IA, pas des agents qui inventent leur plan à chaque demande.
 
 ## Quand un vrai agent IA a du sens
 

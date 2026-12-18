@@ -1,8 +1,8 @@
-# Plan SEO — BoostAI Consulting
+# Plan SEO — Siveva
 
 Généré le 2026-11-23 par `keyword_plan.py`. Une page = une recherche d'acheteur.
 15 pages, dont 0 pages de ville. Hub des services : `/services/` (à lier dans le pied de page). Portée : nationale, mots-clés sans ville.
-Site existant : 23 pages relevées le 2026-11-23 (https://www.boostaiconsulting.com/sitemap.xml, seo/rapports/lancement/lancement.json, seo/routes.txt).
+Site existant : 23 pages relevées le 2026-11-23 (https://siveva.com/sitemap.xml, seo/rapports/lancement/lancement.json, seo/routes.txt).
 
 ## Points d'attention
 
@@ -14,17 +14,17 @@ Site existant : 23 pages relevées le 2026-11-23 (https://www.boostaiconsulting.
 
 | # | Page | Mot-clé visé | Adresse | Title | Volume | Statut |
 |---|---|---|---|---|---|---|
-| 1 | Agence web et IA | agence web ia | `/` | Agence web et IA · De l'idée au produit en ligne · BoostAI Consulting | — | publiée |
-| 2 | Nos services | — | `/services/` | Nos services · … · BoostAI Consulting | — | à écrire |
-| 3 | Création de site internet sur mesure | création site internet sur mesure | `/services/creation-site-internet-sur-mesure` | Création de site internet sur mesure · … · BoostAI Consulting | — | à écrire |
-| 4 | Agence de développement de MVP | agence développement mvp | `/services/agence-developpement-mvp` | Agence de développement de MVP · De l'idée au produit en ligne · BoostAI Consulting | — | publiée |
-| 5 | Agence de création d'agents IA | agence création agent ia | `/services/agence-creation-agent-ia` | Agence de création d'agents IA · … · BoostAI Consulting | — | à écrire |
-| 6 | Agence d'automatisation IA | agence automatisation ia | `/services/agence-automatisation-ia` | Agence d'automatisation IA · … · BoostAI Consulting | — | à écrire |
-| 7 | Commerce agentique | commerce agentique | `/fr/agentic-commerce` | Commerce agentique · … · BoostAI Consulting | — | à reprendre (déjà en ligne) |
-| 8 | À propos | — | `/about` | À propos · BoostAI Consulting | — | à reprendre (déjà en ligne) |
-| 9 | Contact | — | `/contact` | Contact · BoostAI Consulting | — | à reprendre (déjà en ligne) |
-| 10 | Mentions légales | — | `/mentions-legales` | Mentions légales · BoostAI Consulting | — | à écrire |
-| 11 | Politique de confidentialité | — | `/confidentialite` | Politique de confidentialité · BoostAI Consulting | — | à écrire |
+| 1 | Agence web et IA | agence web ia | `/` | Agence web et IA · De l'idée au produit en ligne · Siveva | — | publiée |
+| 2 | Nos services | — | `/services/` | Nos services · … · Siveva | — | à écrire |
+| 3 | Création de site internet sur mesure | création site internet sur mesure | `/services/creation-site-internet-sur-mesure` | Création de site internet sur mesure · … · Siveva | — | à écrire |
+| 4 | Agence de développement de MVP | agence développement mvp | `/services/agence-developpement-mvp` | Agence de développement de MVP · De l'idée au produit en ligne · Siveva | — | publiée |
+| 5 | Agence de création d'agents IA | agence création agent ia | `/services/agence-creation-agent-ia` | Agence de création d'agents IA · … · Siveva | — | à écrire |
+| 6 | Agence d'automatisation IA | agence automatisation ia | `/services/agence-automatisation-ia` | Agence d'automatisation IA · … · Siveva | — | à écrire |
+| 7 | Commerce agentique | commerce agentique | `/fr/agentic-commerce` | Commerce agentique · … · Siveva | — | à reprendre (déjà en ligne) |
+| 8 | À propos | — | `/about` | À propos · Siveva | — | à reprendre (déjà en ligne) |
+| 9 | Contact | — | `/contact` | Contact · Siveva | — | à reprendre (déjà en ligne) |
+| 10 | Mentions légales | — | `/mentions-legales` | Mentions légales · Siveva | — | à écrire |
+| 11 | Politique de confidentialité | — | `/confidentialite` | Politique de confidentialité · Siveva | — | à écrire |
 
 Notes :
 
@@ -35,10 +35,10 @@ Notes :
 
 | # | Page | Mot-clé visé | Adresse | Title | Volume | Statut |
 |---|---|---|---|---|---|---|
-| 12 | Agence d'automatisation IA pour les PME | agence d'automatisation ia pme | `/services/agence-automatisation-ia-pme` | Agence d'automatisation IA pour les PME · … · BoostAI Consulting | — | à écrire |
-| 13 | MVP pour les startups | mvp startup | `/services/mvp-startup` | MVP pour les startups · … · BoostAI Consulting | — | à écrire |
-| 14 | Agence web ou freelance | agence web ou freelance | `/agence-web-ou-freelance` | Agence web ou freelance · … · BoostAI Consulting | — | à écrire |
-| 15 | Avis sur BoostAI Consulting | boostai avis | `/avis` | Avis sur BoostAI Consulting · … · BoostAI Consulting | — | à écrire |
+| 12 | Agence d'automatisation IA pour les PME | agence d'automatisation ia pme | `/services/agence-automatisation-ia-pme` | Agence d'automatisation IA pour les PME · … · Siveva | — | à écrire |
+| 13 | MVP pour les startups | mvp startup | `/services/mvp-startup` | MVP pour les startups · … · Siveva | — | à écrire |
+| 14 | Agence web ou freelance | agence web ou freelance | `/agence-web-ou-freelance` | Agence web ou freelance · … · Siveva | — | à écrire |
+| 15 | Avis sur Siveva | boostai avis | `/avis` | Avis sur Siveva · … · Siveva | — | à écrire |
 
 Notes :
 
@@ -65,25 +65,25 @@ Rien à supprimer : ces pages restent en ligne.
 
 | Adresse | Title | Clics | Note |
 |---|---|---|---|
-| `/Convert` | Agence Web BoostAI - Site Internet Sur-Mesure · Code Rapide & Solution | 0 | hors des recherches d'acheteurs du plan : la garder si elle sert aux visiteurs |
-| `/agent/1` | Agence Web BoostAI - Site Internet Sur-Mesure · Code Rapide & Solution | 0 | hors des recherches d'acheteurs du plan : la garder si elle sert aux visiteurs |
-| `/agent/2` | Agence Web BoostAI - Site Internet Sur-Mesure · Code Rapide & Solution | 0 | hors des recherches d'acheteurs du plan : la garder si elle sert aux visiteurs |
-| `/agent/3` | Agence Web BoostAI - Site Internet Sur-Mesure · Code Rapide & Solution | 0 | hors des recherches d'acheteurs du plan : la garder si elle sert aux visiteurs |
-| `/agent/4` | Agence Web BoostAI - Site Internet Sur-Mesure · Code Rapide & Solution | 0 | hors des recherches d'acheteurs du plan : la garder si elle sert aux visiteurs |
-| `/blog` | Agence Web BoostAI - Site Internet Sur-Mesure · Code Rapide & Solution | 0 | hors des recherches d'acheteurs du plan : la garder si elle sert aux visiteurs |
-| `/en/agentic-commerce` | Agentic Commerce by BoostAI Consulting · Readiness Assessment & Pilot | 0 | page en « en » : le plan est en français, rien à faire ici ; la garder |
-| `/ocr-terms` | Agence Web BoostAI - Site Internet Sur-Mesure · Code Rapide & Solution | 0 | hors des recherches d'acheteurs du plan : la garder si elle sert aux visiteurs |
-| `/project/1` | Agence Web BoostAI - Site Internet Sur-Mesure · Code Rapide & Solution | 0 | hors des recherches d'acheteurs du plan : la garder si elle sert aux visiteurs |
-| `/project/10` | Agence Web BoostAI - Site Internet Sur-Mesure · Code Rapide & Solution | 0 | hors des recherches d'acheteurs du plan : la garder si elle sert aux visiteurs |
-| `/project/2` | Agence Web BoostAI - Site Internet Sur-Mesure · Code Rapide & Solution | 0 | hors des recherches d'acheteurs du plan : la garder si elle sert aux visiteurs |
-| `/project/3` | Agence Web BoostAI - Site Internet Sur-Mesure · Code Rapide & Solution | 0 | hors des recherches d'acheteurs du plan : la garder si elle sert aux visiteurs |
-| `/project/4` | Agence Web BoostAI - Site Internet Sur-Mesure · Code Rapide & Solution | 0 | hors des recherches d'acheteurs du plan : la garder si elle sert aux visiteurs |
-| `/project/5` | Agence Web BoostAI - Site Internet Sur-Mesure · Code Rapide & Solution | 0 | hors des recherches d'acheteurs du plan : la garder si elle sert aux visiteurs |
-| `/project/6` | Agence Web BoostAI - Site Internet Sur-Mesure · Code Rapide & Solution | 0 | hors des recherches d'acheteurs du plan : la garder si elle sert aux visiteurs |
-| `/project/7` | Agence Web BoostAI - Site Internet Sur-Mesure · Code Rapide & Solution | 0 | hors des recherches d'acheteurs du plan : la garder si elle sert aux visiteurs |
-| `/project/8` | Agence Web BoostAI - Site Internet Sur-Mesure · Code Rapide & Solution | 0 | hors des recherches d'acheteurs du plan : la garder si elle sert aux visiteurs |
-| `/project/9` | Agence Web BoostAI - Site Internet Sur-Mesure · Code Rapide & Solution | 0 | hors des recherches d'acheteurs du plan : la garder si elle sert aux visiteurs |
-| `/realisations` | Agence Web BoostAI - Site Internet Sur-Mesure · Code Rapide & Solution | 0 | hors des recherches d'acheteurs du plan : la garder si elle sert aux visiteurs |
+| `/Convert` | Agence Web Siveva - Site Internet Sur-Mesure · Code Rapide & Solution | 0 | hors des recherches d'acheteurs du plan : la garder si elle sert aux visiteurs |
+| `/agent/1` | Agence Web Siveva - Site Internet Sur-Mesure · Code Rapide & Solution | 0 | hors des recherches d'acheteurs du plan : la garder si elle sert aux visiteurs |
+| `/agent/2` | Agence Web Siveva - Site Internet Sur-Mesure · Code Rapide & Solution | 0 | hors des recherches d'acheteurs du plan : la garder si elle sert aux visiteurs |
+| `/agent/3` | Agence Web Siveva - Site Internet Sur-Mesure · Code Rapide & Solution | 0 | hors des recherches d'acheteurs du plan : la garder si elle sert aux visiteurs |
+| `/agent/4` | Agence Web Siveva - Site Internet Sur-Mesure · Code Rapide & Solution | 0 | hors des recherches d'acheteurs du plan : la garder si elle sert aux visiteurs |
+| `/blog` | Agence Web Siveva - Site Internet Sur-Mesure · Code Rapide & Solution | 0 | hors des recherches d'acheteurs du plan : la garder si elle sert aux visiteurs |
+| `/en/agentic-commerce` | Agentic Commerce by Siveva · Readiness Assessment & Pilot | 0 | page en « en » : le plan est en français, rien à faire ici ; la garder |
+| `/ocr-terms` | Agence Web Siveva - Site Internet Sur-Mesure · Code Rapide & Solution | 0 | hors des recherches d'acheteurs du plan : la garder si elle sert aux visiteurs |
+| `/project/1` | Agence Web Siveva - Site Internet Sur-Mesure · Code Rapide & Solution | 0 | hors des recherches d'acheteurs du plan : la garder si elle sert aux visiteurs |
+| `/project/10` | Agence Web Siveva - Site Internet Sur-Mesure · Code Rapide & Solution | 0 | hors des recherches d'acheteurs du plan : la garder si elle sert aux visiteurs |
+| `/project/2` | Agence Web Siveva - Site Internet Sur-Mesure · Code Rapide & Solution | 0 | hors des recherches d'acheteurs du plan : la garder si elle sert aux visiteurs |
+| `/project/3` | Agence Web Siveva - Site Internet Sur-Mesure · Code Rapide & Solution | 0 | hors des recherches d'acheteurs du plan : la garder si elle sert aux visiteurs |
+| `/project/4` | Agence Web Siveva - Site Internet Sur-Mesure · Code Rapide & Solution | 0 | hors des recherches d'acheteurs du plan : la garder si elle sert aux visiteurs |
+| `/project/5` | Agence Web Siveva - Site Internet Sur-Mesure · Code Rapide & Solution | 0 | hors des recherches d'acheteurs du plan : la garder si elle sert aux visiteurs |
+| `/project/6` | Agence Web Siveva - Site Internet Sur-Mesure · Code Rapide & Solution | 0 | hors des recherches d'acheteurs du plan : la garder si elle sert aux visiteurs |
+| `/project/7` | Agence Web Siveva - Site Internet Sur-Mesure · Code Rapide & Solution | 0 | hors des recherches d'acheteurs du plan : la garder si elle sert aux visiteurs |
+| `/project/8` | Agence Web Siveva - Site Internet Sur-Mesure · Code Rapide & Solution | 0 | hors des recherches d'acheteurs du plan : la garder si elle sert aux visiteurs |
+| `/project/9` | Agence Web Siveva - Site Internet Sur-Mesure · Code Rapide & Solution | 0 | hors des recherches d'acheteurs du plan : la garder si elle sert aux visiteurs |
+| `/realisations` | Agence Web Siveva - Site Internet Sur-Mesure · Code Rapide & Solution | 0 | hors des recherches d'acheteurs du plan : la garder si elle sert aux visiteurs |
 
 ## Maillage
 

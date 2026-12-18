@@ -8,7 +8,7 @@ import MetaTags from '@/components/seo/MetaTags';
 import GoogleAnalytics from '@/components/analytics/GoogleAnalytics';
 import { ScrollVelocity } from '@/components/ui/ScrollVelocity';
 import TextType from '@/components/ui/TextType';
-import BoostAIFlowingMenu from '@/components/home/BoostAIFlowingMenu';
+import SivevaFlowingMenu from '@/components/home/SivevaFlowingMenu';
 import CinematicIntro from '@/components/ui/CinematicIntro';
 import GrainientSection from '@/components/GrainientSection';
 import PillNav from '@/components/PillNav';
@@ -99,7 +99,7 @@ const NewLanding: React.FC = () => {
   return (
     <>
       <MetaTags 
-        title="BoostAI Consulting - Agence Web Sur-Mesure | Développement Web & Solutions IA"
+        title="Siveva - Agence Web Sur-Mesure | Développement Web & Solutions IA"
         description="Agence web spécialisée dans le développement web sur-mesure, création de sites internet, MVP et solutions IA pour faire croître votre business."
         keywords="agence web, développement web sur-mesure, création site internet, MVP, solutions IA, automatisation, agence digitale"
       />
@@ -128,7 +128,7 @@ const NewLanding: React.FC = () => {
             <div className="flex items-center justify-between h-20">
               <NavLink to="/" className="text-center">
                 <h1 className="mb-0 font-bold text-4xl md:text-5xl" style={{ fontFamily: "'Darker Grotesque', sans-serif", color: '#ffffff' }}>
-                  BoostAI Consulting<span className="ml-3 md:ml-4" style={{ color: '#5a4a6f', textShadow: '0 0 15px rgba(90, 74, 111, 1), 0 0 30px rgba(90, 74, 111, 0.8), 0 0 45px rgba(90, 74, 111, 0.6)', filter: 'drop-shadow(0 0 8px rgba(90, 74, 111, 0.9))' }}>.</span>
+                  Siveva<span className="ml-3 md:ml-4" style={{ color: '#5a4a6f', textShadow: '0 0 15px rgba(90, 74, 111, 1), 0 0 30px rgba(90, 74, 111, 0.8), 0 0 45px rgba(90, 74, 111, 0.6)', filter: 'drop-shadow(0 0 8px rgba(90, 74, 111, 0.9))' }}>.</span>
                 </h1>
               </NavLink>
               
@@ -207,7 +207,7 @@ const NewLanding: React.FC = () => {
                     </div>
                     <div className="flex flex-col">
                       <p className="text-white border-b border-[#3D2F57]/50 font-bold text-xs md:text-sm">RÉALISATIONS</p>
-                      <p className="text-[#3D2F57] text-[10px] md:text-xs mt-0">BoostAI Consulting</p>
+                      <p className="text-[#3D2F57] text-[10px] md:text-xs mt-0">Siveva</p>
                     </div>
                   </NavLink>
                 </motion.div>
@@ -502,7 +502,7 @@ const NewLanding: React.FC = () => {
               viewport={{ once: true }}
             >
               <div style={{ height: '400px', position: 'relative' }} className="bg-[#0F1115] overflow-hidden rounded-lg">
-                <BoostAIFlowingMenu items={[
+                <SivevaFlowingMenu items={[
                   {
                     title: "Livraison rapide",
                     subtitle: "Vos projets livrés en jours.",
@@ -645,12 +645,12 @@ const NewLanding: React.FC = () => {
             <div className="container mx-auto px-5">
               <div className="grid md:grid-cols-2 gap-12">
               <form 
-                action="https://formsubmit.co/raphael@boostaiconsulting.com" 
+                action="https://formsubmit.co/raphael@siveva.com" 
                 method="POST"
                 className="p-3 border-2 flex flex-col rounded-lg backdrop-blur-sm" 
                 style={{ borderColor: '#3D2F57', background: 'radial-gradient(circle at top left, rgba(61, 47, 87, 0.3) 0%, rgba(34, 32, 84, 0.2) 100%)' }}
               >
-                <input type="hidden" name="_subject" value="Nouveau message depuis le site BoostAI Consulting" />
+                <input type="hidden" name="_subject" value="Nouveau message depuis le site Siveva" />
                 <input type="hidden" name="_captcha" value="false" />
                 <label htmlFor="name" className="text-[#3D2F57] font-medium text-base mb-2">Votre Nom</label>
                 <input
@@ -704,7 +704,7 @@ const NewLanding: React.FC = () => {
                     <Mail className="w-9 h-9 text-[#3D2F57] me-3 flex-shrink-0" />
                     <div>
                       <h5 className="text-white text-xl mb-0">Email</h5>
-                      <p className="text-[#3D2F57] text-sm">contact@boostaiconsulting.com</p>
+                      <p className="text-[#3D2F57] text-sm">raphael@siveva.com</p>
                     </div>
                   </div>
                 </div>
@@ -720,7 +720,7 @@ const NewLanding: React.FC = () => {
           <div className="container mx-auto px-5 text-center">
             <div className="mb-6">
               <h1 className="mb-0 font-bold text-4xl md:text-5xl text-center" style={{ fontFamily: "'Darker Grotesque', sans-serif", color: '#ffffff' }}>
-                BoostAI Consulting<span className="ml-3 md:ml-4" style={{ color: '#5a4a6f', textShadow: '0 0 15px rgba(90, 74, 111, 1), 0 0 30px rgba(90, 74, 111, 0.8), 0 0 45px rgba(90, 74, 111, 0.6)', filter: 'drop-shadow(0 0 8px rgba(90, 74, 111, 0.9))' }}>.</span>
+                Siveva<span className="ml-3 md:ml-4" style={{ color: '#5a4a6f', textShadow: '0 0 15px rgba(90, 74, 111, 1), 0 0 30px rgba(90, 74, 111, 0.8), 0 0 45px rgba(90, 74, 111, 0.6)', filter: 'drop-shadow(0 0 8px rgba(90, 74, 111, 0.9))' }}>.</span>
               </h1>
             </div>
             <ul className="flex flex-wrap justify-center gap-6 mb-6">
@@ -743,7 +743,7 @@ const NewLanding: React.FC = () => {
               </a>
             </div>
             <div className="text-white/60">
-              <p>Copyright © 2026 BoostAI Consulting. Tous droits réservés.</p>
+              <p>Copyright © 2026 Siveva. Tous droits réservés.</p>
             </div>
           </div>
         </footer>

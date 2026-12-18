@@ -249,7 +249,7 @@ const Realisations = () => {
       <MetaTags
         title={copy.metaTitle}
         description={copy.metaDesc}
-        keywords="work, web projects, artificial intelligence, development, automation, BoostAI"
+        keywords="work, web projects, artificial intelligence, development, automation, Siveva"
         image="/android-chrome-512x512.png"
       />
       <main id="contenu" tabIndex={-1}>

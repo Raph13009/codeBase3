@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) return {};
   const draft = post.status === "draft";
   return {
-    title: `${post.title} | BoostAI Consulting`,
+    title: `${post.title} | Siveva`,
     description: post.description,
     keywords: post.keywords,
     alternates: { canonical: postPath(post.slug) },

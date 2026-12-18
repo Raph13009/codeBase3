@@ -3,10 +3,10 @@ import type { Dictionary } from "./en";
 export const fr: Dictionary = {
   meta: {
     title:
-      "Agentic Commerce by BoostAI Consulting | Évaluation & programme pilote",
+      "Agentic Commerce by Siveva | Évaluation & programme pilote",
     description:
-      "Préparez votre plateforme e-commerce aux agents IA. BoostAI Consulting accompagne retailers et marketplaces avec une évaluation de maturité et des programmes pilotes fondateurs (UCP, ACP et protocoles émergents).",
-    ogAlt: "Agentic Commerce by BoostAI Consulting",
+      "Préparez votre plateforme e-commerce aux agents IA. Siveva accompagne retailers et marketplaces avec une évaluation de maturité et des programmes pilotes fondateurs (UCP, ACP et protocoles émergents).",
+    ogAlt: "Agentic Commerce by Siveva",
   },
   nav: {
     problems: "Capacités",
@@ -16,10 +16,10 @@ export const fr: Dictionary = {
     assess: "Demander une évaluation",
     switchLabel: "EN",
     switchHref: "/en/agentic-commerce",
-    homeLabel: "BoostAI Consulting",
+    homeLabel: "Siveva",
   },
   hero: {
-    brand: "Agentic Commerce by BoostAI Consulting",
+    brand: "Agentic Commerce by Siveva",
     eyebrow: "Commerce agentique pour retailers et marketplaces en Europe",
     h1: "Rendez votre commerce achetable par les agents IA.",
     subtitle:
@@ -36,14 +36,14 @@ export const fr: Dictionary = {
   },
   console: {
     label: "Simulation",
-    title: "Un agent d’achat passe commande chez un marchand équipé par BoostAI",
+    title: "Un agent d’achat passe commande chez un marchand équipé par Siveva",
     region: "Démo : un agent d’achat passe commande",
     pause: "Mettre la démo en pause",
     resume: "Reprendre la démo",
     replay: "Rejouer la démo",
     chatTitle: "Assistant IA",
     chatSub: "Côté client",
-    gatewayTitle: "Passerelle BoostAI",
+    gatewayTitle: "Passerelle Siveva",
     gatewaySub: "Requêtes agent en direct",
     gatewayChecks: ["Authentification", "Consentement", "Monitoring"],
     systemsTitle: "Vos systèmes",
@@ -159,7 +159,7 @@ export const fr: Dictionary = {
     europe: {
       generic: "Parcours agent générique",
       genericResult: "Bloqué à l’authentification forte",
-      boost: "Parcours BoostAI",
+      boost: "Parcours Siveva",
       boostResult: "Paiement autorisé, commande créée",
       checkpoints: ["RGPD", "SCA", "Conso", "Marketplace"],
       legend: ["RGPD", "SCA", "Protection conso", "Marketplace"],
@@ -171,7 +171,7 @@ export const fr: Dictionary = {
     lead: "Faites glisser le curseur sur la fiche. Un agent ne regarde pas votre mise en page, il interroge des champs. Quand un champ manque, il ne peut pas conclure la vente.",
     group: "État de la fiche produit",
     today: "Aujourd’hui",
-    withBoost: "Avec BoostAI",
+    withBoost: "Avec Siveva",
     note: "Comparez la même fiche avant et après notre passage.",
     meter: "champs exploitables par un agent",
     fix: "Corriger les 4 champs",
@@ -252,7 +252,7 @@ export const fr: Dictionary = {
     channels: ["Assistant conversationnel", "Agent d’achat", "Moteur de réponse IA"],
     systemsTitle: "Vos systèmes",
     systems: ["Catalogue · PIM", "Checkout", "PSP", "Commandes · OMS"],
-    gatewayTitle: "Passerelle BoostAI",
+    gatewayTitle: "Passerelle Siveva",
     gatewaySub: "Un point d’entrée par protocole",
     gatewayChecks: ["Authentification", "Consentement de paiement", "Tests et monitoring"],
     claims: [
@@ -330,7 +330,7 @@ export const fr: Dictionary = {
       volumeOptional: "facultatif",
       message: "Message",
       consent:
-        "J’accepte d’être recontacté par BoostAI Consulting au sujet de cette évaluation.",
+        "J’accepte d’être recontacté par Siveva au sujet de cette évaluation.",
     },
     placeholders: {
       website: "https://",
@@ -417,10 +417,10 @@ export const fr: Dictionary = {
   },
   footer: {
     tagline:
-      "Agentic Commerce by BoostAI Consulting — évaluations de maturité et programmes pilotes fondateurs pour retailers et marketplaces en Europe.",
+      "Agentic Commerce by Siveva — évaluations de maturité et programmes pilotes fondateurs pour retailers et marketplaces en Europe.",
     contact: "Contact",
     privacy: "Conditions OCR & confidentialité",
-    home: "BoostAI Consulting",
+    home: "Siveva",
     rights: "Tous droits réservés.",
   },
 };

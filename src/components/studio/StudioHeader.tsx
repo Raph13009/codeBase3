@@ -6,7 +6,7 @@ import { useLocale } from "@/i18n/locale-context";
 import { getUi } from "@/i18n/ui";
 import { getIaLinks, getMainNav, getMenuPages, getSectorLinks, getServiceLinks } from "@/i18n/nav";
 import { LenisContext, StLink } from "@/components/studio/motion";
-import { BMark } from "@/components/studio/BMark";
+import { SivevaWordmark } from "@/components/brand/SivevaWordmark";
 import { LanguageSwitch } from "@/components/studio/LanguageSwitch";
 import type { NavLink } from "@/content/nav";
 import { stripLocale } from "@/i18n/path";
@@ -129,11 +129,8 @@ export function StudioHeader() {
   return (
     <>
       <header className="st-header" onMouseLeave={scheduleClose} onKeyDown={onEscape}>
-        <StLink href="/" className="st-logo" aria-label="BoostAI Consulting" onNavigate={close}>
-          <BMark />
-          <span>
-            Boost<em>AI</em>
-          </span>
+        <StLink href="/" className="st-logo" aria-label="Siveva" onNavigate={close}>
+          <SivevaWordmark />
         </StLink>
 
         <nav className="st-nav" aria-label={locale === "en" ? "Main navigation" : "Navigation principale"}>

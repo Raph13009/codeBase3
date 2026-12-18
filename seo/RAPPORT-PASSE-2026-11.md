@@ -1,6 +1,6 @@
 # Visibilité du site — première passe — novembre 2026
 
-BoostAI Consulting · www.boostaiconsulting.com
+Siveva · siveva.com
 
 ## En bref
 
@@ -67,7 +67,7 @@ recherche de ChatGPT.
 6. **Où travaillez-vous ?** Toute la France, l'Europe, certaines villes ? Google montre des recherches comme
    « agence automatisation ia lyon » ou « … paris » : nous n'écrirons une page de ville que si vous avez un vrai
    lien avec elle (bureau, clients).
-7. **Inscrire BoostAI dans trois annuaires d'agences.** Tout est rédigé (`seo/liens/brouillons/`). Il ne reste
+7. **Inscrire Siveva dans trois annuaires d'agences.** Tout est rédigé (`seo/liens/brouillons/`). Il ne reste
    qu'à créer les comptes : La Fabrique du Net et Clutch sont gratuits. Sur Sortlist, le profil est gratuit, et seule
    la réponse aux demandes de projets est payante.
 8. **Les outils que vous utilisez** : faites-vous de l'automatisation avec n8n ? La recherche « agence automatisation

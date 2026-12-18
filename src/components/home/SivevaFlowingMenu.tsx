@@ -8,11 +8,11 @@ interface MenuItem {
   image: string;
 }
 
-interface BoostAIFlowingMenuProps {
+interface SivevaFlowingMenuProps {
   items: MenuItem[];
 }
 
-function BoostAIFlowingMenu({ items }: BoostAIFlowingMenuProps) {
+function SivevaFlowingMenu({ items }: SivevaFlowingMenuProps) {
   return (
     <div className="w-full h-full overflow-hidden bg-[#0F1115]">
       <nav className="flex flex-col h-full m-0 p-0">
@@ -120,4 +120,4 @@ function MenuItem({ title, subtitle, icon, image, isLast }: MenuItem & { isLast:
   );
 }
 
-export default BoostAIFlowingMenu; 
+export default SivevaFlowingMenu; 

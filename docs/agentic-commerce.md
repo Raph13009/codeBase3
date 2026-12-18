@@ -1,4 +1,4 @@
-# Agentic Commerce integration (BoostAI Consulting)
+# Agentic Commerce integration (Siveva)
 
 ## Routes
 
@@ -21,7 +21,7 @@ No custom Vercel API, Supabase leads table, or Resend integration is used.
 
 ### Configure in Vercel
 
-1. Open the BoostAI project in the [Vercel Dashboard](https://vercel.com/dashboard).
+1. Open the Siveva project in the [Vercel Dashboard](https://vercel.com/dashboard).
 2. Go to **Settings → Environment Variables**.
 3. Add:
    - **Name:** `VITE_WEB3FORMS_ACCESS_KEY`
@@ -59,4 +59,4 @@ Each file includes localized metadata, hreflang, JSON-LD, and indexable page con
 
 ## Privacy link
 
-The form privacy notice links to the existing BoostAI page `/ocr-terms` (no new legal page; no 404 links).
+The form privacy notice links to the existing Siveva page `/ocr-terms` (no new legal page; no 404 links).

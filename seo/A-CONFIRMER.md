@@ -1,4 +1,4 @@
-# À confirmer auprès du client — BoostAI Consulting — 2026-11-23
+# À confirmer auprès du client — Siveva — 2026-11-23
 
 Ces points n'empêchent rien : tant qu'ils ne sont pas confirmés, les pages concernées ne sont pas écrites et rien n'est affirmé. Une seule fois suffit ; la réponse entre dans `fiche-client.json`, puis la passe suivante en tient compte.
 

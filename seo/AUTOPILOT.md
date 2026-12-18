@@ -1,4 +1,4 @@
-# Passe automatique — BoostAI Consulting — 2026-11-23
+# Passe automatique — Siveva — 2026-11-23
 
 Liste de tâches à exécuter **sans rien demander** (mode `auto`, `SKILL.md`). Dans l'ordre. Ce qui manque en faits ne bloque rien : cela part dans `A-CONFIRMER.md`.
 

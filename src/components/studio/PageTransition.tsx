@@ -3,7 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useLocation, useNavigate } from "@/lib/router-compat";
 import { gsap, prefersReducedMotion } from "@/components/studio/motion";
-import { BMark } from "@/components/studio/BMark";
+import { SivevaWordmark } from "@/components/brand/SivevaWordmark";
 import { findCase } from "@/components/studio/work";
 import { stripLocale } from "@/i18n/path";
 import { useLocale } from "@/i18n/locale-context";
@@ -47,7 +47,7 @@ function labelFor(to: string, locale: Locale) {
   if (path.toLowerCase() === "/convert") return c.convert;
   if (path === "/ocr-terms") return c.privacy;
   if (path.includes("agentic-commerce")) return c.commerce;
-  return "BoostAI";
+  return "Siveva";
 }
 
 /**
@@ -154,10 +154,7 @@ export function PageTransitionProvider({ children }: { children: ReactNode }) {
       {children}
       <div className="bt-curtain" ref={curtainRef} aria-hidden="true">
         <div className="bt-curtain-top">
-          <BMark />
-          <span>
-            Boost<em>AI</em>
-          </span>
+          <SivevaWordmark />
         </div>
         <div className="bt-curtain-label">
           <span ref={labelRef}>{label}</span>

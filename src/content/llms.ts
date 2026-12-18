@@ -35,6 +35,6 @@ ${blogSection}
 ## Notes
 - Aucun prix public : les devis suivent un diagnostic ou un cadrage gratuit.
 - L'IA locale réduit l'exposition des données à des tiers ; elle ne rend pas à elle seule un traitement conforme au RGPD.
-- BoostAI Consulting ne revendique aucune certification d'infrastructure.
+- Siveva ne revendique aucune certification d'infrastructure.
 `;
 }

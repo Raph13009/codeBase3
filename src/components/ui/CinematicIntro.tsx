@@ -46,7 +46,7 @@ const CinematicIntro: React.FC<CinematicIntroProps> = ({ onComplete }) => {
     tl.set(textElement, { opacity: 1, scale: 1 });
     
     // Show dot during typing (appears when "Consulting" is being typed)
-    // "BoostAI Consulting" = 20 chars at 65ms = 1300ms total
+    // "Siveva" = 20 chars at 65ms = 1300ms total
     // "Consulting" starts at char 9, so ~585ms, dot appears mid-word
     const dotElement = textElement.querySelector('.dot-element');
     if (dotElement) {
@@ -182,7 +182,7 @@ const CinematicIntro: React.FC<CinematicIntroProps> = ({ onComplete }) => {
           <span className="inline-flex items-center">
             <TextType
               as="span"
-              text={["BoostAI Consulting"]}
+              text={["Siveva"]}
               typingSpeed={65}
               pauseDuration={0}
               showCursor={true}

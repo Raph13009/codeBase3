@@ -1,4 +1,4 @@
-# BoostAI Consulting: search engines and AI assistants are welcome on the public site.
+# Siveva: search engines and AI assistants are welcome on the public site.
 
 User-agent: *
 Allow: /
@@ -58,6 +58,6 @@ Allow: /
 User-agent: LinkedInBot
 Allow: /
 
-Sitemap: https://www.boostaiconsulting.com/sitemap.xml
+Sitemap: https://siveva.com/sitemap.xml
 
-Sitemap: https://www.boostaiconsulting.com/sitemap-pages.xml
+Sitemap: https://siveva.com/sitemap-pages.xml

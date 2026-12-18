@@ -17,7 +17,7 @@ const Index: React.FC = () => {
   return (
     <>
       <MetaTags 
-        title="Agence Web BoostAI - Développement Web Sur-Mesure | Sites Internet & Solutions Digitales"
+        title="Agence Web Siveva - Développement Web Sur-Mesure | Sites Internet & Solutions Digitales"
         description="Agence web spécialisée dans la création de sites internet sur-mesure et le développement web. Code rapide, solutions innovantes. Choisissez la meilleure agence web pour votre projet digital."
         keywords="agence web, développement web sur-mesure, agence digitale, création site internet, agence code, audit site web, refonte de site, accompagnement digital, agence SEO, choisir agence web, meilleure agence web, devis agence web"
       />
@@ -56,7 +56,7 @@ const Index: React.FC = () => {
           {/* 3. Laptop Section */}
           <LaptopSection />
           
-          {/* 4. Pourquoi BoostAI ? */}
+          {/* 4. Pourquoi Siveva ? */}
           <WhatWeOffer />
           
           {/* 5. Nos offres */}

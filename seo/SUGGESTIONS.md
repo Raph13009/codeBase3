@@ -1,4 +1,4 @@
-# Suggestions Google — BoostAI Consulting
+# Suggestions Google — Siveva
 
 Relevé du 2026-11-23 (saisie semi-automatique Google (fr)). 9 mot(s)-clé(s) du plan sur 10 apparaissent tels quels dans les suggestions.
 

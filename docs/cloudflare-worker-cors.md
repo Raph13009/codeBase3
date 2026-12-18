@@ -1,7 +1,7 @@
 # CORS pour le Worker PDF → Excel (Cloudflare)
 
 Le Worker `pdf-to-csv.raphaellevy027.workers.dev` renvoie actuellement  
-`Access-Control-Allow-Origin: https://boostaiconsulting.com` uniquement,  
+`Access-Control-Allow-Origin: https://siveva.com` uniquement,  
 ce qui bloque les appels depuis `http://localhost:8080` (ou autre port en dev).
 
 ## Correction à appliquer dans le Worker Cloudflare
@@ -14,7 +14,7 @@ En haut du Worker (ou dans un bloc commun), définis les origines autorisées :
 
 ```js
 const ALLOWED_ORIGINS = [
-  'https://boostaiconsulting.com',
+  'https://siveva.com',
   'http://localhost:8080',
   'http://localhost:5173',   // au cas où tu utilises un autre port Vite
   'http://127.0.0.1:8080',
@@ -89,7 +89,7 @@ return new Response(JSON.stringify({ error: '...' }), {
 
 ## Résumé
 
-- **Problème** : le Worker n’accepte que `https://boostaiconsulting.com`, donc `http://localhost:8080` est refusé par CORS.
+- **Problème** : le Worker n’accepte que `https://siveva.com`, donc `http://localhost:8080` est refusé par CORS.
 - **Solution** : dans le Worker, utiliser une liste d’origines autorisées (prod + localhost), renvoyer `Access-Control-Allow-Origin` avec l’origine de la requête si elle est dans la liste, répondre à `OPTIONS` avec ces headers, et ajouter ces mêmes headers sur toutes les réponses (succès et erreur).
 
 Après déploiement du Worker avec ces changements, le convertisseur devrait fonctionner depuis localhost et depuis le site en prod.

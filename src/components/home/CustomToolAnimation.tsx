@@ -124,7 +124,7 @@ const CustomToolAnimation: React.FC = () => {
               </p>
             </motion.div>
 
-            {/* BoostAI Logo */}
+            {/* Siveva Logo */}
             <motion.div
               initial={{ scale: 0, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
@@ -132,7 +132,7 @@ const CustomToolAnimation: React.FC = () => {
               className="mt-8"
             >
               <div className="bg-black border border-white/20 rounded-2xl px-6 py-4 shadow-2xl flex items-center justify-center">
-                <img src="/brand/boostai-logo-192.webp" alt="BoostAI Consulting" className="h-10 w-10" />
+                <img src="/brand/siveva-wordmark-white.svg" alt="siveva" className="h-8 w-auto" />
               </div>
             </motion.div>
           </motion.div>

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   BoostAI — studio homepage. Everything is scoped under .studio.
+   Siveva — studio homepage. Everything is scoped under .studio.
    ========================================================================== */
 
 .studio {
@@ -255,8 +255,8 @@ html.lenis body {
 }
 
 .studio .st-logo svg {
-  width: 30px;
-  height: 30px;
+  width: auto;
+  height: 26px;
 }
 
 .studio .st-logo em {
@@ -2320,8 +2320,8 @@ html.has-cursor .studio textarea {
 }
 
 .studio .st-foot-brand svg {
-  width: 46px;
-  height: 46px;
+  width: auto;
+  height: 28px;
 }
 
 .studio .st-foot-brand p {
@@ -2414,9 +2414,8 @@ html.has-cursor .studio textarea {
 
 .studio .st-wordmark svg {
   flex: none;
-  width: 12.5vw;
-  height: 12.5vw;
-  margin-bottom: 1.3vw;
+  width: min(92vw, 1400px);
+  height: auto;
 }
 
 .studio .st-wordmark .w {

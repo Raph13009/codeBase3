@@ -2,75 +2,75 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://www.boostaiconsulting.com/</loc>
+    <loc>https://siveva.com/</loc>
   </url>
   <url>
-    <loc>https://www.boostaiconsulting.com/realisations</loc>
+    <loc>https://siveva.com/realisations</loc>
   </url>
   <url>
-    <loc>https://www.boostaiconsulting.com/about</loc>
+    <loc>https://siveva.com/about</loc>
   </url>
   <url>
-    <loc>https://www.boostaiconsulting.com/contact</loc>
+    <loc>https://siveva.com/contact</loc>
   </url>
   <url>
-    <loc>https://www.boostaiconsulting.com/Convert</loc>
+    <loc>https://siveva.com/Convert</loc>
   </url>
   <url>
-    <loc>https://www.boostaiconsulting.com/ocr-terms</loc>
+    <loc>https://siveva.com/ocr-terms</loc>
   </url>
   <url>
-    <loc>https://www.boostaiconsulting.com/project/1</loc>
+    <loc>https://siveva.com/project/1</loc>
   </url>
   <url>
-    <loc>https://www.boostaiconsulting.com/project/2</loc>
+    <loc>https://siveva.com/project/2</loc>
   </url>
   <url>
-    <loc>https://www.boostaiconsulting.com/project/3</loc>
+    <loc>https://siveva.com/project/3</loc>
   </url>
   <url>
-    <loc>https://www.boostaiconsulting.com/project/4</loc>
+    <loc>https://siveva.com/project/4</loc>
   </url>
   <url>
-    <loc>https://www.boostaiconsulting.com/project/5</loc>
+    <loc>https://siveva.com/project/5</loc>
   </url>
   <url>
-    <loc>https://www.boostaiconsulting.com/project/6</loc>
+    <loc>https://siveva.com/project/6</loc>
   </url>
   <url>
-    <loc>https://www.boostaiconsulting.com/project/7</loc>
+    <loc>https://siveva.com/project/7</loc>
   </url>
   <url>
-    <loc>https://www.boostaiconsulting.com/project/8</loc>
+    <loc>https://siveva.com/project/8</loc>
   </url>
   <url>
-    <loc>https://www.boostaiconsulting.com/project/9</loc>
+    <loc>https://siveva.com/project/9</loc>
   </url>
   <url>
-    <loc>https://www.boostaiconsulting.com/project/10</loc>
+    <loc>https://siveva.com/project/10</loc>
   </url>
   <url>
-    <loc>https://www.boostaiconsulting.com/agent/1</loc>
+    <loc>https://siveva.com/agent/1</loc>
   </url>
   <url>
-    <loc>https://www.boostaiconsulting.com/agent/2</loc>
+    <loc>https://siveva.com/agent/2</loc>
   </url>
   <url>
-    <loc>https://www.boostaiconsulting.com/agent/3</loc>
+    <loc>https://siveva.com/agent/3</loc>
   </url>
   <url>
-    <loc>https://www.boostaiconsulting.com/agent/4</loc>
+    <loc>https://siveva.com/agent/4</loc>
   </url>
   <url>
-    <loc>https://www.boostaiconsulting.com/fr/agentic-commerce</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.boostaiconsulting.com/en/agentic-commerce" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.boostaiconsulting.com/fr/agentic-commerce" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.boostaiconsulting.com/en/agentic-commerce" />
+    <loc>https://siveva.com/agentic-commerce</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://siveva.com/agentic-commerce" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://siveva.com/agentic-commerce/en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siveva.com/agentic-commerce" />
   </url>
   <url>
-    <loc>https://www.boostaiconsulting.com/en/agentic-commerce</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://www.boostaiconsulting.com/en/agentic-commerce" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://www.boostaiconsulting.com/fr/agentic-commerce" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.boostaiconsulting.com/en/agentic-commerce" />
+    <loc>https://siveva.com/agentic-commerce/en</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://siveva.com/agentic-commerce" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://siveva.com/agentic-commerce/en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://siveva.com/agentic-commerce" />
   </url>
 </urlset>

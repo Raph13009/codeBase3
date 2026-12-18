@@ -66,7 +66,7 @@ const About = () => {
 
   return (
     <>
-      <MetaTags title={c.metaTitle} description={c.metaDesc} keywords="BoostAI, about, studio, AI consultant, web development" />
+      <MetaTags title={c.metaTitle} description={c.metaDesc} keywords="Siveva, about, studio, AI consultant, web development" />
       <main id="contenu" tabIndex={-1} ref={rootRef}>
         <PageHero label={c.label} line1={c.line1} line2={c.line2} title={c.title} foot={<span>{c.foot}</span>}>
           <p>{c.hero}</p>

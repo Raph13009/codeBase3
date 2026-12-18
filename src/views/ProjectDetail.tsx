@@ -16,9 +16,9 @@ const ProjectDetail = () => {
   return (
     <>
       <MetaTags
-        title={`${project.metaTitle} | BoostAI Consulting`}
+        title={`${project.metaTitle} | Siveva`}
         description={project.intro}
-        keywords={`${project.tags.join(", ")}, projet, développement, BoostAI`}
+        keywords={`${project.tags.join(", ")}, projet, développement, Siveva`}
         image={project.cover?.src ?? "/android-chrome-512x512.png"}
       />
       <main id="contenu" tabIndex={-1}>

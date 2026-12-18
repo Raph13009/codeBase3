@@ -84,7 +84,7 @@ export const sectorPages: PageDef[] = [
     path: "/secteurs/avocats",
     kind: "sector",
     name: "Avocats",
-    title: "Private AI pour cabinet d'avocats | BoostAI Consulting",
+    title: "Private AI pour cabinet d'avocats | Siveva",
     description:
       "Private AI for law firms: search case files, summarise exhibits, draft templates, on a firm server. Professional secrecy and GDPR: the framework.",
     h1: "Private AI pour cabinet d'avocats",
@@ -176,7 +176,7 @@ export const sectorPages: PageDef[] = [
     path: "/secteurs/notaires",
     kind: "sector",
     name: "Notaires",
-    title: "Private AI for notaries and offices | BoostAI Consulting",
+    title: "Private AI for notaries and offices | Siveva",
     description:
       "Private AI for notaries: extract data from exhibits, draft deed templates, search office deeds, on an office server. Framework and limits.",
     h1: "Private AI for notaries and notarial offices",
@@ -257,7 +257,7 @@ export const sectorPages: PageDef[] = [
     path: "/secteurs/experts-comptables",
     kind: "sector",
     name: "Experts-comptables",
-    title: "Private AI pour experts-comptables | BoostAI Consulting",
+    title: "Private AI pour experts-comptables | Siveva",
     description:
       "Private AI for accounting firms: extract documents, internal documentation, case summaries, on a firm server. Framework and limits.",
     h1: "Private AI pour cabinets d'expertise comptable",

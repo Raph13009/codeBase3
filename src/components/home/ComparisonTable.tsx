@@ -71,7 +71,7 @@ const ComparisonTable: React.FC = () => {
           <h3 className="text-sm sm:text-xl font-bold text-white text-center">Agence classique</h3>
         </motion.div>
 
-        {/* BoostAI Column */}
+        {/* Siveva Column */}
         <motion.div 
           className="flex flex-col items-center space-y-2 sm:space-y-3 relative"
           initial={{ opacity: 0, y: 20 }}
@@ -83,12 +83,12 @@ const ComparisonTable: React.FC = () => {
           <div className="absolute inset-0 bg-gradient-to-r from-[#4B49D1]/10 via-[#8B5CF6]/10 to-[#4B49D1]/10 rounded-2xl blur-xl"></div>
           
           <img 
-            src="/brand/boostai-logo-192.webp" 
-            alt="BoostAI" 
-            className="relative w-10 h-10 sm:w-12 sm:h-12 object-contain"
+            src="/brand/siveva-wordmark-blue.svg" 
+            alt="Siveva" 
+            className="relative h-8 sm:h-10 w-auto object-contain"
           />
           <h3 className="text-sm sm:text-xl font-bold text-transparent bg-gradient-to-r from-[#4B49D1] to-[#8B5CF6] bg-clip-text text-center">
-            BoostAI
+            Siveva
           </h3>
         </motion.div>
       </div>
@@ -119,7 +119,7 @@ const ComparisonTable: React.FC = () => {
               {row.agency}
             </div>
 
-            {/* BoostAI Value */}
+            {/* Siveva Value */}
             <div className="text-center font-semibold text-transparent bg-gradient-to-r from-[#4B49D1] to-[#8B5CF6] bg-clip-text text-xs sm:text-base">
               {row.boostai}
             </div>

@@ -24,7 +24,7 @@ const Loader: React.FC = () => {
               color: '#ffffff' 
             }}
           >
-            BoostAI Consulting
+            Siveva
             <span 
               className="ml-2 md:ml-3" 
               style={{ 

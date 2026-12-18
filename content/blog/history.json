@@ -1,7 +1,7 @@
 [
   {
     "slug": "integration-llm-logiciel-sur-mesure",
-    "url": "https://www.boostaiconsulting.com/blog/integration-llm-logiciel-sur-mesure",
+    "url": "https://siveva.com/blog/integration-llm-logiciel-sur-mesure",
     "title": "Intégrer un LLM dans un logiciel sur mesure",
     "primaryKeyword": "intégration llm logiciel sur mesure",
     "keywords": [
@@ -23,7 +23,7 @@
   },
   {
     "slug": "cahier-des-charges-logiciel",
-    "url": "https://www.boostaiconsulting.com/blog/cahier-des-charges-logiciel",
+    "url": "https://siveva.com/blog/cahier-des-charges-logiciel",
     "title": "Cahier des charges logiciel : avant le devis",
     "primaryKeyword": "cahier des charges logiciel",
     "keywords": [
@@ -47,7 +47,7 @@
   },
   {
     "slug": "convertir-pdf-excel-ia-entreprise",
-    "url": "https://www.boostaiconsulting.com/blog/convertir-pdf-excel-ia-entreprise",
+    "url": "https://siveva.com/blog/convertir-pdf-excel-ia-entreprise",
     "title": "Convertir un PDF en Excel avec l'IA : méthode et limites",
     "primaryKeyword": "pdf excel ia",
     "keywords": [
@@ -66,7 +66,7 @@
       "https://learn.microsoft.com/en-us/power-query/connectors/pdf",
       "https://www.cnil.fr/fr/les-questions-reponses-de-la-cnil-sur-lutilisation-dun-systeme-dia-generative",
       "https://www.cnil.fr/fr/securite-gerer-la-sous-traitance",
-      "https://www.boostaiconsulting.com/agent/1"
+      "https://siveva.com/agent/1"
     ],
     "score": 80,
     "reason": "GSC: ai pdf to excel (7 impr, pos 23.7). Autocomplete ocr pdf excel. Intention commerciale automatisation + Agent OCR existant. Score analyze 80/100.",
@@ -83,7 +83,7 @@
   },
   {
     "slug": "accessibilite-site-web-obligation",
-    "url": "https://www.boostaiconsulting.com/blog/accessibilite-site-web-obligation",
+    "url": "https://siveva.com/blog/accessibilite-site-web-obligation",
     "title": "Accessibilité site web : qui est obligé",
     "primaryKeyword": "accessibilité site web obligation",
     "keywords": [
@@ -110,7 +110,7 @@
   },
   {
     "slug": "facturation-electronique-pme",
-    "url": "https://www.boostaiconsulting.com/blog/facturation-electronique-pme",
+    "url": "https://siveva.com/blog/facturation-electronique-pme",
     "title": "Facturation électronique PME : que faire",
     "primaryKeyword": "facturation électronique pme",
     "keywords": [
@@ -136,7 +136,7 @@
   },
   {
     "slug": "agent-ia-entreprise-assistant-ou-automatisation",
-    "url": "https://www.boostaiconsulting.com/blog/agent-ia-entreprise-assistant-ou-automatisation",
+    "url": "https://siveva.com/blog/agent-ia-entreprise-assistant-ou-automatisation",
     "title": "Agent IA entreprise : assistant, workflow ou vrai agent ?",
     "primaryKeyword": "agent ia entreprise",
     "keywords": [
@@ -172,7 +172,7 @@
   },
   {
     "slug": "serveur-ia-local-prix-rentabilite-api",
-    "url": "https://www.boostaiconsulting.com/blog/serveur-ia-local-prix-rentabilite-api",
+    "url": "https://siveva.com/blog/serveur-ia-local-prix-rentabilite-api",
     "title": "Serveur IA local : prix réel et rentabilité face à une API",
     "primaryKeyword": "serveur ia local prix",
     "keywords": [

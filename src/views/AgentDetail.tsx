@@ -16,9 +16,9 @@ const AgentDetail = () => {
   return (
     <>
       <MetaTags
-        title={`${agent.metaTitle} | BoostAI Consulting`}
+        title={`${agent.metaTitle} | Siveva`}
         description={agent.intro}
-        keywords={`${agent.tags.join(", ")}, agent IA, automatisation, BoostAI`}
+        keywords={`${agent.tags.join(", ")}, agent IA, automatisation, Siveva`}
         image={agent.cover?.src ?? "/android-chrome-512x512.png"}
       />
       <main id="contenu" tabIndex={-1}>

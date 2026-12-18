@@ -1,9 +1,9 @@
 /** Copy and content of the studio pages (FR). */
 
-export const CONTACT_EMAIL = "contact@boostaiconsulting.com";
+export const CONTACT_EMAIL = "raphael@siveva.com";
 export const LINKEDIN_URL = "https://www.linkedin.com/company/106565801/";
 /** Same FormSubmit endpoint as the /contact page. */
-export const FORM_ENDPOINT = "https://formsubmit.co/raphael@boostaiconsulting.com";
+export const FORM_ENDPOINT = "https://formsubmit.co/raphael@siveva.com";
 
 export const STEPS = [
   {

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from "@/lib/router-compat";
-import BoostAIMark from '@/components/brand/BoostAIMark';
+import SivevaMark from '@/components/brand/SivevaMark';
 
 const Footer: React.FC = () => {
   return (
@@ -8,7 +8,7 @@ const Footer: React.FC = () => {
       <div className="max-w-[1728px] mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 mb-32">
           <div className="flex flex-col gap-8">
-            <BoostAIMark size={40} variant="onDark" to="/" />
+            <SivevaMark size={40} variant="onDark" to="/" />
             <p className="text-[15px] leading-relaxed text-white/50 max-w-xs font-[Helvetica,Arial,sans-serif]">
               Studio tech &amp; IA pour PME et startups. Sites, MVP et agents livrés vite, pensés pour convertir.
             </p>
@@ -16,7 +16,7 @@ const Footer: React.FC = () => {
               href="https://www.linkedin.com/company/106565801/"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="LinkedIn BoostAI Consulting"
+              aria-label="LinkedIn Siveva"
               className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-white/10 transition-colors"
             >
               <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -55,7 +55,7 @@ const Footer: React.FC = () => {
         </div>
 
         <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-[11px] text-white/40">© 2026 BoostAI Consulting. Tous droits réservés.</p>
+          <p className="text-[11px] text-white/40">© 2026 Siveva. Tous droits réservés.</p>
           <div className="flex gap-8">
             <Link to="/ocr-terms" className="text-[11px] text-white/40 hover:text-white transition-colors">Confidentialité</Link>
             <span className="text-[11px] text-white/40">Mentions légales</span>

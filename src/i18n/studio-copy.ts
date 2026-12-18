@@ -103,7 +103,7 @@ const homeFr: HomeChrome = {
   eyebrow: "Agence de développement logiciel et d'IA · Paris",
   h1Before: "Du logiciel sur mesure à l'IA ",
   h1Serif: "qui reste chez vous.",
-  lede: "BoostAI Consulting conçoit vos logiciels, vos sites et vos agents IA, et installe des IA locales, privées et souveraines dans votre entreprise.",
+  lede: "Siveva conçoit vos logiciels, vos sites et vos agents IA, et installe des IA locales, privées et souveraines dans votre entreprise.",
   ctaDiagnostic: "Réserver un diagnostic IA gratuit",
   ctaProject: "Démarrer un projet",
   reassure: "Réponse sous 24 h. Sans engagement.",
@@ -142,7 +142,7 @@ const homeEn: HomeChrome = {
   eyebrow: "Software development and AI agency · Paris",
   h1Before: "From custom software to AI ",
   h1Serif: "that stays with you.",
-  lede: "BoostAI Consulting designs your software, sites and AI agents, and installs private, on-prem and sovereign AI in your company.",
+  lede: "Siveva designs your software, sites and AI agents, and installs private, on-prem and sovereign AI in your company.",
   ctaDiagnostic: "Book a free AI diagnostic",
   ctaProject: "Start a project",
   reassure: "Reply within 24 hours. No commitment.",
@@ -183,17 +183,17 @@ export function getHomeChrome(locale: Locale): HomeChrome {
 
 export const aboutCopy = {
   fr: {
-    metaTitle: "À propos | BoostAI Consulting",
-    metaDesc: "Raphaël et un réseau de développeurs passionnés : BoostAI est un studio tech & IA pour PME et startups.",
+    metaTitle: "À propos | Siveva",
+    metaDesc: "Raphaël et un réseau de développeurs passionnés : Siveva est un studio tech & IA pour PME et startups.",
     label: "(Le studio)",
     line1: "Humain",
     line2: "avant tout.",
-    title: "BoostAI, c'est avant tout une histoire humaine",
+    title: "Siveva, c'est avant tout une histoire humaine",
     foot: "Studio tech & IA · Fondé par Raphaël L.",
     hero:
-      "Derrière BoostAI, Raphaël et un réseau de développeurs passionnés. Une petite équipe, un seul interlocuteur, et une obsession : des produits qui ressemblent à leurs clients.",
+      "Derrière Siveva, Raphaël et un réseau de développeurs passionnés. Une petite équipe, un seul interlocuteur, et une obsession : des produits qui ressemblent à leurs clients.",
     photoAria: "Raphaël au travail",
-    photoAlt: "Raphaël, fondateur de BoostAI, à son bureau devant son code",
+    photoAlt: "Raphaël, fondateur de Siveva, à son bureau devant son code",
     photoCap: "Raphaël L., fondateur",
     photoRole: "Expert web & IA",
     storySide: "(Comment tout a commencé)",
@@ -203,7 +203,7 @@ export const aboutCopy = {
     storyP1:
       "Depuis ce jour, je n'ai jamais lâché. Quand j'ai découvert les outils no-code et vibe code, j'ai compris qu'on pouvait créer vite, bien et sans se perdre dans la complexité.",
     storyP2:
-      "Aujourd'hui, je construis BoostAI pour aider les entreprises à avancer sans perdre de temps. Ce qui me motive ? L'automatisation, l'IA, et cette idée simple : chaque projet que je livre doit vraiment ressembler à son client.",
+      "Aujourd'hui, je construis Siveva pour aider les entreprises à avancer sans perdre de temps. Ce qui me motive ? L'automatisation, l'IA, et cette idée simple : chaque projet que je livre doit vraiment ressembler à son client.",
     principlesLabel: "Ce qui nous guide",
     principlesTitle: "Quatre",
     principlesSerif: "principes",
@@ -228,17 +228,17 @@ export const aboutCopy = {
     cta2: "parle ?",
   },
   en: {
-    metaTitle: "About | BoostAI Consulting",
-    metaDesc: "Raphaël and a network of passionate developers: BoostAI is a tech & AI studio for SMEs and startups.",
+    metaTitle: "About | Siveva",
+    metaDesc: "Raphaël and a network of passionate developers: Siveva is a tech & AI studio for SMEs and startups.",
     label: "(The studio)",
     line1: "Human",
     line2: "first.",
-    title: "BoostAI is, above all, a human story",
+    title: "Siveva is, above all, a human story",
     foot: "Tech & AI studio · Founded by Raphaël L.",
     hero:
-      "Behind BoostAI, Raphaël and a network of passionate developers. A small team, one point of contact, and one obsession: products that look like their clients.",
+      "Behind Siveva, Raphaël and a network of passionate developers. A small team, one point of contact, and one obsession: products that look like their clients.",
     photoAria: "Raphaël at work",
-    photoAlt: "Raphaël, founder of BoostAI, at his desk in front of his code",
+    photoAlt: "Raphaël, founder of Siveva, at his desk in front of his code",
     photoCap: "Raphaël L., founder",
     photoRole: "Web & AI expert",
     storySide: "(How it started)",
@@ -248,7 +248,7 @@ export const aboutCopy = {
     storyP1:
       "From that day I never stopped. When I discovered no-code and vibe-coding tools, I realised you could create fast, well, without getting lost in complexity.",
     storyP2:
-      "Today I build BoostAI to help companies move forward without wasting time. What drives me? Automation, AI, and a simple idea: every project I ship must truly look like its client.",
+      "Today I build Siveva to help companies move forward without wasting time. What drives me? Automation, AI, and a simple idea: every project I ship must truly look like its client.",
     principlesLabel: "What guides us",
     principlesTitle: "Four",
     principlesSerif: "principles",
@@ -276,10 +276,10 @@ export const aboutCopy = {
 
 export const contactCopy = {
   fr: {
-    metaTitle: "Contactez-Nous | BoostAI Consulting - Consultation Gratuite IA",
+    metaTitle: "Contactez-Nous | Siveva - Consultation Gratuite IA",
     metaDesc:
       "Un site, un MVP, un agent IA ? Décrivez votre projet en quelques lignes : réponse sous 24 h avec des premières pistes concrètes.",
-    keywords: "contact, consultation gratuite, développement web, MVP, agent IA, BoostAI Consulting",
+    keywords: "contact, consultation gratuite, développement web, MVP, agent IA, Siveva",
     label: "(Contact)",
     line1: "Parlons",
     line2: "de votre projet.",
@@ -288,10 +288,10 @@ export const contactCopy = {
     hero: "Un site, un MVP, un agent IA ? Quelques lignes suffisent : on vous répond sous 24 h avec des premières pistes concrètes.",
   },
   en: {
-    metaTitle: "Contact us | BoostAI Consulting - Free AI consultation",
+    metaTitle: "Contact us | Siveva - Free AI consultation",
     metaDesc:
       "A site, an MVP, an AI agent? Describe your project in a few lines: reply within 24 hours with concrete first options.",
-    keywords: "contact, free consultation, web development, MVP, AI agent, BoostAI Consulting",
+    keywords: "contact, free consultation, web development, MVP, AI agent, Siveva",
     label: "(Contact)",
     line1: "Let's talk",
     line2: "about your project.",
@@ -303,8 +303,8 @@ export const contactCopy = {
 
 export const realisationsCopy = {
   fr: {
-    metaTitle: "Réalisations | BoostAI Consulting",
-    metaDesc: "Sites, produits SaaS et agents IA livrés en production par BoostAI Consulting.",
+    metaTitle: "Réalisations | Siveva",
+    metaDesc: "Sites, produits SaaS et agents IA livrés en production par Siveva.",
     label: "(Réalisations)",
     line1: "Livré,",
     line2: "pas promis.",
@@ -313,8 +313,8 @@ export const realisationsCopy = {
     previewOf: "Aperçu de",
   },
   en: {
-    metaTitle: "Work | BoostAI Consulting",
-    metaDesc: "Websites, SaaS products and AI agents shipped to production by BoostAI Consulting.",
+    metaTitle: "Work | Siveva",
+    metaDesc: "Websites, SaaS products and AI agents shipped to production by Siveva.",
     label: "(Work)",
     line1: "Shipped,",
     line2: "not promised.",

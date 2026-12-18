@@ -5,7 +5,21 @@ import { pathHasEnSuffix } from "@/i18n/path";
 const PASSTHROUGH =
   /^\/(api|_next|admin|sitemap|llms\.txt|favicon|.*\.[a-z0-9]+$)/i;
 
+const LEGACY_HOSTS = new Set([
+  "boostaiconsulting.com",
+  "www.boostaiconsulting.com",
+  "www.siveva.com",
+]);
+
 export function middleware(request: NextRequest) {
+  const host = request.headers.get("host")?.split(":")[0]?.toLowerCase() ?? "";
+  if (LEGACY_HOSTS.has(host)) {
+    const url = request.nextUrl.clone();
+    url.protocol = "https";
+    url.host = "siveva.com";
+    return NextResponse.redirect(url, 301);
+  }
+
   const { pathname } = request.nextUrl;
 
   // Legacy agentic-commerce URLs → suffix model

@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import BoostAIFlowingMenu from './BoostAIFlowingMenu';
+import SivevaFlowingMenu from './SivevaFlowingMenu';
 import ComparisonTable from './ComparisonTable';
 import ShinyText from '../ui/ShinyText';
 
@@ -64,7 +64,7 @@ const WhatWeOffer: React.FC = () => {
         viewport={{ once: true }}
       >
         <div style={{ height: '400px', position: 'relative' }} className="bg-[#0F1115] overflow-hidden">
-          <BoostAIFlowingMenu items={menuItems} />
+          <SivevaFlowingMenu items={menuItems} />
         </div>
       </motion.div>
 

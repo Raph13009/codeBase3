@@ -11,14 +11,14 @@ interface MetaTagsProps {
 }
 
 const MetaTags: React.FC<MetaTagsProps> = ({
-  title = "BoostAI Consulting – Agence web sur-mesure & automatisations IA",
+  title = "Siveva – Agence web sur-mesure & automatisations IA",
   description = "Agence digitale spécialisée dans le développement web, création de sites internet modernes, MVP sur-mesure et automatisations IA pour faire croître votre business.",
-  image = "https://www.boostaiconsulting.com/images/og-image-boostai.png",
+  image = "https://siveva.com/images/og-image-siveva.png",
   type = "website",
   keywords
 }) => {
   const location = useLocation();
-  const url = `https://www.boostaiconsulting.com${location.pathname}`;
+  const url = `https://siveva.com${location.pathname}`;
 
   return (
     <Helmet>
@@ -31,10 +31,10 @@ const MetaTags: React.FC<MetaTagsProps> = ({
       <meta name="description" content={description} />
       {/* Ignorée par Google ; gardée seulement si une page la fournit. */}
       {keywords ? <meta name="keywords" content={keywords} /> : null}
-      <meta name="author" content="BoostAI Consulting" />
+      <meta name="author" content="Siveva" />
       <meta name="robots" content="index, follow" />
       <link rel="canonical" href={url} />
-      <meta name="application-name" content="BoostAI Consulting" />
+      <meta name="application-name" content="Siveva" />
 
       {/* Open Graph / Facebook / LinkedIn */}
       <meta property="og:type" content={type} />
@@ -45,7 +45,7 @@ const MetaTags: React.FC<MetaTagsProps> = ({
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
       <meta property="og:image:type" content="image/png" />
-      <meta property="og:site_name" content="BoostAI Consulting" />
+      <meta property="og:site_name" content="Siveva" />
       <meta property="og:locale" content="fr_FR" />
 
       {/* Twitter Cards */}
@@ -54,14 +54,12 @@ const MetaTags: React.FC<MetaTagsProps> = ({
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={image} />
-      <meta name="twitter:creator" content="@BoostAIConsult" />
-      <meta name="twitter:site" content="@BoostAIConsult" />
-      <meta name="twitter:domain" content="boostaiconsulting.com" />
+      <meta name="twitter:domain" content="siveva.com" />
 
       {/* Mobile / Apple Touch */}
       <meta name="apple-mobile-web-app-capable" content="yes" />
       <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-      <meta name="apple-mobile-web-app-title" content="BoostAI" />
+      <meta name="apple-mobile-web-app-title" content="Siveva" />
       <meta name="format-detection" content="telephone=no" />
 
       {/* Additional SEO Meta Tags */}
@@ -73,7 +71,7 @@ const MetaTags: React.FC<MetaTagsProps> = ({
       <meta name="distribution" content="global" />
       <meta name="rating" content="general" />
       <meta name="revisit-after" content="7 days" />
-      <meta name="generator" content="BoostAI Consulting" />
+      <meta name="generator" content="Siveva" />
     </Helmet>
   );
 };

@@ -84,7 +84,7 @@ export const sectorPages: PageDef[] = [
     path: "/secteurs/avocats",
     kind: "sector",
     name: "Avocats",
-    title: "IA privée pour cabinet d'avocats | BoostAI Consulting",
+    title: "IA privée pour cabinet d'avocats | Siveva",
     description:
       "IA privée pour cabinet d'avocats : recherche dans les dossiers, synthèse de pièces, trames d'actes, sur un serveur du cabinet. Secret professionnel et RGPD : le cadre.",
     h1: "IA privée pour cabinet d'avocats",
@@ -176,7 +176,7 @@ export const sectorPages: PageDef[] = [
     path: "/secteurs/notaires",
     kind: "sector",
     name: "Notaires",
-    title: "IA privée pour notaires et études | BoostAI Consulting",
+    title: "IA privée pour notaires et études | Siveva",
     description:
       "IA privée pour notaires : extraction d'informations des pièces, trames d'actes, recherche dans les actes de l'étude, sur un serveur de l'étude. Cadre et limites.",
     h1: "IA privée pour notaires et études notariales",
@@ -257,7 +257,7 @@ export const sectorPages: PageDef[] = [
     path: "/secteurs/experts-comptables",
     kind: "sector",
     name: "Experts-comptables",
-    title: "IA privée pour experts-comptables | BoostAI Consulting",
+    title: "IA privée pour experts-comptables | Siveva",
     description:
       "IA privée pour cabinets d'expertise comptable : extraction de pièces, documentation interne, synthèses de dossiers, sur un serveur du cabinet. Cadre et limites.",
     h1: "IA privée pour cabinets d'expertise comptable",

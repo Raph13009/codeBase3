@@ -24,7 +24,7 @@ A premium cinematic title → zoom → hard cut → site reveal intro animation 
 ### 3. Animation Timeline (Total: 1.28s)
 
 #### Phase A: Kinetic Type Reveal (0.00s → ~0.45s)
-- Text "BoostAI Consulting" types letter-by-letter
+- Text "Siveva" types letter-by-letter
 - Speed: 35ms per character (~700ms total for 20 chars)
 - Dot (.) appears at 0.55s during "Consulting" typing
 - Uses existing `TextType` component for consistency
@@ -143,7 +143,7 @@ tl.set(textElement, { opacity: 1, scale: 1 })
 
 ## Brand Requirements Met
 
-✅ **Exact Text**: "BoostAI Consulting." (with dot)
+✅ **Exact Text**: "Siveva." (with dot)
 ✅ **Brand Dot**: Purple (#5a4a6f) with glow, visible during typing
 ✅ **Font**: Darker Grotesque (same as hero title)
 ✅ **Colors**: Brand purple (#3D2F57) for flash

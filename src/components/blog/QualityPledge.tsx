@@ -10,7 +10,7 @@ const QualityPledge: React.FC = () => (
       </div>
       <h3 className="text-2xl font-semibold mb-4">Quality Commitment</h3>
       <p className="text-gray-600 leading-relaxed mb-6">
-        At BoostAI Consulting, we are committed to providing quality information based on thorough research and aligned with our values. We encourage you to consult multiple sources to form your own opinion. Despite our efforts to ensure the accuracy of our content, mistakes can happen. If you notice any inconsistencies, please contact us.
+        At Siveva, we are committed to providing quality information based on thorough research and aligned with our values. We encourage you to consult multiple sources to form your own opinion. Despite our efforts to ensure the accuracy of our content, mistakes can happen. If you notice any inconsistencies, please contact us.
       </p>
       <button 
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}

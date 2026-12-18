@@ -1,4 +1,4 @@
-# Mots-clés à chiffrer — BoostAI Consulting
+# Mots-clés à chiffrer — Siveva
 
 Deux outils gratuits de Google, sans abonnement. Aucun n'a d'API ouverte : la dernière étape est manuelle et prend quelques minutes.
 

@@ -7,7 +7,7 @@ export function CaseMissing({ kind }: { kind: "projet" | "agent" }) {
   return (
     <main id="contenu" tabIndex={-1}>
       <Helmet>
-        <title>{`${kind === "agent" ? "Agent introuvable" : "Projet introuvable"} | BoostAI Consulting`}</title>
+        <title>{`${kind === "agent" ? "Agent introuvable" : "Projet introuvable"} | Siveva`}</title>
         <meta name="robots" content="noindex" />
       </Helmet>
       <PageHero

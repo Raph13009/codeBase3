@@ -1,13 +1,13 @@
 ---
 mot_cle: agence développement mvp
-title: Agence de développement de MVP | De l'idée au produit en ligne | BoostAI Consulting
+title: Agence de développement de MVP | De l'idée au produit en ligne | Siveva
 slug: /services/agence-developpement-mvp
 meta_description: Agence de développement de MVP pour startups et PME : comptes, paiements, back-office et temps réel, avec un prototype validé avant le code.
 ---
 
 # Agence de développement de MVP : de l'idée au produit en ligne
 
-Agence de développement de MVP pour les startups et les PME, BoostAI Consulting conçoit et code la première version de votre produit : comptes utilisateurs, paiements, back-office, temps réel. Vous validez le parcours sur un prototype cliquable avant la première ligne de code, puis vous suivez l'avancement sur un lien de préproduction.
+Agence de développement de MVP pour les startups et les PME, Siveva conçoit et code la première version de votre produit : comptes utilisateurs, paiements, back-office, temps réel. Vous validez le parcours sur un prototype cliquable avant la première ligne de code, puis vous suivez l'avancement sur un lien de préproduction.
 
 [Démarrer un projet](/contact)
 
@@ -24,7 +24,7 @@ Le budget dépend du périmètre fixé pendant le cadrage : nombre de parcours, 
 
 ## Des MVP déjà en ligne
 
-![Écran d'accueil d'Avenirea, la plateforme d'orientation post-bac développée par BoostAI Consulting](/realisation/AvenireaMain.webp)
+![Écran d'accueil d'Avenirea, la plateforme d'orientation post-bac développée par Siveva](/realisation/AvenireaMain.webp)
 
 - [Avenirea](/project/1) : une plateforme d'orientation post-bac. Un test d'orientation, une synthèse personnalisée générée par GPT-4, et un résultat débloqué après paiement Stripe.
 - [MyTable](/project/9) : les clients réservent un chef à domicile, gèrent leurs demandes et échangent en temps réel.
@@ -33,9 +33,9 @@ Le budget dépend du périmètre fixé pendant le cadrage : nombre de parcours, 
 
 Les autres projets du studio, sites et agents IA compris, sont sur la page [Réalisations](/realisations).
 
-## Pourquoi BoostAI Consulting
+## Pourquoi Siveva
 
-BoostAI Consulting est un studio tech et IA : sites web, MVP, agents IA et automatisations. Un MVP passe souvent par les deux à la fois. Le même studio écrit le produit et y branche l'IA quand il en a besoin, comme la synthèse générée d'Avenirea. Il n'y a pas de second prestataire à coordonner.
+Siveva est un studio tech et IA : sites web, MVP, agents IA et automatisations. Un MVP passe souvent par les deux à la fois. Le même studio écrit le produit et y branche l'IA quand il en a besoin, comme la synthèse générée d'Avenirea. Il n'y a pas de second prestataire à coordonner.
 
 ## Un projet suivi à distance
 
@@ -46,7 +46,7 @@ Le suivi passe par la préproduction : vous voyez le produit avancer étape par 
 **Qu'est-ce qu'un MVP ?**
 Le MVP, ou produit minimum viable, est la première version d'un produit. Il se limite à ce qui permet de le mettre entre les mains de vrais utilisateurs et de mesurer s'il répond à leur besoin.
 
-**Que contient un MVP développé par BoostAI Consulting ?**
+**Que contient un MVP développé par Siveva ?**
 Ce qui est fixé au cadrage. Le plus souvent des comptes utilisateurs, des paiements et un back-office, et, quand le produit le demande, du temps réel ou des intégrations IA.
 
 **Le MVP peut-il évoluer après la mise en ligne ?**

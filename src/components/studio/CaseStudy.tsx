@@ -1,7 +1,7 @@
 import { useCallback, useRef, useState, type CSSProperties } from "react";
 import { gsap, Icon, MaskChars, MOTION_OK, prefersReducedMotion, StLink, useGSAP, useBrowserValue } from "@/components/studio/motion";
 import { usePageReady } from "@/components/studio/PageTransition";
-import { BMark } from "@/components/studio/BMark";
+import { SivevaWordmark } from "@/components/brand/SivevaWordmark";
 import { Lightbox } from "@/components/studio/Lightbox";
 import { CASES, localizeCase, nextCase, stackLabel, typeLabel, type Case, type Shot } from "@/components/studio/work";
 import { useLocale } from "@/i18n/locale-context";
@@ -227,7 +227,7 @@ export function CaseStudy({ item: raw }: { item: Case }) {
           </button>
         ) : (
           <div className="st-case-cover-frame st-case-poster" aria-hidden="true">
-            <BMark />
+            <SivevaWordmark />
             <span>{item.name}</span>
             <small>{item.stackShort}</small>
           </div>
@@ -284,7 +284,7 @@ export function CaseStudy({ item: raw }: { item: Case }) {
             item.stack.map((s) => (
               <span key={`${k}-${s}`}>
                 {stackLabel(s)}
-                <BMark />
+                <SivevaWordmark />
               </span>
             )),
           )}

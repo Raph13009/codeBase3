@@ -1,15 +1,15 @@
 {
-  "_aide": "Fiche client BoostAI Consulting. Faits relevés le 2026-11-23 sur le site lui-même (src/components/studio/data.ts et work.ts, page contact). Tout ce qui manque est listé dans A-CONFIRMER.md : ne rien écrire qui n'est pas ici.",
-  "client": "BoostAI Consulting",
+  "_aide": "Fiche client Siveva. Faits relevés le 2026-11-23 sur le site lui-même (src/components/studio/data.ts et work.ts, page contact). Tout ce qui manque est listé dans A-CONFIRMER.md : ne rien écrire qui n'est pas ici.",
+  "client": "Siveva",
   "marque": [
     "boostai",
     "boost ai",
     "boostai consulting",
     "boostaiconsulting"
   ],
-  "site": "https://www.boostaiconsulting.com",
+  "site": "https://siveva.com",
   "propriete_gsc": "",
-  "_propriete_gsc": "À remplir quand le propriétaire de la Search Console de boostaiconsulting.com aura ajouté seo-playbook@seo-clients-mrhtry.iam.gserviceaccount.com (autorisation Complète).",
+  "_propriete_gsc": "À remplir quand le propriétaire de la Search Console de siveva.com aura ajouté seo-playbook@seo-clients-mrhtry.iam.gserviceaccount.com (autorisation Complète).",
   "portee": "nationale",
   "metier": {
     "nom": "agence web",
@@ -79,7 +79,7 @@
   },
   "telephone": "",
   "adresse": "",
-  "email": "contact@boostaiconsulting.com",
+  "email": "raphael@siveva.com",
   "hub": "/services/",
   "fiche_google": "",
   "profils": [

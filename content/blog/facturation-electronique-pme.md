@@ -92,7 +92,7 @@ Avant de signer, trois questions suffisent.
 
 Si les factures naissent dans un logiciel métier (abonnements, commandes, places, interventions), ce logiciel doit sortir un format du socle, ou parler à une plateforme qui le fait. Sinon, quelqu'un ressaisit. La double saisie est exactement le genre de double envoi que le guide pratique demande d'éviter.
 
-Le raccordement n'est pas un conseil fiscal. C'est un travail de logiciel : lire la commande, remplir les champs structurés, produire le fichier, et ne pas émettre deux fois la même pièce. BoostAI Consulting conçoit des [logiciels métier](/services/developpement-logiciel). Nous avons déjà livré un [générateur Factur-X](/agent/4), qui assemble le PDF lisible et le XML. Ce générateur n'est pas une plateforme agréée. Il produit le fichier. La transmission reste le rôle de la plateforme choisie par l'entreprise.
+Le raccordement n'est pas un conseil fiscal. C'est un travail de logiciel : lire la commande, remplir les champs structurés, produire le fichier, et ne pas émettre deux fois la même pièce. Siveva conçoit des [logiciels métier](/services/developpement-logiciel). Nous avons déjà livré un [générateur Factur-X](/agent/4), qui assemble le PDF lisible et le XML. Ce générateur n'est pas une plateforme agréée. Il produit le fichier. La transmission reste le rôle de la plateforme choisie par l'entreprise.
 
 Quand le besoin est l'inverse, lire des factures reçues et en sortir un tableau, les [agents et automatisations](/services/intelligence-artificielle) prennent le relais. Une relecture humaine reste nécessaire : un rejet ou un montant faux ne se corrige pas en silence.
 

@@ -20,7 +20,7 @@
 - Utilisez ce template :
 
 ```html
-Nouveau message de contact depuis le site BoostAI
+Nouveau message de contact depuis le site Siveva
 
 Nom: {{from_name}}
 Email: {{from_email}}
@@ -69,5 +69,5 @@ const result = await sendEmail(templateParams);
 - `{{from_name}}` : Nom complet de l'expéditeur
 - `{{from_email}}` : Email de l'expéditeur
 - `{{message}}` : Message du formulaire
-- `{{to_name}}` : Nom du destinataire (BoostAI Team)
+- `{{to_name}}` : Nom du destinataire (Siveva Team)
 - `{{reply_to}}` : Email de réponse 

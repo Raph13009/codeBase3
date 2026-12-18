@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { gsap, MOTION_OK, StLink, useGSAP } from "@/components/studio/motion";
-import { BMark } from "@/components/studio/BMark";
+import { SivevaWordmark } from "@/components/brand/SivevaWordmark";
 import { CONTACT_EMAIL, LINKEDIN_URL } from "@/components/studio/data";
 import { useLocale } from "@/i18n/locale-context";
 import { getUi } from "@/i18n/ui";
@@ -52,7 +52,7 @@ export function StudioFooter() {
     <footer className="st-footer" ref={rootRef}>
       <div className="st-foot-grid">
         <div className="st-foot-brand">
-          <BMark />
+          <SivevaWordmark />
           <p>{ui.footer.blurb}</p>
           <p className="st-foot-contact">
             <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
@@ -74,7 +74,7 @@ export function StudioFooter() {
       </div>
 
       <div className="st-foot-legal">
-        <span>© 2026 BoostAI Consulting</span>
+        <span>© 2026 Siveva</span>
         <nav aria-label={locale === "en" ? "Legal" : "Informations légales"}>
           <StLink href="/ocr-terms">{ui.footer.privacy}</StLink>
           <span>{ui.footer.legal}</span>
@@ -83,10 +83,7 @@ export function StudioFooter() {
       </div>
 
       <div className="st-wordmark" aria-hidden="true">
-        <BMark />
-        <span className="w">
-          Boost<em>AI</em>
-        </span>
+        <SivevaWordmark />
       </div>
     </footer>
   );

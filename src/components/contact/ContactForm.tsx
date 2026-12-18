@@ -21,7 +21,7 @@ const ContactForm: React.FC = () => {
     {
       icon: Mail,
       title: "Email",
-      value: "contact@boostaiconsulting.com",
+      value: "raphael@siveva.com",
       description: "Réponse sous 24h",
       color: "from-blue-500 to-cyan-500"
     },
@@ -51,7 +51,7 @@ const ContactForm: React.FC = () => {
         from_name: `${formData.firstName} ${formData.lastName}`,
         from_email: formData.email,
         message: formData.message,
-        to_name: 'BoostAI Team',
+        to_name: 'Siveva Team',
         reply_to: formData.email
       };
 

@@ -36,7 +36,7 @@ export const servicesHub: PageDef = {
   path: "/services",
   kind: "hub",
   name: "Services",
-  title: "Services : logiciel, web, IA et IA locale | BoostAI",
+  title: "Services : logiciel, web, IA et IA locale | Siveva",
   description:
     "Nos quatre expertises : logiciels métier, SaaS et applications ; sites web et plateformes ; IA, agents et automatisations ; installation d'IA locale, privée et souveraine.",
   h1: "Quatre expertises, une seule équipe",
@@ -109,7 +109,7 @@ export const servicePages: PageDef[] = [
         kind: "lede",
         title: "En bref",
         paragraphs: [
-          "BoostAI Consulting conçoit et développe des logiciels sur mesure : logiciels métier, produits SaaS, applications web et mobiles, plateformes et marketplaces. Chaque projet démarre par un cadrage qui fixe le périmètre et les objectifs mesurables, puis avance par livraisons visibles sur un lien de préproduction.",
+          "Siveva conçoit et développe des logiciels sur mesure : logiciels métier, produits SaaS, applications web et mobiles, plateformes et marketplaces. Chaque projet démarre par un cadrage qui fixe le périmètre et les objectifs mesurables, puis avance par livraisons visibles sur un lien de préproduction.",
         ],
       },
       {
@@ -171,7 +171,7 @@ export const servicePages: PageDef[] = [
     path: "/services/sites-web",
     kind: "service",
     name: "Sites web",
-    title: "Création de sites web et plateformes digitales | BoostAI",
+    title: "Création de sites web et plateformes digitales | Siveva",
     description:
       "Création de sites web sur mesure à Paris : sites vitrines et commerciaux rapides, référencement naturel (SEO) et lisibilité par les assistants IA. Performance et conversion.",
     h1: "Création de sites web et de plateformes digitales",
@@ -193,7 +193,7 @@ export const servicePages: PageDef[] = [
         kind: "lede",
         title: "En bref",
         paragraphs: [
-          "BoostAI Consulting crée des sites web sur mesure : sites vitrines, sites commerciaux, landing pages et plateformes. Chaque site est pensé pour la vitesse, le référencement naturel et la conversion, avec une structure de contenu lisible par les moteurs de recherche comme par les assistants IA.",
+          "Siveva crée des sites web sur mesure : sites vitrines, sites commerciaux, landing pages et plateformes. Chaque site est pensé pour la vitesse, le référencement naturel et la conversion, avec une structure de contenu lisible par les moteurs de recherche comme par les assistants IA.",
         ],
       },
       {
@@ -253,7 +253,7 @@ export const servicePages: PageDef[] = [
     path: "/services/intelligence-artificielle",
     kind: "service",
     name: "IA, agents et automatisations",
-    title: "Agents IA et automatisations pour entreprises | BoostAI",
+    title: "Agents IA et automatisations pour entreprises | Siveva",
     description:
       "Agents IA, assistants et automatisations de processus pour entreprises : extraction documentaire, reporting, e-mails, facturation. IA cloud ou locale selon vos données.",
     h1: "Intelligence artificielle, agents et automatisations",
@@ -275,7 +275,7 @@ export const servicePages: PageDef[] = [
         kind: "lede",
         title: "En bref",
         paragraphs: [
-          "BoostAI Consulting conçoit des agents IA et des automatisations : un processus précis est identifié, automatisé avec des modèles de langage et des outils branchés sur vos systèmes, puis mesuré. Quand les données sont sensibles, nous orientons vers une IA locale installée chez vous plutôt que vers un service cloud.",
+          "Siveva conçoit des agents IA et des automatisations : un processus précis est identifié, automatisé avec des modèles de langage et des outils branchés sur vos systèmes, puis mesuré. Quand les données sont sensibles, nous orientons vers une IA locale installée chez vous plutôt que vers un service cloud.",
         ],
       },
       {

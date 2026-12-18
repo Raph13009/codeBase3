@@ -6,7 +6,7 @@ import MetaTags from '@/components/seo/MetaTags';
 import GoogleAnalytics from '@/components/analytics/GoogleAnalytics';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
-import BoostAIMark from '@/components/brand/BoostAIMark';
+import SivevaMark from '@/components/brand/SivevaMark';
 
 const LumioLanding: React.FC = () => {
   useEffect(() => {
@@ -26,7 +26,7 @@ const LumioLanding: React.FC = () => {
   return (
     <>
       <MetaTags
-        title="BoostAI Consulting - Agence Web Sur-Mesure | Développement Web & Solutions IA"
+        title="Siveva - Agence Web Sur-Mesure | Développement Web & Solutions IA"
         description="Agence web spécialisée dans le développement web sur-mesure, MVP et solutions IA."
         keywords="agence web, développement web, MVP, solutions IA"
       />
@@ -175,7 +175,7 @@ const LumioLanding: React.FC = () => {
 <span className="material-symbols-outlined text-white text-[10px]">sync</span>
 </div>
 <div className="flex flex-col">
-<span className="font-label text-[9px] font-bold text-text">BoostAI Cloud</span>
+<span className="font-label text-[9px] font-bold text-text">Siveva Cloud</span>
 <span className="font-body-md text-[10px] text-muted leading-tight">Connecté</span>
 </div>
 </div>
@@ -246,7 +246,7 @@ const LumioLanding: React.FC = () => {
 <span className="material-symbols-outlined text-white text-sm">sync</span>
 </div>
 <div className="flex flex-col">
-<span className="font-label text-[11px] font-bold text-text">BoostAI Cloud</span>
+<span className="font-label text-[11px] font-bold text-text">Siveva Cloud</span>
 <span className="font-body-md text-[12px] text-muted leading-tight">Connecté</span>
 </div>
 </div>
@@ -301,7 +301,7 @@ const LumioLanding: React.FC = () => {
 </svg>
 </div>
 <h2 className="font-display text-[49px] leading-[1.1] text-balance tracking-tight text-text relative z-10 max-w-[1000px] font-light">
-    Quand chaque PME a besoin d'un avantage digital clair, BoostAI unifie sites, MVP et agents IA autour d'une seule ambition : livrer vite, propre, et mesurable.
+    Quand chaque PME a besoin d'un avantage digital clair, Siveva unifie sites, MVP et agents IA autour d'une seule ambition : livrer vite, propre, et mesurable.
   </h2>
 </section>
 {/* 5. Brand OS */}
@@ -381,8 +381,8 @@ const LumioLanding: React.FC = () => {
 <div className="bg-gradient-to-tr from-[#E0EAFC] to-[#CFDEF3] rounded-[40px] p-8 h-[700px] flex items-center justify-center relative overflow-hidden border border-[#D9D7D0]/30 shadow-inner order-1 lg:order-2">
 <div className="w-full max-w-lg bg-white/80 backdrop-blur-xl rounded-3xl shadow-2xl p-8 border border-white/50">
 <div className="flex items-center gap-3 mb-6">
-<BoostAIMark size={24} variant="onLight" to={false} />
-<span className="font-label text-xs font-bold text-muted">BOOSTAI STUDIO</span>
+<SivevaMark size={24} variant="onLight" to={false} />
+<span className="font-label text-xs font-bold text-muted">siveva</span>
 </div>
 <div className="bg-white/60 backdrop-blur-md rounded-xl p-4 mb-6 border border-white/50 shadow-sm">
 <p className="font-body-md text-text">Rédige une page produit pour notre offre MVP, ton clair, pro et orienté conversion.</p>
@@ -495,7 +495,7 @@ const LumioLanding: React.FC = () => {
 <div className="max-w-screen-xl mx-auto flex flex-col items-center text-center">
 <div className="relative z-10 flex flex-col items-center">
 <div className="mb-12">
-<BoostAIMark size={48} variant="onLight" to={false} />
+<SivevaMark size={48} variant="onLight" to={false} />
 </div>
 <h2 className="font-display text-[56px] md:text-[80px] font-bold text-text tracking-tighter leading-[1.05] mb-12 max-w-4xl text-balance">
         Prêt à lancer votre projet digital

@@ -91,7 +91,7 @@ export default function BlogPost({ post, allPosts }: Props) {
   return (
     <>
       <PageSeo
-        title={`${post.title} | BoostAI Consulting`}
+        title={`${post.title} | Siveva`}
         description={post.description}
         path={path}
         schemas={postSchemas(post, category)}

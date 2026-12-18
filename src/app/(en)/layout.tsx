@@ -1,6 +1,9 @@
 import type { ReactNode } from "react";
-import type { Viewport } from "next";
+import type { Metadata, Viewport } from "next";
+import { SITE } from "@/content/site";
 import { SiteDocument } from "../document";
+
+export const metadata: Metadata = { metadataBase: new URL(SITE.url) };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#0B1028" };
 

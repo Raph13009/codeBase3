@@ -141,7 +141,7 @@ const B2B_POINTS = [
 ];
 
 const B2B_MAILTO =
-  "mailto:contact@boostaiconsulting.com?subject=Demande%20automatisation%20PDF%20Excel%20%2F%20volumes&body=Bonjour%2C%0A%0AJe%20souhaite%20discuter%20d%27une%20solution%20d%27automatisation%20PDF%20vers%20Excel%20pour%20mon%20entreprise%20%3A%0A-%20volumes%20importants%0A-%20usage%20interne%20ou%20int%C3%A9gration%0A%0AMerci%20de%20me%20recontacter.";
+  "mailto:raphael@siveva.com?subject=Demande%20automatisation%20PDF%20Excel%20%2F%20volumes&body=Bonjour%2C%0A%0AJe%20souhaite%20discuter%20d%27une%20solution%20d%27automatisation%20PDF%20vers%20Excel%20pour%20mon%20entreprise%20%3A%0A-%20volumes%20importants%0A-%20usage%20interne%20ou%20int%C3%A9gration%0A%0AMerci%20de%20me%20recontacter.";
 
 type ProgressStep = 1 | 2 | 3;
 type LayoutOption = "vertical" | "horizontal";
@@ -414,7 +414,7 @@ const Convert = () => {
   return (
     <>
       <MetaTags
-        title="Convertir PDF en Excel avec l'IA – Gratuit, Sans Inscription | BoostAI"
+        title="Convertir PDF en Excel avec l'IA – Gratuit, Sans Inscription | Siveva"
         description="Convertissez n'importe quel PDF en Excel instantanément grâce à l'IA. Sans inscription, sans logiciel. Uploadez votre PDF et téléchargez un tableau Excel structuré."
         keywords="convertir pdf en excel, convertir pdf en excel gratuit, convertir pdf en excel sans inscription, pdf en excel en ligne, ocr pdf vers excel, pdf to excel ia, convertisseur pdf excel gratuit"
         image="/android-chrome-512x512.png"
@@ -678,7 +678,7 @@ const Convert = () => {
           <p className="st-faq-more">
             Besoin d'automatisation IA pour votre entreprise&nbsp;?{" "}
             <StLink href="/" className="st-inline-link">
-              Découvrir BoostAI Consulting
+              Découvrir Siveva
             </StLink>
           </p>
         </section>

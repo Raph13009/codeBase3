@@ -1,6 +1,6 @@
 {
-  "name": "BoostAI Consulting",
-  "short_name": "BoostAI",
+  "name": "Siveva",
+  "short_name": "siveva",
   "description": "Agence de développement logiciel et d'IA à Paris : logiciels, sites, agents IA et IA locale.",
   "icons": [
     {
@@ -16,13 +16,19 @@
       "purpose": "any"
     },
     {
+      "src": "/brand/siveva-mark-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
       "src": "/favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
     }
   ],
-  "theme_color": "#0B1028",
+  "theme_color": "#274DE9",
   "background_color": "#F8F9FB",
   "display": "standalone",
   "start_url": "/"

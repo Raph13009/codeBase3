@@ -1,7 +1,7 @@
 {
   "schema": "seo-playbook/plan@1",
-  "client": "BoostAI Consulting",
-  "site": "https://www.boostaiconsulting.com",
+  "client": "Siveva",
+  "site": "https://siveva.com",
   "genere_le": "2026-11-23",
   "hub": "/services/",
   "portee": "nationale",
@@ -13,8 +13,8 @@
       "mot_cle": "agence web ia",
       "naturel": "Agence web et IA",
       "url": "/",
-      "title": "Agence web et IA | De l'idée au produit en ligne | BoostAI Consulting",
-      "title_base": "Agence web et IA | … | BoostAI Consulting",
+      "title": "Agence web et IA | De l'idée au produit en ligne | Siveva",
+      "title_base": "Agence web et IA | … | Siveva",
       "h1_base": "Agence web et IA",
       "vague": 1,
       "liens_vers": [
@@ -36,7 +36,7 @@
         "mots": 0,
         "clics": 0,
         "impressions": 0,
-        "title": "Agence Web BoostAI - Site Internet Sur-Mesure | Code Rapide & Solutions Innovantes"
+        "title": "Agence Web Siveva - Site Internet Sur-Mesure | Code Rapide & Solutions Innovantes"
       },
       "date_publication": "2026-11-23",
       "ordre": 1
@@ -48,7 +48,7 @@
       "naturel": "Nos services",
       "url": "/services/",
       "title": "",
-      "title_base": "Nos services | … | BoostAI Consulting",
+      "title_base": "Nos services | … | Siveva",
       "h1_base": "Nos services",
       "vague": 1,
       "liens_vers": [
@@ -77,7 +77,7 @@
       "naturel": "Création de site internet sur mesure",
       "url": "/services/creation-site-internet-sur-mesure",
       "title": "",
-      "title_base": "Création de site internet sur mesure | … | BoostAI Consulting",
+      "title_base": "Création de site internet sur mesure | … | Siveva",
       "h1_base": "Création de site internet sur mesure",
       "vague": 1,
       "liens_vers": [
@@ -100,8 +100,8 @@
       "mot_cle": "agence développement mvp",
       "naturel": "Agence de développement de MVP",
       "url": "/services/agence-developpement-mvp",
-      "title": "Agence de développement de MVP | De l'idée au produit en ligne | BoostAI Consulting",
-      "title_base": "Agence de développement de MVP | … | BoostAI Consulting",
+      "title": "Agence de développement de MVP | De l'idée au produit en ligne | Siveva",
+      "title_base": "Agence de développement de MVP | … | Siveva",
       "h1_base": "Agence de développement de MVP",
       "vague": 1,
       "liens_vers": [
@@ -126,7 +126,7 @@
       "naturel": "Agence de création d'agents IA",
       "url": "/services/agence-creation-agent-ia",
       "title": "",
-      "title_base": "Agence de création d'agents IA | … | BoostAI Consulting",
+      "title_base": "Agence de création d'agents IA | … | Siveva",
       "h1_base": "Agence de création d'agents IA",
       "vague": 1,
       "liens_vers": [
@@ -150,7 +150,7 @@
       "naturel": "Agence d'automatisation IA",
       "url": "/services/agence-automatisation-ia",
       "title": "",
-      "title_base": "Agence d'automatisation IA | … | BoostAI Consulting",
+      "title_base": "Agence d'automatisation IA | … | Siveva",
       "h1_base": "Agence d'automatisation IA",
       "vague": 1,
       "liens_vers": [
@@ -174,7 +174,7 @@
       "naturel": "Commerce agentique",
       "url": "/fr/agentic-commerce",
       "title": "",
-      "title_base": "Commerce agentique | … | BoostAI Consulting",
+      "title_base": "Commerce agentique | … | Siveva",
       "h1_base": "Commerce agentique",
       "vague": 1,
       "liens_vers": [
@@ -199,7 +199,7 @@
         "mots": 692,
         "clics": 0,
         "impressions": 0,
-        "title": "Agentic Commerce by BoostAI Consulting | Évaluation & programme pilote"
+        "title": "Agentic Commerce by Siveva | Évaluation & programme pilote"
       },
       "ordre": 7
     },
@@ -210,7 +210,7 @@
       "naturel": "À propos",
       "url": "/about",
       "title": "",
-      "title_base": "À propos | BoostAI Consulting",
+      "title_base": "À propos | Siveva",
       "h1_base": "À propos",
       "vague": 1,
       "liens_vers": [
@@ -229,7 +229,7 @@
         "mots": 0,
         "clics": 0,
         "impressions": 0,
-        "title": "Agence Web BoostAI - Site Internet Sur-Mesure | Code Rapide & Solutions Innovantes"
+        "title": "Agence Web Siveva - Site Internet Sur-Mesure | Code Rapide & Solutions Innovantes"
       },
       "ordre": 8
     },
@@ -240,7 +240,7 @@
       "naturel": "Contact",
       "url": "/contact",
       "title": "",
-      "title_base": "Contact | BoostAI Consulting",
+      "title_base": "Contact | Siveva",
       "h1_base": "Contact",
       "vague": 1,
       "liens_vers": [
@@ -258,7 +258,7 @@
         "mots": 0,
         "clics": 0,
         "impressions": 0,
-        "title": "Agence Web BoostAI - Site Internet Sur-Mesure | Code Rapide & Solutions Innovantes"
+        "title": "Agence Web Siveva - Site Internet Sur-Mesure | Code Rapide & Solutions Innovantes"
       },
       "ordre": 9
     },
@@ -269,7 +269,7 @@
       "naturel": "Mentions légales",
       "url": "/mentions-legales",
       "title": "",
-      "title_base": "Mentions légales | BoostAI Consulting",
+      "title_base": "Mentions légales | Siveva",
       "h1_base": "Mentions légales",
       "vague": 1,
       "liens_vers": [
@@ -289,7 +289,7 @@
       "naturel": "Politique de confidentialité",
       "url": "/confidentialite",
       "title": "",
-      "title_base": "Politique de confidentialité | BoostAI Consulting",
+      "title_base": "Politique de confidentialité | Siveva",
       "h1_base": "Politique de confidentialité",
       "vague": 1,
       "liens_vers": [
@@ -309,7 +309,7 @@
       "naturel": "Agence d'automatisation IA pour les PME",
       "url": "/services/agence-automatisation-ia-pme",
       "title": "",
-      "title_base": "Agence d'automatisation IA pour les PME | … | BoostAI Consulting",
+      "title_base": "Agence d'automatisation IA pour les PME | … | Siveva",
       "h1_base": "Agence d'automatisation IA pour les PME",
       "vague": 3,
       "liens_vers": [
@@ -332,7 +332,7 @@
       "naturel": "MVP pour les startups",
       "url": "/services/mvp-startup",
       "title": "",
-      "title_base": "MVP pour les startups | … | BoostAI Consulting",
+      "title_base": "MVP pour les startups | … | Siveva",
       "h1_base": "MVP pour les startups",
       "vague": 3,
       "liens_vers": [
@@ -355,7 +355,7 @@
       "naturel": "Agence web ou freelance",
       "url": "/agence-web-ou-freelance",
       "title": "",
-      "title_base": "Agence web ou freelance | … | BoostAI Consulting",
+      "title_base": "Agence web ou freelance | … | Siveva",
       "h1_base": "Agence web ou freelance",
       "vague": 3,
       "liens_vers": [
@@ -375,11 +375,11 @@
       "id": "avis",
       "type": "avis",
       "mot_cle": "boostai avis",
-      "naturel": "Avis sur BoostAI Consulting",
+      "naturel": "Avis sur Siveva",
       "url": "/avis",
       "title": "",
-      "title_base": "Avis sur BoostAI Consulting | … | BoostAI Consulting",
-      "h1_base": "Avis sur BoostAI Consulting",
+      "title_base": "Avis sur Siveva | … | Siveva",
+      "h1_base": "Avis sur Siveva",
       "vague": 3,
       "liens_vers": [
         "/services/"
@@ -406,7 +406,7 @@
     "releve_le": "2026-11-23",
     "pages": 23,
     "sources": [
-      "https://www.boostaiconsulting.com/sitemap.xml",
+      "https://siveva.com/sitemap.xml",
       "seo/rapports/lancement/lancement.json",
       "seo/routes.txt"
     ],
@@ -415,133 +415,133 @@
   "existantes_hors_plan": [
     {
       "url": "/Convert",
-      "title": "Agence Web BoostAI - Site Internet Sur-Mesure | Code Rapide & Solutions Innovantes",
+      "title": "Agence Web Siveva - Site Internet Sur-Mesure | Code Rapide & Solutions Innovantes",
       "clics": 0,
       "impressions": 0,
       "note": "hors des recherches d'acheteurs du plan : la garder si elle sert aux visiteurs"
     },
     {
       "url": "/agent/1",
-      "title": "Agence Web BoostAI - Site Internet Sur-Mesure | Code Rapide & Solutions Innovantes",
+      "title": "Agence Web Siveva - Site Internet Sur-Mesure | Code Rapide & Solutions Innovantes",
       "clics": 0,
       "impressions": 0,
       "note": "hors des recherches d'acheteurs du plan : la garder si elle sert aux visiteurs"
     },
     {
       "url": "/agent/2",
-      "title": "Agence Web BoostAI - Site Internet Sur-Mesure | Code Rapide & Solutions Innovantes",
+      "title": "Agence Web Siveva - Site Internet Sur-Mesure | Code Rapide & Solutions Innovantes",
       "clics": 0,
       "impressions": 0,
       "note": "hors des recherches d'acheteurs du plan : la garder si elle sert aux visiteurs"
     },
     {
       "url": "/agent/3",
-      "title": "Agence Web BoostAI - Site Internet Sur-Mesure | Code Rapide & Solutions Innovantes",
+      "title": "Agence Web Siveva - Site Internet Sur-Mesure | Code Rapide & Solutions Innovantes",
       "clics": 0,
       "impressions": 0,
       "note": "hors des recherches d'acheteurs du plan : la garder si elle sert aux visiteurs"
     },
     {
       "url": "/agent/4",
-      "title": "Agence Web BoostAI - Site Internet Sur-Mesure | Code Rapide & Solutions Innovantes",
+      "title": "Agence Web Siveva - Site Internet Sur-Mesure | Code Rapide & Solutions Innovantes",
       "clics": 0,
       "impressions": 0,
       "note": "hors des recherches d'acheteurs du plan : la garder si elle sert aux visiteurs"
     },
     {
       "url": "/blog",
-      "title": "Agence Web BoostAI - Site Internet Sur-Mesure | Code Rapide & Solutions Innovantes",
+      "title": "Agence Web Siveva - Site Internet Sur-Mesure | Code Rapide & Solutions Innovantes",
       "clics": 0,
       "impressions": 0,
       "note": "hors des recherches d'acheteurs du plan : la garder si elle sert aux visiteurs"
     },
     {
       "url": "/en/agentic-commerce",
-      "title": "Agentic Commerce by BoostAI Consulting | Readiness Assessment & Pilot",
+      "title": "Agentic Commerce by Siveva | Readiness Assessment & Pilot",
       "clics": 0,
       "impressions": 0,
       "note": "page en « en » : le plan est en français, rien à faire ici ; la garder"
     },
     {
       "url": "/ocr-terms",
-      "title": "Agence Web BoostAI - Site Internet Sur-Mesure | Code Rapide & Solutions Innovantes",
+      "title": "Agence Web Siveva - Site Internet Sur-Mesure | Code Rapide & Solutions Innovantes",
       "clics": 0,
       "impressions": 0,
       "note": "hors des recherches d'acheteurs du plan : la garder si elle sert aux visiteurs"
     },
     {
       "url": "/project/1",
-      "title": "Agence Web BoostAI - Site Internet Sur-Mesure | Code Rapide & Solutions Innovantes",
+      "title": "Agence Web Siveva - Site Internet Sur-Mesure | Code Rapide & Solutions Innovantes",
       "clics": 0,
       "impressions": 0,
       "note": "hors des recherches d'acheteurs du plan : la garder si elle sert aux visiteurs"
     },
     {
       "url": "/project/10",
-      "title": "Agence Web BoostAI - Site Internet Sur-Mesure | Code Rapide & Solutions Innovantes",
+      "title": "Agence Web Siveva - Site Internet Sur-Mesure | Code Rapide & Solutions Innovantes",
       "clics": 0,
       "impressions": 0,
       "note": "hors des recherches d'acheteurs du plan : la garder si elle sert aux visiteurs"
     },
     {
       "url": "/project/2",
-      "title": "Agence Web BoostAI - Site Internet Sur-Mesure | Code Rapide & Solutions Innovantes",
+      "title": "Agence Web Siveva - Site Internet Sur-Mesure | Code Rapide & Solutions Innovantes",
       "clics": 0,
       "impressions": 0,
       "note": "hors des recherches d'acheteurs du plan : la garder si elle sert aux visiteurs"
     },
     {
       "url": "/project/3",
-      "title": "Agence Web BoostAI - Site Internet Sur-Mesure | Code Rapide & Solutions Innovantes",
+      "title": "Agence Web Siveva - Site Internet Sur-Mesure | Code Rapide & Solutions Innovantes",
       "clics": 0,
       "impressions": 0,
       "note": "hors des recherches d'acheteurs du plan : la garder si elle sert aux visiteurs"
     },
     {
       "url": "/project/4",
-      "title": "Agence Web BoostAI - Site Internet Sur-Mesure | Code Rapide & Solutions Innovantes",
+      "title": "Agence Web Siveva - Site Internet Sur-Mesure | Code Rapide & Solutions Innovantes",
       "clics": 0,
       "impressions": 0,
       "note": "hors des recherches d'acheteurs du plan : la garder si elle sert aux visiteurs"
     },
     {
       "url": "/project/5",
-      "title": "Agence Web BoostAI - Site Internet Sur-Mesure | Code Rapide & Solutions Innovantes",
+      "title": "Agence Web Siveva - Site Internet Sur-Mesure | Code Rapide & Solutions Innovantes",
       "clics": 0,
       "impressions": 0,
       "note": "hors des recherches d'acheteurs du plan : la garder si elle sert aux visiteurs"
     },
     {
       "url": "/project/6",
-      "title": "Agence Web BoostAI - Site Internet Sur-Mesure | Code Rapide & Solutions Innovantes",
+      "title": "Agence Web Siveva - Site Internet Sur-Mesure | Code Rapide & Solutions Innovantes",
       "clics": 0,
       "impressions": 0,
       "note": "hors des recherches d'acheteurs du plan : la garder si elle sert aux visiteurs"
     },
     {
       "url": "/project/7",
-      "title": "Agence Web BoostAI - Site Internet Sur-Mesure | Code Rapide & Solutions Innovantes",
+      "title": "Agence Web Siveva - Site Internet Sur-Mesure | Code Rapide & Solutions Innovantes",
       "clics": 0,
       "impressions": 0,
       "note": "hors des recherches d'acheteurs du plan : la garder si elle sert aux visiteurs"
     },
     {
       "url": "/project/8",
-      "title": "Agence Web BoostAI - Site Internet Sur-Mesure | Code Rapide & Solutions Innovantes",
+      "title": "Agence Web Siveva - Site Internet Sur-Mesure | Code Rapide & Solutions Innovantes",
       "clics": 0,
       "impressions": 0,
       "note": "hors des recherches d'acheteurs du plan : la garder si elle sert aux visiteurs"
     },
     {
       "url": "/project/9",
-      "title": "Agence Web BoostAI - Site Internet Sur-Mesure | Code Rapide & Solutions Innovantes",
+      "title": "Agence Web Siveva - Site Internet Sur-Mesure | Code Rapide & Solutions Innovantes",
       "clics": 0,
       "impressions": 0,
       "note": "hors des recherches d'acheteurs du plan : la garder si elle sert aux visiteurs"
     },
     {
       "url": "/realisations",
-      "title": "Agence Web BoostAI - Site Internet Sur-Mesure | Code Rapide & Solutions Innovantes",
+      "title": "Agence Web Siveva - Site Internet Sur-Mesure | Code Rapide & Solutions Innovantes",
       "clics": 0,
       "impressions": 0,
       "note": "hors des recherches d'acheteurs du plan : la garder si elle sert aux visiteurs"

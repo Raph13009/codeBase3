@@ -44,8 +44,8 @@ sources:
     publisher: "CNIL"
     accessed: 2026-12-12
   - title: "Agent OCR intelligent pour conversion PDF vers Excel"
-    url: "https://www.boostaiconsulting.com/agent/1"
-    publisher: "BoostAI Consulting"
+    url: "https://siveva.com/agent/1"
+    publisher: "Siveva"
     accessed: 2026-12-12
 faq:
   - q: "Excel peut-il convertir un PDF scanné en tableau ?"
@@ -90,7 +90,7 @@ Les pages marketing mélangent souvent les trois. En pratique :
 
 Un OCR seul vous laisse un paragraphe. Une extraction IA vous laisse des colonnes. Un [agent](/blog/agent-ia-entreprise-assistant-ou-automatisation) ou un workflow ajoute la boîte mail, le score de confiance, la validation humaine et l'envoi vers votre logiciel.
 
-Chez BoostAI, nous avons mis en production un [Agent OCR](/agent/1) qui lit des PDF de format récurrent avec GPT Vision, extrait les tableaux et génère un Excel. Il tourne derrière une API, sans installation client. Ce n'est pas un convertisseur grand public : il est calibré sur des documents qui se ressemblent, avec une sortie prête à analyser.
+Chez Siveva, nous avons mis en production un [Agent OCR](/agent/1) qui lit des PDF de format récurrent avec GPT Vision, extrait les tableaux et génère un Excel. Il tourne derrière une API, sans installation client. Ce n'est pas un convertisseur grand public : il est calibré sur des documents qui se ressemblent, avec une sortie prête à analyser.
 
 ## Où part le fichier : le point que les convertisseurs oublient
 

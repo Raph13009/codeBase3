@@ -11,7 +11,7 @@ const CLAUSES = [
   },
   {
     title: "Usage interne uniquement",
-    text: "Ces données sont utilisées exclusivement par BoostAI Consulting afin d'améliorer la précision des traitements, la fiabilité des extractions et la performance globale de l'outil. Elles ne sont en aucun cas cédées, revendues, louées ou communiquées à des tiers à des fins commerciales.",
+    text: "Ces données sont utilisées exclusivement par Siveva afin d'améliorer la précision des traitements, la fiabilité des extractions et la performance globale de l'outil. Elles ne sont en aucun cas cédées, revendues, louées ou communiquées à des tiers à des fins commerciales.",
   },
   {
     title: "Accès restreint",
@@ -27,9 +27,9 @@ const CLAUSES = [
 const OcrTerms = () => (
   <>
     <MetaTags
-      title="Conditions d'utilisation OCR | BoostAI Consulting"
-      description="Informations relatives au traitement, à la conservation temporaire et à la confidentialité des documents transmis via l'outil OCR de BoostAI Consulting."
-      keywords="OCR, confidentialité, conditions d'utilisation, protection des données, BoostAI Consulting"
+      title="Conditions d'utilisation OCR | Siveva"
+      description="Informations relatives au traitement, à la conservation temporaire et à la confidentialité des documents transmis via l'outil OCR de Siveva."
+      keywords="OCR, confidentialité, conditions d'utilisation, protection des données, Siveva"
     />
     <main id="contenu" tabIndex={-1}>
       <PageHero
